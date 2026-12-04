@@ -1,7 +1,6 @@
 ---
 import NotchCard from '../ui/NotchCard.astro';
 import GeoIcon from '../brand/GeoIcon.astro';
-import Franja from '../brand/Franja.astro';
 import Button from '../ui/Button.astro';
 import { t, path, type Lang } from '../../i18n';
 
@@ -21,8 +20,7 @@ const look = [
 <section class="section section--light services" id="servicios" aria-labelledby="services-title">
   <div class="container">
     <div class="services__head">
-      <h2 class="eyebrow" id="services-title" data-reveal>{s.eyebrow}</h2>
-      <Franja groups={4} width="clamp(10rem, 7rem + 10vw, 17rem)" />
+      <h2 class="services__title" id="services-title" data-reveal>{s.eyebrow}</h2>
     </div>
     <div class="services__grid">
       {
@@ -43,14 +41,10 @@ const look = [
 
 <style>
   .services__head {
-    display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: var(--space-5);
     margin-bottom: clamp(2rem, 1.5rem + 2vw, 3.5rem);
   }
-  .services__head h2 {
-    font-size: var(--fs-sm);
+  .services__title {
+    color: var(--c-blue);
   }
   .services__grid {
     display: grid;

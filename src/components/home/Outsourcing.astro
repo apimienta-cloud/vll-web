@@ -14,7 +14,7 @@ const o = t(lang).home.outsourcing;
 <section class="section section--white outsourcing" id="outsourcing" aria-labelledby="outsourcing-title">
   <div class="container--wide outsourcing__grid">
     <div class="outsourcing__media" data-reveal>
-      <PhotoCut src={img} alt={o.imageAlt} corner="tr" frame ratio="4 / 5" position="40% center" sizes="(min-width: 1024px) 45vw, 100vw" />
+      <PhotoCut src={img} alt={o.imageAlt} corner="none" frame ratio="4 / 5" position="40% center" sizes="(min-width: 1024px) 45vw, 100vw" />
     </div>
     <div class="outsourcing__body">
       <span class="eyebrow" data-reveal>{o.eyebrow}</span>
@@ -72,7 +72,7 @@ const o = t(lang).home.outsourcing;
     max-width: 40rem;
     font-size: var(--fs-lg);
     line-height: 1.55;
-    color: var(--c-ink-muted);
+    color: var(--c-navy-900);
   }
   .outsourcing__tags {
     display: flex;

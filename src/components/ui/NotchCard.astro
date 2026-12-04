@@ -72,7 +72,8 @@ const El = href ? 'a' : 'article';
     flex-direction: column;
     gap: var(--space-5);
     padding: clamp(1.75rem, 1.2rem + 1.6vw, 3rem);
-    padding-right: max(clamp(1.75rem, 1.2rem + 1.6vw, 3rem), calc(var(--n) * 0.6));
+    /* Usa --notch (fijo) y no --n (animado): en hover solo se mueve la esquina, no el texto */
+    padding-right: max(clamp(1.75rem, 1.2rem + 1.6vw, 3rem), calc(var(--notch) * 0.6));
     clip-path: polygon(0 0, calc(100% - var(--n)) 0, 100% var(--ny), 100% 100%, 0 100%);
     color: var(--c-white);
     text-decoration: none;
