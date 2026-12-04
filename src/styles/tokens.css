@@ -25,7 +25,8 @@
 
   /* Escala fluida (375px → 1920px) */
   --fs-xs: 0.8125rem;
-  --fs-eyebrow: clamp(1rem, 0.94rem + 0.26vw, 1.125rem); /* 16px móvil → 18px escritorio */
+  --fs-eyebrow: clamp(1.25rem, 1.02rem + 0.98vw, 1.875rem); /* 20px móvil → 30px escritorio */
+  --fs-eyebrow-sm: clamp(1rem, 0.94rem + 0.26vw, 1.125rem); /* 16px → 18px (hero de la home) */
   --fs-sm: 0.9375rem;
   --fs-base: clamp(1rem, 0.96rem + 0.18vw, 1.125rem);
   --fs-lg: clamp(1.125rem, 1.05rem + 0.35vw, 1.375rem);

@@ -1,15 +1,8 @@
 ---
 /** Contacto (se reutiliza para /contacto/, /en/contact/ y /pt/contato/). */
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import PageHero from '../ui/PageHero.astro';
-import NotchCard from '../ui/NotchCard.astro';
-import PhotoCut from '../ui/PhotoCut.astro';
 import Button from '../ui/Button.astro';
-import Asterisk from '../brand/Asterisk.astro';
-import WhatsAppIcon from '../icons/WhatsAppIcon.astro';
 import ContactForm from '../contact/ContactForm.astro';
-import plaza from '../../assets/photos/plaza-independencia-salvo.jpg';
-import cenital from '../../assets/photos/plaza-independencia-cenital.jpg';
 import { CONTACT, SHOW_CONTACT_FORM } from '../../config';
 import { t, whatsappUrl, HTML_LANG, type Lang } from '../../i18n';
 
@@ -21,79 +14,41 @@ const d = t(lang);
 const c = d.contactPage;
 const addressQuery = encodeURIComponent('Plaza Independencia 808, 11100 Montevideo, Uruguay');
 const mapSrc = `https://maps.google.com/maps?q=${addressQuery}&hl=${HTML_LANG[lang]}&z=17&output=embed`;
-const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${addressQuery}`;
 ---
 
 <BaseLayout title={d.meta.contact.title} description={d.meta.contact.description} lang={lang} page="contact">
-  <PageHero
-    eyebrow={c.hero.eyebrow}
-    title={c.hero.title}
-    highlight={c.hero.highlight}
-    lead={c.hero.lead}
-    image={cenital}
-    imageAlt={c.hero.imageAlt}
-  >
-    <Asterisk slot="before" color="mint" size="clamp(3.5rem, 2.5rem + 3vw, 6rem)" />
-    <div class="contact-hero__ctas">
-      <Button href={whatsappUrl(lang)} variant="whatsapp" size="lg" external>
-        {d.whatsapp.cta}<span class="sr-only"> {d.whatsapp.newTab}</span>
-      </Button>
-      <Button href={`tel:${CONTACT.phone.tel}`} variant="outline-light" size="lg">
-        <span class="sr-only">{c.hero.call} </span>{CONTACT.phone.display}
-      </Button>
-    </div>
-  </PageHero>
-
-  <!-- Canales -->
-  <section class="section section--light channels" aria-labelledby="channels-title">
-    <div class="container">
-      <h2 class="eyebrow" id="channels-title">{c.channels.title}</h2>
-      <div class="channels__grid">
-        <NotchCard variant="mint" title={c.channels.whatsapp} titleTag="h3" delay={0}>
-          <WhatsAppIcon slot="icon" class="channels__icon" />
-          <a class="channels__big" href={whatsappUrl(lang)} target="_blank" rel="noopener">
-            {CONTACT.mobile.display}<span class="sr-only"> {d.whatsapp.newTab}</span>
-          </a>
-        </NotchCard>
-        <NotchCard variant="blue" title={c.channels.phone} titleTag="h3" delay={80}>
-          <div class="channels__links">
-            <a class="channels__big" href={`tel:${CONTACT.phone.tel}`}>{CONTACT.phone.display}</a>
-            <a class="channels__big" href={`tel:${CONTACT.mobile.tel}`}>{CONTACT.mobile.display}</a>
-          </div>
-        </NotchCard>
-        <NotchCard variant="navy" title={c.channels.email} titleTag="h3" delay={160}>
-          <a class="channels__big" href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
-        </NotchCard>
-        <NotchCard variant="navy-800" title={c.channels.address} titleTag="h3" delay={240}>
-          <address class="channels__address">{d.contact.addressFull}</address>
-          <Button slot="footer" href={directionsUrl} variant="link" icon="arrow" external class="channels__dir">
-            {c.location.directions}<span class="sr-only"> {d.whatsapp.newTab}</span>
-          </Button>
-        </NotchCard>
+  <!-- Cabecera: texto + datos a la izquierda, mapa a la derecha (línea azul recta como separador) -->
+  <section class="contact-hero" aria-labelledby="page-title">
+    <div class="contact-hero__text">
+      <p class="eyebrow">{c.hero.eyebrow}</p>
+      <h1 id="page-title" class="contact-hero__title">
+        {c.hero.title}
+        <span>{c.hero.highlight}</span>
+      </h1>
+      <p class="lead contact-hero__lead">{c.hero.lead}</p>
+      <div class="contact-hero__cta">
+        <Button href={whatsappUrl(lang)} variant="whatsapp" size="lg" external>
+          {d.whatsapp.cta}<span class="sr-only"> {d.whatsapp.newTab}</span>
+        </Button>
       </div>
-    </div>
-  </section>
-
-  <!-- Dónde estamos -->
-  <section class="section section--white location" aria-labelledby="location-title">
-    <div class="container--wide location__grid">
-      <div class="location__text">
-        <span class="eyebrow" data-reveal>{c.location.eyebrow}</span>
-        <h2 id="location-title" class="location__title" data-reveal style="--reveal-delay:60ms">{c.location.title}</h2>
-        <span class="location__dash" aria-hidden="true"></span>
-        <p class="lead location__lead" data-reveal style="--reveal-delay:120ms">{c.location.text}</p>
-        <div data-reveal style="--reveal-delay:160ms">
-          <PhotoCut src={plaza} alt={c.location.imageAlt} corner="bl" ratio="16 / 10" sizes="(min-width: 1024px) 38vw, 100vw" />
+      <address class="contact-hero__data">
+        <div>
+          <span class="contact-hero__label">{d.contact.phoneLabel}</span>
+          <a href={`tel:${CONTACT.phone.tel}`}>{CONTACT.phone.display}</a>
+          <a href={`tel:${CONTACT.mobile.tel}`}>{CONTACT.mobile.display}</a>
         </div>
-      </div>
-      <div class="location__map" data-reveal>
-        <iframe
-          title={c.location.mapTitle}
-          src={mapSrc}
-          loading="lazy"
-          referrerpolicy="no-referrer-when-downgrade"
-          allowfullscreen></iframe>
-      </div>
+        <div>
+          <span class="contact-hero__label">{d.contact.emailLabel}</span>
+          <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
+        </div>
+        <div>
+          <span class="contact-hero__label">{d.contact.addressLabel}</span>
+          <span>{d.contact.addressFull}</span>
+        </div>
+      </address>
+    </div>
+    <div class="contact-hero__map">
+      <iframe title={c.location.mapTitle} src={mapSrc} referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
     </div>
   </section>
 
@@ -101,115 +56,137 @@ const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${addr
 </BaseLayout>
 
 <style>
-  .contact-hero__ctas {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-3);
-    margin-top: var(--space-3);
-  }
-  @media (max-width: 479px) {
-    .contact-hero__ctas {
-      flex-direction: column;
-      align-self: stretch;
-    }
-  }
-
-  .channels h2 {
-    margin-bottom: clamp(1.5rem, 1rem + 2vw, 2.5rem);
-    font-size: var(--fs-sm);
-  }
-  .channels__grid {
+  .contact-hero {
+    /* Margen izquierdo igual al de .container--wide */
+    --edge: max(var(--gutter), (100cqw - var(--container-wide)) / 2);
+    container-type: inline-size;
     display: grid;
-    gap: var(--space-5);
+    padding-top: var(--header-h);
+    background: var(--c-navy-900);
+    color: var(--c-white);
   }
-  @media (min-width: 700px) {
-    .channels__grid {
-      grid-template-columns: 1fr 1fr;
-    }
-  }
-  @media (min-width: 1200px) {
-    .channels__grid {
-      grid-template-columns: repeat(4, 1fr);
-    }
-  }
-  .channels__grid :global(.notch-card) {
-    min-height: 100%;
-  }
-  .channels :global(.channels__icon) {
-    width: 2.5rem;
-    height: 2.5rem;
-  }
-  .channels__links {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-2);
-  }
-  .channels__big {
-    display: inline-block;
-    font-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
-    font-weight: var(--fw-semibold);
-    text-decoration: none;
-    overflow-wrap: anywhere;
-    background: linear-gradient(currentColor, currentColor) 0 100% / 0 2px no-repeat;
-    transition: background-size var(--dur) var(--ease-out);
-  }
-  .channels__big:hover {
-    background-size: 100% 2px;
-  }
-  .channels__address {
-    font-style: normal;
-    font-size: var(--fs-base);
-    line-height: 1.5;
-  }
-  .channels :global(.channels__dir) {
-    margin-top: auto;
-    color: var(--c-mint);
-  }
-
-  .location__grid {
-    display: grid;
-    gap: clamp(2.5rem, 1.5rem + 4vw, 5rem);
-    align-items: stretch;
-  }
-  @media (min-width: 1024px) {
-    .location__grid {
-      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
-    }
-  }
-  .location__text {
+  .contact-hero__text {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
     gap: var(--space-5);
+    padding: var(--space-7) var(--gutter) clamp(3rem, 2rem + 4vw, 6rem);
+    animation: ch-up 900ms var(--ease-out) both;
   }
-  .location__text > div {
-    width: 100%;
-    margin-top: var(--space-4);
+  .contact-hero .eyebrow {
+    color: var(--c-mint);
   }
-  .location__title {
-    color: var(--c-blue);
+  .contact-hero__title {
+    font-size: clamp(2.25rem, 1.2rem + 2.3vw, 3.9rem);
+    line-height: 1.02;
+    text-wrap: wrap;
   }
-  .location__dash {
+  .contact-hero__title span {
     display: block;
-    width: 4rem;
-    height: 5px;
-    background: var(--c-mint);
+    color: var(--c-mint);
   }
-  .location__lead {
-    color: var(--c-ink-muted);
+  .contact-hero__lead {
+    max-width: 36rem;
+    color: rgb(255 255 255 / 0.85);
   }
-  .location__map {
+  .contact-hero__cta {
+    margin-top: var(--space-3);
+  }
+  /* Datos como en el footer, con texto del tamaño del botón de WhatsApp */
+  .contact-hero__data {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-5) var(--space-7);
+    margin-top: var(--space-4);
+    font-style: normal;
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+  .contact-hero__data div {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .contact-hero__data a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 32px;
+    color: var(--c-white);
+    text-decoration: none;
+    background: linear-gradient(currentColor, currentColor) 0 85% / 0 1px no-repeat;
+    transition: background-size var(--dur) var(--ease-out);
+  }
+  .contact-hero__data a:hover {
+    background-size: 100% 1px;
+  }
+  .contact-hero__data div > span:last-child {
+    max-width: 16rem;
+  }
+  .contact-hero__label {
+    margin-bottom: var(--space-1);
+    font-size: var(--fs-xs);
+    font-weight: var(--fw-semibold);
+    letter-spacing: var(--ls-eyebrow);
+    text-transform: uppercase;
+    color: var(--c-mint);
+  }
+  .contact-hero__map {
     position: relative;
-    min-height: 26rem;
-    background: var(--c-gray-100);
-    clip-path: polygon(0 0, calc(100% - var(--notch)) 0, 100% calc(var(--notch) / 0.6942), 100% 100%, 0 100%);
+    min-height: 24rem;
+    border-top: var(--space-3) solid var(--c-blue);
+    background: var(--c-navy-800);
   }
-  .location__map iframe {
+  .contact-hero__map iframe {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
     border: 0;
-    filter: saturate(0.85);
+  }
+  @media (max-width: 479px) {
+    .contact-hero__cta {
+      align-self: stretch;
+    }
+    .contact-hero__cta :global(.btn) {
+      width: 100%;
+    }
+  }
+
+  /* Escritorio: la columna de texto mide lo que el título; la línea azul (borde
+     izquierdo del mapa) queda recta, a 100 px de donde termina el título. */
+  @media (min-width: 1024px) {
+    .contact-hero {
+      grid-template-columns: auto minmax(0, 1fr);
+      column-gap: 100px;
+      min-height: clamp(36rem, 26rem + 18vw, 50rem);
+    }
+    .contact-hero__text {
+      justify-content: center;
+      width: fit-content;
+      max-width: min(40rem, 46vw);
+      padding-left: var(--edge);
+      padding-right: 0;
+      box-sizing: content-box;
+    }
+    /* Solo el título define el ancho de la columna */
+    .contact-hero__text > :not(.contact-hero__title) {
+      contain: inline-size;
+      width: 100%;
+    }
+    .contact-hero__text > .contact-hero__cta {
+      width: auto;
+      contain: none;
+    }
+    .contact-hero__map {
+      min-height: 0;
+      border-top: 0;
+      border-left: var(--space-3) solid var(--c-blue);
+    }
+  }
+  @keyframes ch-up {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
   }
 </style>
