@@ -6,9 +6,6 @@
   /* Azul para texto chico sobre gris claro (#0f69e6 da 4,48:1, apenas debajo de AA) */
   --c-blue-text: #0d63db;
   --c-mint: #00e1b4;
-  /* Menta para TEXTO sobre fondos claros: #00E1B4 da 1,5:1 sobre #F2F2F2;
-     esta variante da ≥3:1 (AA para texto grande). Sobre oscuro usar --c-mint. */
-  --c-mint-text: #009b7d;
   --c-navy-900: #000a24;
   --c-navy-800: #061640;
   --c-gray-100: #f2f2f2;
@@ -28,6 +25,7 @@
 
   /* Escala fluida (375px → 1920px) */
   --fs-xs: 0.8125rem;
+  --fs-eyebrow: clamp(1rem, 0.94rem + 0.26vw, 1.125rem); /* 16px móvil → 18px escritorio */
   --fs-sm: 0.9375rem;
   --fs-base: clamp(1rem, 0.96rem + 0.18vw, 1.125rem);
   --fs-lg: clamp(1.125rem, 1.05rem + 0.35vw, 1.375rem);

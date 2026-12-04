@@ -35,7 +35,7 @@ const n = t(lang).home.notarial;
       </ul>
     </div>
     <div class="notarial__media" data-reveal>
-      <PhotoCut src={img} alt={n.imageAlt} corner="bl" ratio="4 / 5" position="62% center" sizes="(min-width: 1024px) 40vw, 100vw" />
+      <PhotoCut src={img} alt={n.imageAlt} corner="none" ratio="4 / 5" position="62% center" sizes="(min-width: 1024px) 40vw, 100vw" />
     </div>
   </div>
 </section>
@@ -67,7 +67,7 @@ const n = t(lang).home.notarial;
   }
   .notarial__text {
     max-width: 38rem;
-    color: rgb(255 255 255 / 0.85);
+    color: var(--c-white);
   }
   .notarial__list-title {
     margin-top: var(--space-3);
@@ -99,12 +99,6 @@ const n = t(lang).home.notarial;
     height: 1rem;
     fill: var(--c-blue-light);
     transform: translateY(2px);
-  }
-  .notarial__list li:first-child svg {
-    fill: var(--c-mint);
-  }
-  .notarial__list li:first-child span {
-    font-weight: var(--fw-semibold);
   }
   .notarial__media {
     max-width: 36rem;
