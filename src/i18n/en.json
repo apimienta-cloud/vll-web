@@ -1,0 +1,401 @@
+{
+  "_notas": [
+    "Traducción al inglés de es.json. Misma estructura: editar solo los valores, nunca las claves.",
+    "No se traducen nombres propios ni siglas (VLL, BCU, IRAE, COMAP, SA, SAS, SRL, Plaza Independencia, Palacio Salvo).",
+    "Los textos marcados para validar en es.json también deben validarse acá una vez aprobados en español."
+  ],
+  "meta": {
+    "siteName": "VLL – Vignoli Laffitte & Lublinerman",
+    "skip": "Skip to content",
+    "home": {
+      "title": "VLL – Vignoli Laffitte & Lublinerman | Corporate, accounting and notarial services in Uruguay",
+      "description": "Uruguayan firm since 1953. Company incorporation, accounting and tax outsourcing, free trade zones, bank account opening and notarial services in Montevideo."
+    },
+    "about": {
+      "title": "About VLL | Leaders in company incorporation in Uruguay since 1953",
+      "description": "Discover the history of Vignoli Laffitte & Lublinerman: since 1953 we have provided corporate, accounting and notarial advice to local and foreign companies in Uruguay."
+    },
+    "invest": {
+      "title": "Invest in Uruguay | Tax benefits, free trade zones and residency | VLL",
+      "description": "Uruguay, the strategic hub for investors: tax incentives, territorial taxation, trading, free trade zones, free ports and airports, and tax residency."
+    },
+    "contact": {
+      "title": "Contact | VLL – Vignoli Laffitte & Lublinerman",
+      "description": "Contact VLL via WhatsApp, phone (+598) 2900 7576 or email hola@vll.com.uy. Our office is at Plaza Independencia 808, 11th floor, Montevideo, Uruguay."
+    }
+  },
+  "nav": {
+    "home": "Home",
+    "services": "Services",
+    "about": "About VLL",
+    "faq": "FAQs",
+    "contact": "Contact",
+    "invest": "Invest in Uruguay",
+    "menu": "Menu",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "language": "Language",
+    "mainNav": "Main navigation",
+    "homeLink": "VLL – Go to home page"
+  },
+  "languages": {
+    "es": "Español",
+    "en": "English",
+    "pt": "Português"
+  },
+  "whatsapp": {
+    "message": "Hello, I would like to ask about…",
+    "cta": "Let's talk on WhatsApp",
+    "float": "Message us on WhatsApp",
+    "newTab": "(opens in a new tab)"
+  },
+  "contact": {
+    "phoneLabel": "Phone",
+    "emailLabel": "Email",
+    "addressLabel": "Address",
+    "addressFull": "Plaza Independencia 808, 11th floor. Montevideo, Uruguay."
+  },
+  "footer": {
+    "tagline": "Corporate, accounting, tax and notarial advisory services in Uruguay since 1953.",
+    "follow": "Follow us",
+    "linkedin": "VLL on LinkedIn",
+    "x": "VLL on X",
+    "rights": "All rights reserved."
+  },
+  "home": {
+    "hero": {
+      "eyebrow": "Corporate, accounting and notarial advisory · Since 1953",
+      "title": "Over 75,863 companies incorporated in Uruguay",
+      "titleHighlight": "75,863",
+      "ctaPrimary": "Let's talk on WhatsApp",
+      "ctaSecondary": "Explore our services",
+      "imageAlt": "Palacio Salvo framed by palm trees in Plaza Independencia, Montevideo"
+    },
+    "services": {
+      "eyebrow": "Services",
+      "more": "Enquire",
+      "items": [
+        {
+          "title": "Commercial companies",
+          "text": "We fully manage the registration of branches and representative offices, including documentation, filings, publications and fees."
+        },
+        {
+          "title": "Free trade zone set-up",
+          "text": "We advise on business models and investment projects in free trade zones, and handle the related notarial and corporate procedures, as well as filings with the BCU."
+        },
+        {
+          "title": "Bank account opening",
+          "text": "We support our clients throughout the process of opening an account in the name of their company or as an individual, in Uruguay or in other jurisdictions."
+        }
+      ]
+    },
+    "outsourcing": {
+      "eyebrow": "Accounting and tax outsourcing",
+      "title": "We advise on everything needed to process your accounting and tax information",
+      "text": "Our services include processing and recording commercial documentation, account reconciliation, preparing financial statements, annual balance sheets, management reports and accounting certificates, as well as calculating taxes and filing tax returns. We also provide tax consulting, technical assistance and representation in inspections by the competent authorities.",
+      "cta": "Talk to our team",
+      "highlights": [
+        "Bookkeeping",
+        "Financial statements and balance sheets",
+        "Tax calculation",
+        "Tax returns",
+        "Tax consulting",
+        "Representation in tax inspections"
+      ],
+      "imageAlt": "Advisory meeting between a professional and a client"
+    },
+    "notarial": {
+      "eyebrow": "Notarial and corporate",
+      "title": "Notarial services",
+      "text": "Our team of specialised notaries has extensive experience in providing comprehensive notarial advice to individuals and companies.",
+      "listTitle": "Our services include:",
+      "items": [
+        "Incorporation of commercial companies, amendments to articles of association and capital increases.",
+        "Notarial audits, review of corporate documentation and compliance with legal obligations before public authorities.",
+        "Certifications and powers of attorney.",
+        "Assignments of receivables, pledges and mortgages.",
+        "Purchase and sale of real estate and vehicles, and probate proceedings."
+      ],
+      "imageAlt": "Artigas monument and buildings of Plaza Independencia, Montevideo"
+    },
+    "stats": {
+      "eyebrow": "Experience that counts",
+      "items": [
+        { "value": 75863, "prefix": "+", "suffix": "", "from": 0, "label": "companies", "caption": "incorporated in Uruguay" },
+        { "value": 11, "prefix": "+", "suffix": "K", "from": 0, "label": "bylaw amendments", "caption": "successfully completed" },
+        { "value": 1953, "prefix": "", "suffix": "", "from": 1900, "label": "since", "caption": "supporting our clients" }
+      ]
+    },
+    "faq": {
+      "eyebrow": "FAQs",
+      "title": "Frequently asked questions",
+      "ctaText": "Have another question?",
+      "items": [
+        {
+          "q": "What does your advisory service include?",
+          "a": "At VLL we provide comprehensive legal, corporate, accounting, tax and notarial advice. Since 1953, we have supported individuals, companies and local and foreign investors, offering solutions tailored to their needs and goals."
+        },
+        {
+          "q": "How can I get in touch?",
+          "a": "You can message us on WhatsApp, email us at hola@vll.com.uy or call us on (+598) 2900 7576. Our team will guide you based on your needs."
+        },
+        {
+          "q": "Can I open a bank account in Uruguay as a foreigner?",
+          "a": "Foreign individuals and legal entities, whether resident or non-resident, may apply to open bank accounts in Uruguay. At VLL we help you choose the financial institution, prepare the documentation and manage the process, subject to each institution's requirements."
+        },
+        {
+          "q": "What advantages does Uruguay offer for investing and growing a business?",
+          "a": "Uruguay stands out for its political, economic and social stability, legal certainty, strategic location and access to regional markets. It also offers investment incentives and special tax regimes for certain activities."
+        },
+        {
+          "q": "What types of companies can I incorporate?",
+          "a": "We advise on the incorporation of Sociedades Anónimas (SA), Sociedades por Acciones Simplificadas (SAS), Sociedades de Responsabilidad Limitada (SRL), holding companies, branches of foreign companies and other legal structures."
+        },
+        {
+          "q": "Can I outsource my company's accounting, tax and corporate management?",
+          "a": "Yes. That is why we offer outsourcing services covering bookkeeping, tax calculation, filing of tax returns, payroll administration, drafting of minutes and assistance in meeting corporate obligations."
+        },
+        {
+          "q": "What notarial services does VLL offer?",
+          "a": "Our notaries specialise in notarial audits, certifications, powers of attorney, assignments of receivables, pledges, mortgages, purchase and sale of assets and probate, advising both individuals and companies."
+        },
+        {
+          "q": "What is estate planning?",
+          "a": "It is the organisation, protection, management and transfer of personal, family and business assets, by identifying the most suitable legal structures for each situation."
+        },
+        {
+          "q": "Do you provide advice on obtaining residency in Uruguay?",
+          "a": "Yes, we advise on obtaining legal, temporary, permanent and tax residency. We also offer relocation services for foreigners, assistance with immigration procedures and international mobility for executives."
+        }
+      ]
+    },
+    "companies": {
+      "eyebrow": "The basics",
+      "title": "Types of companies in Uruguay",
+      "intro": "A short guide to choosing the right structure. We will help you define the best option for your project.",
+      "disclaimer": "General guidance only. It does not replace professional advice for each specific case.",
+      "whatLabel": "What it is",
+      "forLabel": "Best for",
+      "items": [
+        {
+          "abbr": "SA",
+          "title": "Sociedad Anónima",
+          "what": "A corporation whose capital is divided into shares, with shareholders' liability limited to their contribution.",
+          "for": "Larger-scale projects, with several investors or plans to bring in new partners."
+        },
+        {
+          "abbr": "SAS",
+          "title": "Sociedad por Acciones Simplificada",
+          "what": "A flexible, quick-to-incorporate structure that may have one or more shareholders, with liability limited to their contribution.",
+          "for": "Start-ups and small and medium-sized businesses looking for simplicity and speed."
+        },
+        {
+          "abbr": "SRL",
+          "title": "Sociedad de Responsabilidad Limitada",
+          "what": "A limited liability company whose capital is divided into quotas, with partners' liability limited to their contribution.",
+          "for": "Family businesses or companies with a small number of partners seeking a stable structure."
+        },
+        {
+          "abbr": "Branch",
+          "title": "Branch of a foreign company",
+          "what": "An extension in Uruguay of a company incorporated abroad, operating through a local representative.",
+          "for": "Foreign companies that want to operate in Uruguay while keeping their parent company's structure."
+        }
+      ]
+    },
+    "cta": {
+      "title": "Your story is our commitment,",
+      "highlight": "since 1953",
+      "text": "Tell us about your project and we will guide you on the next step.",
+      "button": "Let's talk on WhatsApp",
+      "secondary": "Other ways to reach us"
+    }
+  },
+  "about": {
+    "hero": {
+      "eyebrow": "About VLL",
+      "title": "Since 1953, we have been leaders in the incorporation of commercial companies in Uruguay",
+      "imageAlt": "Aerial view of Montevideo bay with Palacio Salvo and the port"
+    },
+    "history": {
+      "eyebrow": "Our story",
+      "paragraphs": [
+        "From the very beginning, at Vignoli Laffitte & Lublinerman we have provided professional advice based on experience, integrity and trust, prioritising personal attention and a fast response, and supporting our clients at every stage of the process.",
+        "Over the years, we have diversified our services and built a team of young professionals focused on providing advice and solutions for local and foreign companies.",
+        "Today we are no longer a family business but a professional institution, recognised in Uruguay for the quality of its services. Even so, we remain true to our founding principles: delivering our services to the highest ethical standards, focused on our clients' needs."
+      ],
+      "imageAlt": "Plaza Independencia seen from above, with the port of Montevideo in the background"
+    },
+    "purpose": {
+      "big": "At VLL,",
+      "strong": "our purpose is to add value",
+      "text": "based on the knowledge and experience of our people, for the benefit of our clients, our team and society."
+    },
+    "timeline": {
+      "eyebrow": "Our journey",
+      "title": "From 1953 to today",
+      "items": [
+        { "mark": "1953", "title": "VLL is founded", "text": "A family firm built on experience, integrity and trust." },
+        { "mark": "Over the years", "title": "We diversify our services", "text": "A team of young professionals joins us to serve local and foreign companies." },
+        { "mark": "Today", "title": "A professional institution", "text": "Recognised in Uruguay for the quality of its services and true to its principles." },
+        { "mark": "+75,863", "title": "Companies incorporated", "text": "And more than 11,000 bylaw amendments successfully completed." }
+      ]
+    }
+  },
+  "invest": {
+    "hero": {
+      "eyebrow": "Invest in Uruguay",
+      "title": "Uruguay, the strategic hub",
+      "highlight": "for investors",
+      "imageAlt": "Montevideo bay with Palacio Salvo and the port"
+    },
+    "benefits": {
+      "title": "Uruguay's main advantages",
+      "fiscal": {
+        "title": "Tax incentives",
+        "items": [
+          { "lead": "Territorial taxation:", "text": "Income generated outside Uruguay is tax-exempt." },
+          { "lead": "COMAP:", "text": "Up to 100% IRAE refund for projects aligned with social indicators." },
+          { "lead": "Vivienda Promovida:", "text": "Tax exemptions for real estate projects." },
+          { "lead": "Export refunds:", "text": "3-6% of the FOB value." },
+          { "lead": "Free trade zones:", "text": "Full tax exemption." },
+          { "lead": "Software Law:", "text": "Specific tax benefits for software development companies." },
+          { "lead": "Temporary admission:", "text": "Exemptions for goods in transit." },
+          { "lead": "Trading:", "text": "Reduced taxation of 0.75% on the difference between sale and purchase price." },
+          { "lead": "Free ports and airports:", "text": "Full exemptions for international transit." },
+          { "lead": "Tax Holiday:", "text": "Exemptions for new tax residents (10 years at 0% or 7% for life)." }
+        ]
+      },
+      "stability": {
+        "title": "Stability and democracy",
+        "items": [
+          { "text": "A safe and predictable environment with the lowest country risk in the region." },
+          { "text": "Multilingual and multi-currency." },
+          { "text": "A simple tax system, uniform across the country and equal for locals and foreigners." }
+        ]
+      },
+      "operation": {
+        "title": "Ease of doing business",
+        "items": [
+          { "text": "Bank account opening with international capital mobility." },
+          { "text": "Access to preferential financing." },
+          { "text": "A strategic location in the region to operate across Latin America." }
+        ]
+      }
+    },
+    "regimes": {
+      "imageAlt": "Aerial view of Montevideo's Old City and downtown at sunset",
+      "items": [
+        {
+          "title": "Territorial taxation",
+          "items": [
+            { "text": "Income generated outside Uruguayan territory is tax-exempt." },
+            { "text": "Specific criteria apply to shared income or online services." },
+            { "text": "Exceptions apply to personal income from movable capital." }
+          ]
+        },
+        {
+          "title": "Trading",
+          "items": [
+            { "text": "Reduced tax of 0.75% on the difference between purchase and sale price." },
+            { "text": "Goods do not physically enter Uruguay." },
+            { "text": "No other expenses may be deducted." }
+          ]
+        },
+        {
+          "title": "Vivienda Promovida",
+          "items": [{ "text": "Full tax exemptions for promoted real estate projects." }]
+        }
+      ]
+    },
+    "zones": {
+      "freeZone": {
+        "title": "Free trade zone",
+        "items": [
+          { "lead": "Tax benefits:", "text": "Full tax exemption (except social security)." },
+          { "lead": "Inventory and cost optimisation:", "text": "Lower administrative costs and logistics improvements." },
+          { "lead": "Flexible operations:", "text": "Product customisation without losing origin status." },
+          { "lead": "Staff:", "text": "At least 75% of employees must be Uruguayan." }
+        ]
+      },
+      "ports": {
+        "title": "Free ports and airports",
+        "items": [
+          { "lead": "100% exemption", "text": "from income tax for transit operations, with a 5% import limit." },
+          { "lead": "Customisation", "text": "of goods allowed in bonded warehouses." },
+          { "text": "For Uruguayan companies this must be their only activity, and services are not allowed." }
+        ]
+      },
+      "map": {
+        "label": "Map of Uruguay showing free trade zones, commercial ports and international airports",
+        "freeZones": "Free trade zones",
+        "ports": "Commercial ports",
+        "airports": "International airports"
+      }
+    },
+    "residences": {
+      "title": "Residency",
+      "items": [
+        "Tax residency",
+        "Legal or immigration residency",
+        "Tax residency – Tax Residency Certificate and Tax Holiday"
+      ],
+      "text": "We advise individuals who wish to obtain tax residency in Uruguay, including obtaining tax residency certificates to present in other countries and applying the Tax Holiday for new residents.",
+      "imageAlt": "Palacio Salvo and palm trees in Plaza Independencia, Montevideo"
+    }
+  },
+  "contactPage": {
+    "hero": {
+      "eyebrow": "Contact",
+      "title": "Your story is our commitment,",
+      "highlight": "since 1953",
+      "lead": "Message us on WhatsApp, give us a call or visit us at Plaza Independencia.",
+      "call": "Call",
+      "imageAlt": "Plaza Independencia in Montevideo seen from above"
+    },
+    "channels": {
+      "title": "Get in touch",
+      "phone": "Phone",
+      "whatsapp": "WhatsApp",
+      "email": "Email",
+      "address": "Address"
+    },
+    "location": {
+      "eyebrow": "Where to find us",
+      "title": "In the heart of Montevideo",
+      "text": "Our office is at Plaza Independencia 808, 11th floor, between the Old City (Ciudad Vieja) and downtown Montevideo.",
+      "directions": "Get directions",
+      "mapTitle": "Map of Plaza Independencia 808, Montevideo",
+      "mapLoad": "View map",
+      "imageAlt": "Plaza Independencia with Palacio Salvo and palm trees, Montevideo"
+    },
+    "form": {
+      "eyebrow": "Form",
+      "title": "Send us your enquiry",
+      "intro": "Fill in the form and we will get back to you shortly.",
+      "name": "Full name",
+      "company": "Company",
+      "email": "Email",
+      "phone": "Phone",
+      "topic": "Subject",
+      "topicPlaceholder": "Choose an option",
+      "topics": [
+        "Company incorporation",
+        "Accounting and tax outsourcing",
+        "Free trade zones",
+        "Bank account opening",
+        "Notarial services",
+        "Residency in Uruguay",
+        "Other"
+      ],
+      "message": "Message",
+      "consent": "I agree that VLL may use this information solely to respond to my enquiry.",
+      "required": "Required",
+      "optional": "Optional",
+      "submit": "Send enquiry",
+      "sending": "Sending…",
+      "success": "Thank you! We have received your enquiry and will be in touch shortly.",
+      "error": "We could not send the form. Please try again or message us on WhatsApp."
+    }
+  }
+}

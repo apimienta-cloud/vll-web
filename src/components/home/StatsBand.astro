@@ -1,0 +1,72 @@
+---
+import Stat from '../ui/Stat.astro';
+import Franja from '../brand/Franja.astro';
+import { t, NUMBER_LOCALE, type Lang } from '../../i18n';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const s = t(lang).home.stats;
+---
+
+<section class="section section--light stats-band" aria-labelledby="stats-title">
+  <div class="container">
+    <div class="stats-band__head">
+      <h2 class="eyebrow" id="stats-title" data-reveal>{s.eyebrow}</h2>
+      <Franja groups={2} width="7rem" />
+    </div>
+    <div class="stats-band__grid">
+      {
+        s.items.map((it, i) => (
+          <Stat
+            value={it.value}
+            from={it.from}
+            prefix={it.prefix}
+            suffix={it.suffix}
+            label={it.label}
+            caption={it.caption}
+            locale={NUMBER_LOCALE[lang]}
+            delay={i * 100}
+          />
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .stats-band__head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: clamp(2rem, 1.5rem + 2vw, 3.5rem);
+  }
+  .stats-band__head h2 {
+    font-size: var(--fs-sm);
+  }
+  .stats-band__grid {
+    display: grid;
+    gap: var(--space-7);
+  }
+  @media (min-width: 900px) {
+    .stats-band__grid {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0;
+    }
+    .stats-band__grid > :global(*) {
+      padding-inline: clamp(1.5rem, 0.5rem + 2vw, 3rem);
+      border-left: 1px solid var(--c-line-light);
+    }
+    .stats-band__grid > :global(:first-child) {
+      padding-left: 0;
+      border-left: 0;
+    }
+  }
+  @media (max-width: 899px) {
+    .stats-band__grid > :global(* + *) {
+      padding-top: var(--space-7);
+      border-top: 1px solid var(--c-line-light);
+    }
+  }
+</style>

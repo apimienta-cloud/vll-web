@@ -1,0 +1,92 @@
+---
+/**
+ * Datos estructurados (JSON-LD) comunes a todas las páginas:
+ * - ProfessionalService / AccountingService: el estudio (nombre, dirección, teléfono,
+ *   horario, año de fundación, redes).
+ * - WebSite: en la home.
+ * - BreadcrumbList: en las páginas internas.
+ * La FAQPage está en src/components/home/Faq.astro.
+ */
+import { SITE, CONTACT, SOCIAL, OPENING_HOURS } from '../../config';
+import { t, path, HTML_LANG, type Lang, type PageKey } from '../../i18n';
+
+interface Props {
+  lang: Lang;
+  page: PageKey;
+}
+const { lang, page } = Astro.props;
+const d = t(lang);
+const site = Astro.site!;
+const abs = (p: string) => new URL(p, site).href;
+const orgId = abs('/#organizacion');
+
+const organization = {
+  '@context': 'https://schema.org',
+  '@type': ['ProfessionalService', 'AccountingService'],
+  '@id': orgId,
+  name: SITE.name,
+  legalName: 'Vignoli Laffitte & Lublinerman',
+  alternateName: ['VLL', 'Vignoli Laffitte Lublinerman', 'VLL Estudio'],
+  description: d.meta.home.description,
+  url: abs(path('home', lang)),
+  logo: abs('/icon-512.png'),
+  image: abs('/og-image.jpg'),
+  telephone: CONTACT.phone.tel,
+  email: CONTACT.email,
+  foundingDate: String(SITE.foundingYear),
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: CONTACT.address.street,
+    addressLocality: CONTACT.address.city,
+    postalCode: CONTACT.address.postalCode,
+    addressCountry: CONTACT.address.country,
+  },
+  areaServed: { '@type': 'Country', name: 'Uruguay' },
+  knowsLanguage: ['es', 'en', 'pt'],
+  openingHoursSpecification: OPENING_HOURS.map((h) => ({
+    '@type': 'OpeningHoursSpecification',
+    dayOfWeek: h.days,
+    opens: h.opens,
+    closes: h.closes,
+  })),
+  contactPoint: [
+    {
+      '@type': 'ContactPoint',
+      contactType: 'customer service',
+      telephone: CONTACT.mobile.tel,
+      availableLanguage: ['Spanish', 'English', 'Portuguese'],
+    },
+  ],
+  sameAs: [SOCIAL.linkedin, SOCIAL.x],
+};
+
+const graph: object[] = [organization];
+
+if (page === 'home') {
+  graph.push({
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: SITE.name,
+    alternateName: 'VLL',
+    url: abs(path('home', lang)),
+    inLanguage: HTML_LANG[lang],
+    publisher: { '@id': orgId },
+  });
+} else {
+  const label: Record<Exclude<PageKey, 'home'>, string> = {
+    about: d.nav.about,
+    contact: d.nav.contact,
+    invest: d.nav.invest,
+  };
+  graph.push({
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: d.nav.home, item: abs(path('home', lang)) },
+      { '@type': 'ListItem', position: 2, name: label[page], item: abs(path(page, lang)) },
+    ],
+  });
+}
+---
+
+{graph.map((g) => <script type="application/ld+json" set:html={JSON.stringify(g)} />)}

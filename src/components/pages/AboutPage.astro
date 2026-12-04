@@ -1,0 +1,26 @@
+---
+/** Sobre VLL (se reutiliza para /sobre-vll/, /en/about-vll/ y /pt/sobre-a-vll/). */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../ui/PageHero.astro';
+import History from '../about/History.astro';
+import Purpose from '../about/Purpose.astro';
+import Timeline from '../about/Timeline.astro';
+import FinalCta from '../home/FinalCta.astro';
+import heroImg from '../../assets/photos/bahia-montevideo-salvo.jpg';
+import { t, type Lang } from '../../i18n';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const d = t(lang);
+const a = d.about;
+---
+
+<BaseLayout title={d.meta.about.title} description={d.meta.about.description} lang={lang} page="about">
+  <PageHero eyebrow={a.hero.eyebrow} title={a.hero.title} image={heroImg} imageAlt={a.hero.imageAlt} imagePosition="60% center" />
+  <History lang={lang} />
+  <Purpose lang={lang} />
+  <Timeline lang={lang} />
+  <FinalCta lang={lang} />
+</BaseLayout>

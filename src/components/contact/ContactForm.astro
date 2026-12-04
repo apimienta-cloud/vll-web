@@ -1,0 +1,217 @@
+---
+/**
+ * Formulario de contacto. Se muestra solo si SHOW_CONTACT_FORM = true (src/config.ts).
+ * Envío configurable en CONTACT_FORM (Netlify Forms o endpoint propio).
+ */
+import Button from '../ui/Button.astro';
+import SectionHeading from '../ui/SectionHeading.astro';
+import { CONTACT_FORM } from '../../config';
+import { t, type Lang } from '../../i18n';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const f = t(lang).contactPage.form;
+const isNetlify = CONTACT_FORM.provider === 'netlify';
+const formName = `${CONTACT_FORM.name}-${lang}`;
+---
+
+<section class="section section--white contact-form" id="formulario" aria-labelledby="form-title">
+  <div class="container contact-form__grid">
+    <SectionHeading eyebrow={f.eyebrow} title={f.title} intro={f.intro} ornament="dash" id="form-title" />
+
+    <form
+      class="cf"
+      name={formName}
+      method="POST"
+      action={isNetlify ? undefined : CONTACT_FORM.action}
+      data-netlify={isNetlify ? 'true' : undefined}
+      netlify-honeypot={isNetlify ? 'empresa_web' : undefined}
+      data-contact-form
+      data-msg-sending={f.sending}
+      data-msg-success={f.success}
+      data-msg-error={f.error}
+    >
+      {isNetlify && <input type="hidden" name="form-name" value={formName} />}
+      <input type="hidden" name="idioma" value={lang} />
+      <p class="cf__hp" aria-hidden="true">
+        <label>No completar <input name="empresa_web" tabindex="-1" autocomplete="off" /></label>
+      </p>
+
+      <div class="cf__row">
+        <div class="cf__field">
+          <label for={`cf-name-${lang}`}>{f.name} <span class="cf__req">*<span class="sr-only"> {f.required}</span></span></label>
+          <input id={`cf-name-${lang}`} name="nombre" type="text" autocomplete="name" required />
+        </div>
+        <div class="cf__field">
+          <label for={`cf-company-${lang}`}>{f.company} <span class="cf__opt">({f.optional})</span></label>
+          <input id={`cf-company-${lang}`} name="empresa" type="text" autocomplete="organization" />
+        </div>
+      </div>
+      <div class="cf__row">
+        <div class="cf__field">
+          <label for={`cf-email-${lang}`}>{f.email} <span class="cf__req">*<span class="sr-only"> {f.required}</span></span></label>
+          <input id={`cf-email-${lang}`} name="email" type="email" autocomplete="email" required />
+        </div>
+        <div class="cf__field">
+          <label for={`cf-phone-${lang}`}>{f.phone} <span class="cf__opt">({f.optional})</span></label>
+          <input id={`cf-phone-${lang}`} name="telefono" type="tel" autocomplete="tel" />
+        </div>
+      </div>
+      <div class="cf__field">
+        <label for={`cf-topic-${lang}`}>{f.topic}</label>
+        <select id={`cf-topic-${lang}`} name="tema">
+          <option value="">{f.topicPlaceholder}</option>
+          {f.topics.map((tp) => <option>{tp}</option>)}
+        </select>
+      </div>
+      <div class="cf__field">
+        <label for={`cf-msg-${lang}`}>{f.message} <span class="cf__req">*<span class="sr-only"> {f.required}</span></span></label>
+        <textarea id={`cf-msg-${lang}`} name="mensaje" rows="5" required></textarea>
+      </div>
+      <label class="cf__consent">
+        <input type="checkbox" name="consentimiento" required />
+        <span>{f.consent}</span>
+      </label>
+      <div class="cf__actions">
+        <Button type="submit" variant="primary" size="lg" icon="arrow">{f.submit}</Button>
+        <p class="cf__status" role="status" aria-live="polite" data-form-status></p>
+      </div>
+    </form>
+  </div>
+</section>
+
+<script>
+  // Envío por fetch (sin recargar). Sin JS, el form se envía normalmente.
+  document.querySelectorAll<HTMLFormElement>('[data-contact-form]').forEach((form) => {
+    const status = form.querySelector<HTMLElement>('[data-form-status]')!;
+    const btn = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+    form.addEventListener('submit', async (e) => {
+      if (!form.checkValidity()) return;
+      e.preventDefault();
+      btn.disabled = true;
+      status.dataset.state = 'sending';
+      status.textContent = form.dataset.msgSending!;
+      try {
+        const res = await fetch(form.getAttribute('action') || '/', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded', Accept: 'application/json' },
+          body: new URLSearchParams(new FormData(form) as unknown as Record<string, string>).toString(),
+        });
+        if (!res.ok) throw new Error(String(res.status));
+        form.reset();
+        status.dataset.state = 'ok';
+        status.textContent = form.dataset.msgSuccess!;
+      } catch {
+        status.dataset.state = 'error';
+        status.textContent = form.dataset.msgError!;
+      } finally {
+        btn.disabled = false;
+      }
+    });
+  });
+</script>
+
+<style>
+  .contact-form__grid {
+    display: grid;
+    gap: var(--space-7);
+  }
+  @media (min-width: 1024px) {
+    .contact-form__grid {
+      grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+      align-items: start;
+    }
+  }
+  .cf {
+    display: grid;
+    gap: var(--space-5);
+  }
+  .cf__row {
+    display: grid;
+    gap: var(--space-5);
+  }
+  @media (min-width: 640px) {
+    .cf__row {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .cf__field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+  .cf label {
+    font-size: var(--fs-sm);
+    font-weight: var(--fw-semibold);
+  }
+  .cf__req {
+    color: var(--c-blue);
+  }
+  .cf__opt {
+    font-weight: var(--fw-regular);
+    color: var(--c-ink-muted);
+  }
+  .cf input:not([type='checkbox']),
+  .cf select,
+  .cf textarea {
+    width: 100%;
+    min-height: 52px;
+    padding: 0.8rem 1rem;
+    border: 1px solid rgb(0 10 36 / 0.25);
+    border-radius: 0;
+    background: var(--c-gray-100);
+    font: inherit;
+    color: var(--c-ink);
+    transition:
+      border-color var(--dur-fast),
+      background-color var(--dur-fast);
+  }
+  .cf textarea {
+    resize: vertical;
+  }
+  .cf input:focus-visible,
+  .cf select:focus-visible,
+  .cf textarea:focus-visible {
+    outline: 3px solid var(--c-blue);
+    outline-offset: 0;
+    background: var(--c-white);
+  }
+  .cf input:user-invalid,
+  .cf textarea:user-invalid {
+    border-color: #c4252b;
+  }
+  .cf__consent {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-3);
+    font-weight: var(--fw-regular) !important;
+  }
+  .cf__consent input {
+    width: 1.25rem;
+    height: 1.25rem;
+    margin-top: 0.15rem;
+    accent-color: var(--c-blue);
+  }
+  .cf__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-5);
+  }
+  .cf__status {
+    font-size: var(--fs-sm);
+    font-weight: var(--fw-semibold);
+  }
+  .cf__status[data-state='ok'] {
+    color: var(--c-mint-text);
+  }
+  .cf__status[data-state='error'] {
+    color: #c4252b;
+  }
+  .cf__hp {
+    position: absolute;
+    left: -9999px;
+  }
+</style>

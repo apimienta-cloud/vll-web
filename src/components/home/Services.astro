@@ -1,0 +1,82 @@
+---
+import NotchCard from '../ui/NotchCard.astro';
+import GeoIcon from '../brand/GeoIcon.astro';
+import Franja from '../brand/Franja.astro';
+import Button from '../ui/Button.astro';
+import { t, path, type Lang } from '../../i18n';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const s = t(lang).home.services;
+
+const look = [
+  { variant: 'blue', icon: 'grilla', iconBg: 'white' },
+  { variant: 'navy', icon: 'diamante', iconBg: 'white' },
+  { variant: 'mint', icon: 'rombo', iconBg: 'navy' },
+] as const;
+---
+
+<section class="section section--light services" id="servicios" aria-labelledby="services-title">
+  <div class="container">
+    <div class="services__head">
+      <h2 class="eyebrow" id="services-title" data-reveal>{s.eyebrow}</h2>
+      <Franja groups={4} width="clamp(10rem, 7rem + 10vw, 17rem)" />
+    </div>
+    <div class="services__grid">
+      {
+        s.items.map((item, i) => (
+          <NotchCard variant={look[i].variant} title={item.title} titleSize="lg" delay={i * 90}>
+            <GeoIcon slot="icon" name={look[i].icon} size="3.75rem" bg={look[i].iconBg} />
+            <p>{item.text}</p>
+            <Button slot="footer" href={path('contact', lang)} variant="link" icon="arrow" class="services__more">
+              {s.more}
+              <span class="sr-only">: {item.title}</span>
+            </Button>
+          </NotchCard>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .services__head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-5);
+    margin-bottom: clamp(2rem, 1.5rem + 2vw, 3.5rem);
+  }
+  .services__head h2 {
+    font-size: var(--fs-sm);
+  }
+  .services__grid {
+    display: grid;
+    gap: var(--space-5);
+  }
+  @media (min-width: 768px) and (max-width: 1023px) {
+    .services__grid {
+      grid-template-columns: 1fr 1fr;
+    }
+    .services__grid > :global(:last-child) {
+      grid-column: 1 / -1;
+    }
+  }
+  @media (min-width: 1024px) {
+    .services__grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  .services__grid :global(.notch-card) {
+    min-height: 100%;
+  }
+  .services__grid :global(.notch-card p) {
+    font-size: var(--fs-base);
+  }
+  .services :global(.services__more) {
+    margin-top: auto;
+    color: inherit;
+  }
+</style>

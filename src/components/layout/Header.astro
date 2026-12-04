@@ -1,0 +1,347 @@
+---
+import Logo from '../brand/Logo.astro';
+import Franja from '../brand/Franja.astro';
+import LangSwitch from './LangSwitch.astro';
+import Button from '../ui/Button.astro';
+import { t, path, whatsappUrl, type Lang, type PageKey } from '../../i18n';
+import { CONTACT } from '../../config';
+
+interface Props {
+  lang: Lang;
+  page: PageKey;
+  alternates: Record<Lang, string>;
+  /** overlay: transparente sobre un hero oscuro; solid: fondo navy desde el inicio */
+  variant?: 'overlay' | 'solid';
+}
+const { lang, page, alternates, variant = 'overlay' } = Astro.props;
+const d = t(lang);
+
+const links = [
+  { label: d.nav.home, href: path('home', lang), current: page === 'home' },
+  { label: d.nav.services, href: path('home', lang, 'servicios') },
+  { label: d.nav.about, href: path('about', lang), current: page === 'about' },
+  { label: d.nav.faq, href: path('home', lang, 'faq') },
+];
+const contactHref = path('contact', lang);
+---
+
+<header class:list={['site-header', `site-header--${variant}`]} data-header>
+  <div class="container--wide site-header__bar">
+    <a class="site-header__brand" href={path('home', lang)} aria-label={d.nav.homeLink}>
+      <Logo variant="white" label="" class="site-header__logo" />
+    </a>
+
+    <nav class="site-header__nav" aria-label={d.nav.mainNav}>
+      <ul>
+        {
+          links.map((l) => (
+            <li>
+              <a href={l.href} aria-current={l.current ? 'page' : undefined}>
+                {l.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class="site-header__actions">
+      <LangSwitch lang={lang} alternates={alternates} class="site-header__lang" />
+      <Button href={contactHref} variant={page === 'contact' ? 'mint' : 'primary'} class="site-header__cta" aria-current={page === 'contact' ? 'page' : undefined}>
+        {d.nav.contact}
+      </Button>
+      <button
+        class="site-header__toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        data-menu-toggle
+        data-label-open={d.nav.openMenu}
+        data-label-close={d.nav.closeMenu}
+      >
+        <span class="sr-only" data-menu-label>{d.nav.openMenu}</span>
+        <span class="burger" aria-hidden="true"><span></span><span></span><span></span></span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Menú móvil -->
+  <div class="mobile-menu" id="mobile-menu" hidden data-menu>
+    <div class="container mobile-menu__inner">
+      <nav aria-label={d.nav.mainNav}>
+        <ul class="mobile-menu__links">
+          {
+            links.map((l) => (
+              <li>
+                <a href={l.href} aria-current={l.current ? 'page' : undefined}>
+                  {l.label}
+                </a>
+              </li>
+            ))
+          }
+          <li>
+            <a href={contactHref} aria-current={page === 'contact' ? 'page' : undefined}>{d.nav.contact}</a>
+          </li>
+        </ul>
+      </nav>
+      <Button href={whatsappUrl(lang)} variant="whatsapp" size="lg" external class="mobile-menu__wa">
+        {d.whatsapp.cta}
+      </Button>
+      <div class="mobile-menu__meta">
+        <a href={`tel:${CONTACT.phone.tel}`}>{CONTACT.phone.display}</a>
+        <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
+        <LangSwitch lang={lang} alternates={alternates} />
+      </div>
+      <Franja groups={4} width="12rem" animate={false} class="mobile-menu__franja" />
+    </div>
+  </div>
+</header>
+
+<script>
+  const header = document.querySelector<HTMLElement>('[data-header]');
+  const toggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
+  const menu = document.querySelector<HTMLElement>('[data-menu]');
+  const label = document.querySelector<HTMLElement>('[data-menu-label]');
+
+  // Fondo sólido al hacer scroll
+  if (header) {
+    const onScroll = () => header.classList.toggle('is-scrolled', window.scrollY > 24);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+  }
+
+  // Menú móvil
+  if (header && toggle && menu && label) {
+    const setOpen = (open: boolean, returnFocus = true) => {
+      toggle.setAttribute('aria-expanded', String(open));
+      label.textContent = open ? toggle.dataset.labelClose! : toggle.dataset.labelOpen!;
+      menu.hidden = !open;
+      header.classList.toggle('is-open', open);
+      document.documentElement.classList.toggle('menu-open', open);
+      if (open) menu.querySelector<HTMLAnchorElement>('a')?.focus();
+      else if (returnFocus) toggle.focus();
+    };
+    toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !menu.hidden) setOpen(false);
+    });
+    // Cerrar al navegar (incluye anclas de la misma página)
+    menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setOpen(false, false)));
+    // Si se agranda la ventana con el menú abierto, cerrarlo
+    window.matchMedia('(min-width: 1024px)').addEventListener('change', (m) => {
+      if (m.matches && !menu.hidden) setOpen(false, false);
+    });
+  }
+</script>
+
+<style>
+  .site-header {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 50;
+    color: var(--c-white);
+    transition:
+      background-color var(--dur) ease,
+      box-shadow var(--dur) ease;
+  }
+  .site-header--solid,
+  .site-header.is-scrolled,
+  .site-header.is-open {
+    background: rgb(0 10 36 / 0.94);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: 0 1px 0 rgb(255 255 255 / 0.08);
+  }
+  .site-header--overlay:not(.is-scrolled):not(.is-open) {
+    background: linear-gradient(to bottom, rgb(0 10 36 / 0.55), rgb(0 10 36 / 0));
+  }
+
+  .site-header__bar {
+    display: flex;
+    align-items: center;
+    gap: var(--space-6);
+    height: var(--header-h);
+  }
+  .site-header__brand {
+    display: block;
+    flex: none;
+    padding-block: var(--space-2);
+  }
+  .site-header :global(.site-header__logo) {
+    width: clamp(10.5rem, 8rem + 6vw, 13.5rem);
+  }
+
+  .site-header__nav {
+    display: none;
+    margin-left: auto;
+  }
+  .site-header__nav ul {
+    display: flex;
+    gap: clamp(1rem, 0.2rem + 1.4vw, 2.25rem);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .site-header__nav a {
+    position: relative;
+    display: inline-block;
+    padding-block: 0.75rem;
+    font-size: var(--fs-sm);
+    font-weight: var(--fw-medium);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .site-header__nav a::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0.4rem;
+    height: 2px;
+    background: var(--c-mint);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--dur) var(--ease-out);
+  }
+  .site-header__nav a:hover::after,
+  .site-header__nav a[aria-current='page']::after {
+    transform: scaleX(1);
+  }
+
+  .site-header__actions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    margin-left: auto;
+  }
+  .site-header :global(.site-header__lang),
+  .site-header :global(.site-header__cta) {
+    display: none;
+  }
+  .site-header :global(.site-header__cta) {
+    min-height: 44px;
+    padding-inline: 1.25em;
+  }
+
+  .site-header__toggle {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    margin-right: -10px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+  }
+  .burger {
+    position: relative;
+    display: block;
+    width: 26px;
+    height: 18px;
+  }
+  .burger span {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: currentColor;
+    transition:
+      transform var(--dur) var(--ease-out),
+      opacity var(--dur-fast);
+  }
+  .burger span:nth-child(1) {
+    top: 0;
+  }
+  .burger span:nth-child(2) {
+    top: 8px;
+    width: 70%;
+  }
+  .burger span:nth-child(3) {
+    top: 16px;
+  }
+  [aria-expanded='true'] .burger span:nth-child(1) {
+    transform: translateY(8px) rotate(45deg);
+  }
+  [aria-expanded='true'] .burger span:nth-child(2) {
+    opacity: 0;
+  }
+  [aria-expanded='true'] .burger span:nth-child(3) {
+    transform: translateY(-8px) rotate(-45deg);
+  }
+
+  @media (min-width: 1024px) {
+    .site-header__nav {
+      display: block;
+    }
+    .site-header__actions {
+      margin-left: 0;
+    }
+    .site-header :global(.site-header__lang) {
+      display: block;
+    }
+    .site-header :global(.site-header__cta) {
+      display: inline-flex;
+    }
+    .site-header__toggle {
+      display: none;
+    }
+  }
+
+  /* Menú móvil */
+  .mobile-menu {
+    height: calc(100dvh - var(--header-h));
+    overflow-y: auto;
+    background: var(--c-navy-900);
+    animation: menu-in var(--dur) var(--ease-out);
+  }
+  .mobile-menu__inner {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+    padding-block: var(--space-6) var(--space-7);
+  }
+  .mobile-menu__links {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .mobile-menu__links a {
+    display: block;
+    padding-block: 0.7rem;
+    border-bottom: 1px solid var(--c-line-dark);
+    font-size: clamp(1.5rem, 1.2rem + 1.5vw, 2rem);
+    font-weight: var(--fw-bold);
+    letter-spacing: -0.01em;
+    text-decoration: none;
+  }
+  .mobile-menu__links a[aria-current='page'] {
+    color: var(--c-mint);
+  }
+  .mobile-menu :global(.mobile-menu__wa) {
+    align-self: stretch;
+  }
+  .mobile-menu__meta {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    font-size: var(--fs-sm);
+    color: rgb(255 255 255 / 0.85);
+  }
+  .mobile-menu__meta a {
+    text-decoration: none;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+  }
+  @keyframes menu-in {
+    from {
+      opacity: 0;
+      transform: translateY(-8px);
+    }
+  }
+  :global(html.menu-open) {
+    overflow: hidden;
+  }
+</style>

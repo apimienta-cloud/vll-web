@@ -1,0 +1,99 @@
+---
+/** Información básica de sociedades. TEXTO A VALIDAR POR VLL (borrador). */
+import NotchCard from '../ui/NotchCard.astro';
+import SectionHeading from '../ui/SectionHeading.astro';
+import { t, type Lang } from '../../i18n';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const c = t(lang).home.companies;
+const variants = ['blue', 'navy', 'mint', 'navy-800'] as const;
+---
+
+<Fragment set:html="<!-- TEXTO A VALIDAR POR VLL: sección 'Tipos de sociedades' (borrador) -->" />
+<section class="section section--light companies" id="tipos-de-sociedades" aria-labelledby="companies-title">
+  <div class="container">
+    <SectionHeading eyebrow={c.eyebrow} title={c.title} intro={c.intro} ornament="franja" id="companies-title" />
+    <div class="companies__grid">
+      {
+        c.items.map((it, i) => (
+          <NotchCard variant={variants[i]} delay={i * 80}>
+            <p class="companies__abbr" aria-hidden="true">
+              {it.abbr}
+            </p>
+            <h3 class="companies__name">{it.title}</h3>
+            <dl class="companies__dl">
+              <div>
+                <dt>{c.whatLabel}</dt>
+                <dd>{it.what}</dd>
+              </div>
+              <div>
+                <dt>{c.forLabel}</dt>
+                <dd>{it.for}</dd>
+              </div>
+            </dl>
+          </NotchCard>
+        ))
+      }
+    </div>
+    <p class="companies__disclaimer">{c.disclaimer}</p>
+  </div>
+</section>
+
+<style>
+  .companies__grid {
+    display: grid;
+    gap: var(--space-5);
+    margin-top: clamp(2.5rem, 2rem + 2vw, 4rem);
+  }
+  @media (min-width: 700px) {
+    .companies__grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  @media (min-width: 1200px) {
+    .companies__grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+  .companies__grid :global(.notch-card) {
+    gap: var(--space-3);
+  }
+  .companies__grid .companies__abbr {
+    font-size: clamp(2.5rem, 2rem + 2vw, 3.75rem);
+    font-weight: var(--fw-extrabold);
+    line-height: 1;
+    letter-spacing: -0.03em;
+  }
+  .companies__name {
+    font-size: var(--fs-base);
+    font-weight: var(--fw-bold);
+    line-height: 1.3;
+  }
+  .companies__dl {
+    margin: var(--space-3) 0 0;
+    font-size: var(--fs-sm);
+    line-height: 1.5;
+  }
+  .companies__dl div {
+    padding-block: var(--space-3);
+    border-top: 1px solid var(--line);
+  }
+  .companies__dl dt {
+    font-size: var(--fs-xs);
+    font-weight: var(--fw-semibold);
+    letter-spacing: var(--ls-eyebrow);
+    text-transform: uppercase;
+    opacity: 0.85;
+  }
+  .companies__dl dd {
+    margin: var(--space-1) 0 0;
+  }
+  .companies__disclaimer {
+    margin-top: var(--space-5);
+    font-size: var(--fs-xs);
+    color: var(--c-ink-muted);
+  }
+</style>

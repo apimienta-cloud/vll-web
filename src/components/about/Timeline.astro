@@ -1,0 +1,107 @@
+---
+/** Trayectoria en pasos horizontales (1953 → hoy). TEXTO A VALIDAR POR VLL. */
+import SectionHeading from '../ui/SectionHeading.astro';
+import { t, type Lang } from '../../i18n';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const tl = t(lang).about.timeline;
+---
+
+<Fragment set:html="<!-- TEXTO A VALIDAR POR VLL: trayectoria -->" />
+<section class="section section--navy timeline" aria-labelledby="timeline-title">
+  <div class="container">
+    <SectionHeading eyebrow={tl.eyebrow} title={tl.title} ornament="franja" id="timeline-title" />
+    <ol class="timeline__list">
+      {
+        tl.items.map((it, i) => (
+          <li class="timeline__item" data-reveal style={`--reveal-delay:${i * 110}ms`}>
+            <span class="timeline__dot" aria-hidden="true" />
+            <p class="timeline__mark">{it.mark}</p>
+            <h3 class="timeline__title">{it.title}</h3>
+            <p class="timeline__text">{it.text}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<style>
+  .timeline__list {
+    position: relative;
+    display: grid;
+    gap: var(--space-7);
+    margin: clamp(2.5rem, 2rem + 2vw, 4rem) 0 0;
+    padding: 0 0 0 var(--space-6);
+    list-style: none;
+    counter-reset: step;
+  }
+  /* Línea: vertical en móvil, horizontal en escritorio */
+  .timeline__list::before {
+    content: '';
+    position: absolute;
+    left: 7px;
+    top: 8px;
+    bottom: 8px;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--c-blue), var(--c-mint));
+  }
+  .timeline__item {
+    position: relative;
+  }
+  .timeline__dot {
+    position: absolute;
+    left: calc(-1 * var(--space-6));
+    top: 0.35rem;
+    width: 16px;
+    height: 16px;
+    background: var(--c-mint);
+    clip-path: polygon(0 0, 100% 100%, 0 100%);
+  }
+  .timeline__item:first-child .timeline__dot {
+    background: var(--c-blue-light);
+  }
+  .timeline__mark {
+    font-size: clamp(1.75rem, 1.3rem + 1.8vw, 3rem);
+    font-weight: var(--fw-extrabold);
+    line-height: 1;
+    letter-spacing: -0.02em;
+    color: var(--c-mint);
+  }
+  .timeline__item:first-child .timeline__mark {
+    color: var(--c-blue-light);
+  }
+  .timeline__title {
+    margin-top: var(--space-3);
+    font-size: var(--fs-h4);
+  }
+  .timeline__text {
+    margin-top: var(--space-2);
+    max-width: 22rem;
+    font-size: var(--fs-sm);
+    color: rgb(255 255 255 / 0.78);
+  }
+  @media (min-width: 900px) {
+    .timeline__list {
+      grid-template-columns: repeat(4, 1fr);
+      gap: var(--space-6);
+      padding: var(--space-7) 0 0;
+    }
+    .timeline__list::before {
+      left: 0;
+      right: 0;
+      top: 7px;
+      bottom: auto;
+      width: auto;
+      height: 2px;
+      background: linear-gradient(to right, var(--c-blue), var(--c-mint));
+    }
+    .timeline__dot {
+      left: 0;
+      top: calc(-1 * var(--space-7));
+    }
+  }
+</style>

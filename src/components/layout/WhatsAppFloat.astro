@@ -1,0 +1,115 @@
+---
+/**
+ * Botón flotante de WhatsApp (todas las páginas salvo WHATSAPP.hideOn).
+ * Color configurable en src/config.ts → WHATSAPP.floatStyle.
+ */
+import WhatsAppIcon from '../icons/WhatsAppIcon.astro';
+import { WHATSAPP } from '../../config';
+import { t, whatsappUrl, type Lang, type PageKey } from '../../i18n';
+
+interface Props {
+  lang: Lang;
+  page: PageKey;
+  /** Forzar estilo (para comparar variantes) */
+  styleOverride?: 'brand' | 'whatsapp';
+}
+const { lang, page, styleOverride } = Astro.props;
+const d = t(lang);
+const hidden = WHATSAPP.hideOn.includes(page);
+const style = styleOverride ?? WHATSAPP.floatStyle;
+---
+
+{
+  !hidden && (
+    <a
+      class:list={['wa-float', `wa-float--${style}`]}
+      href={whatsappUrl(lang)}
+      target="_blank"
+      rel="noopener"
+      aria-label={`${d.whatsapp.float} ${d.whatsapp.newTab}`}
+      data-wa-float
+    >
+      <WhatsAppIcon class="wa-float__icon" />
+      <span class="wa-float__label" aria-hidden="true">
+        {d.whatsapp.float}
+      </span>
+    </a>
+  )
+}
+
+<style>
+  .wa-float {
+    position: fixed;
+    right: max(1rem, env(safe-area-inset-right));
+    bottom: max(1rem, env(safe-area-inset-bottom));
+    z-index: 40;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    height: 60px;
+    min-width: 60px;
+    padding: 0 18px;
+    border-radius: 30px;
+    text-decoration: none;
+    box-shadow:
+      0 10px 30px rgb(0 10 36 / 0.28),
+      0 2px 6px rgb(0 10 36 / 0.2);
+    transition:
+      transform var(--dur) var(--ease-out),
+      box-shadow var(--dur) var(--ease-out);
+    animation: wa-in 600ms var(--ease-out) 800ms both;
+  }
+  .wa-float--brand {
+    background: var(--c-mint);
+    color: var(--c-navy-900);
+  }
+  .wa-float--whatsapp {
+    background: #25d366;
+    color: #fff;
+  }
+  .wa-float__icon {
+    width: 26px;
+    height: 26px;
+    flex: none;
+  }
+  /* La etiqueta se despliega en hover/foco (en escritorio) */
+  .wa-float__label {
+    max-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    font-size: var(--fs-sm);
+    font-weight: var(--fw-bold);
+    transition: max-width var(--dur-slow) var(--ease-out);
+  }
+  .wa-float {
+    gap: 0;
+  }
+  @media (hover: hover) {
+    .wa-float:hover,
+    .wa-float:focus-visible {
+      gap: 0.6rem;
+      transform: translateY(-3px);
+      box-shadow:
+        0 14px 34px rgb(0 10 36 / 0.32),
+        0 3px 8px rgb(0 10 36 / 0.22);
+    }
+    .wa-float:hover .wa-float__label,
+    .wa-float:focus-visible .wa-float__label {
+      max-width: 16rem;
+    }
+  }
+  .wa-float:focus-visible {
+    outline: 3px solid var(--c-navy-900);
+    outline-offset: 3px;
+  }
+  /* Con el menú móvil abierto, no tapar el contenido */
+  :global(html.menu-open) .wa-float {
+    display: none;
+  }
+  @keyframes wa-in {
+    from {
+      opacity: 0;
+      transform: translateY(20px) scale(0.9);
+    }
+  }
+</style>

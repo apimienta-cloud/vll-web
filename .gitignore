@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.astro/
+.env
+.env.*
+.DS_Store
+# Fotos originales sin optimizar (pesadas); se versionan solo las optimizadas
+materiales/

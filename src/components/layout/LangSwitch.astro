@@ -1,0 +1,70 @@
+---
+import { LANGS, HTML_LANG, t, type Lang } from '../../i18n';
+
+interface Props {
+  lang: Lang;
+  alternates: Record<Lang, string>;
+  class?: string;
+}
+const { lang, alternates, class: cls = '' } = Astro.props;
+const d = t(lang);
+---
+
+<nav class:list={['lang-switch', cls]} aria-label={d.nav.language}>
+  <ul>
+    {
+      LANGS.map((l) => (
+        <li>
+          <a
+            href={alternates[l]}
+            hreflang={HTML_LANG[l]}
+            lang={HTML_LANG[l]}
+            aria-current={l === lang ? 'true' : undefined}
+            title={d.languages[l]}
+          >
+            <span aria-hidden="true">{l.toUpperCase()}</span>
+            <span class="sr-only">{d.languages[l]}</span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</nav>
+
+<style>
+  .lang-switch ul {
+    display: flex;
+    align-items: center;
+    gap: 0.15rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .lang-switch li + li::before {
+    content: '/';
+    margin-right: 0.15rem;
+    opacity: 0.35;
+  }
+  .lang-switch a {
+    display: inline-grid;
+    place-items: center;
+    min-width: 2rem;
+    min-height: 2.75rem;
+    font-size: var(--fs-xs);
+    font-weight: var(--fw-semibold);
+    letter-spacing: 0.08em;
+    text-decoration: none;
+    opacity: 0.7;
+    transition: opacity var(--dur-fast);
+  }
+  .lang-switch a:hover {
+    opacity: 1;
+  }
+  .lang-switch a[aria-current] {
+    opacity: 1;
+    color: var(--c-mint);
+  }
+  :global(.on-light) .lang-switch a[aria-current] {
+    color: var(--c-blue);
+  }
+</style>

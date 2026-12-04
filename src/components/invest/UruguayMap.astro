@@ -1,0 +1,100 @@
+---
+/**
+ * Mapa de Uruguay con zonas francas, puertos comerciales y aeropuertos
+ * internacionales (lámina 4 del PDF). Vectores originales en uruguay-map.ts.
+ */
+import { MAP_VIEWBOX, MAP_PATHS } from './uruguay-map';
+
+interface Props {
+  label: string;
+  legend: { freeZones: string; ports: string; airports: string };
+  class?: string;
+}
+const { label, legend, class: cls = '' } = Astro.props;
+---
+
+<figure class:list={['uy-map', cls]} data-reveal>
+  <svg viewBox={MAP_VIEWBOX} role="img" aria-label={label} xmlns="http://www.w3.org/2000/svg">
+    {MAP_PATHS.map((p) => <path class={`uy-map__${p.k}`} d={p.d} style={p.o ? `--o:${p.o}` : undefined} />)}
+  </svg>
+  <figcaption class="uy-map__legend">
+    <span><i class="uy-map__key uy-map__key--zf" aria-hidden="true"></i>{legend.freeZones}</span>
+    <span><i class="uy-map__key uy-map__key--port" aria-hidden="true"></i>{legend.ports}</span>
+    <span><i class="uy-map__key uy-map__key--air" aria-hidden="true"></i>{legend.airports}</span>
+  </figcaption>
+</figure>
+
+<style>
+  .uy-map {
+    margin: 0;
+    display: grid;
+    gap: var(--space-5);
+    justify-items: center;
+  }
+  .uy-map svg {
+    width: 100%;
+    max-width: 30rem;
+    height: auto;
+    overflow: visible;
+  }
+  .uy-map__dept {
+    fill: var(--c-mint);
+    fill-opacity: var(--o, 1);
+    stroke: var(--c-gray-100);
+    stroke-width: 1.5;
+  }
+  .uy-map__zf {
+    fill: var(--c-blue);
+  }
+  .uy-map__port {
+    fill: var(--c-navy-900);
+  }
+  .uy-map__air {
+    fill: #6b6b6b;
+  }
+  .uy-map__glyph {
+    fill: var(--c-gray-100);
+  }
+  .uy-map__legend {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-3) var(--space-5);
+    font-size: var(--fs-xs);
+    font-weight: var(--fw-semibold);
+    color: var(--c-ink-muted);
+  }
+  .uy-map__legend span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5em;
+  }
+  .uy-map__key {
+    width: 0.8rem;
+    height: 0.8rem;
+    border-radius: 50% 50% 50% 0;
+    transform: rotate(-45deg);
+  }
+  .uy-map__key--zf {
+    background: var(--c-blue);
+  }
+  .uy-map__key--port {
+    background: var(--c-navy-900);
+  }
+  .uy-map__key--air {
+    background: #6b6b6b;
+  }
+
+  /* Entrada: los pines caen sobre el mapa */
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.js) .uy-map:not(.is-visible) :is(.uy-map__zf, .uy-map__port, .uy-map__air, .uy-map__glyph) {
+      opacity: 0;
+      transform: translateY(-12px);
+    }
+    .uy-map :is(.uy-map__zf, .uy-map__port, .uy-map__air, .uy-map__glyph) {
+      transition:
+        opacity 500ms var(--ease-out) 300ms,
+        transform 500ms var(--ease-out) 300ms;
+    }
+  }
+</style>

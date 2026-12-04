@@ -1,0 +1,51 @@
+---
+/** Asterisco de 8 brazos (vector original del PDF). Decorativo. */
+import { ASTERISK_VIEWBOX, ASTERISK_PATH } from './paths';
+
+interface Props {
+  color?: 'mint' | 'blue' | 'white';
+  size?: string;
+  /** Gira suavemente al entrar en viewport */
+  animate?: boolean;
+  class?: string;
+}
+const { color = 'mint', size = '4rem', animate = true, class: cls = '' } = Astro.props;
+---
+
+<svg
+  class:list={['asterisk', `asterisk--${color}`, cls]}
+  viewBox={ASTERISK_VIEWBOX}
+  style={`--size:${size}`}
+  aria-hidden="true"
+  focusable="false"
+  data-reveal={animate ? '' : undefined}
+>
+  <path d={ASTERISK_PATH}></path>
+</svg>
+
+<style>
+  .asterisk {
+    width: var(--size);
+    height: var(--size);
+    flex: none;
+    fill: currentColor;
+  }
+  .asterisk--mint {
+    color: var(--c-mint);
+  }
+  .asterisk--blue {
+    color: var(--c-blue);
+  }
+  .asterisk--white {
+    color: var(--c-white);
+  }
+  :global(.js) .asterisk[data-reveal] {
+    transform: rotate(-90deg) scale(0.6);
+    transition:
+      opacity var(--dur-slow) var(--ease-out),
+      transform 1100ms var(--ease-out);
+  }
+  :global(.js) .asterisk[data-reveal].is-visible {
+    transform: none;
+  }
+</style>

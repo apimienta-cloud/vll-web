@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://vll.com.uy/sitemap-index.xml

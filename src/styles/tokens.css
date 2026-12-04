@@ -1,0 +1,71 @@
+/* Tokens de diseño VLL — fuente: guía estética (PDF) */
+:root {
+  /* Paleta */
+  --c-blue: #0f69e6;
+  --c-blue-light: #2c7ff2;
+  /* Azul para texto chico sobre gris claro (#0f69e6 da 4,48:1, apenas debajo de AA) */
+  --c-blue-text: #0d63db;
+  --c-mint: #00e1b4;
+  /* Menta para TEXTO sobre fondos claros: #00E1B4 da 1,5:1 sobre #F2F2F2;
+     esta variante da ≥3:1 (AA para texto grande). Sobre oscuro usar --c-mint. */
+  --c-mint-text: #009b7d;
+  --c-navy-900: #000a24;
+  --c-navy-800: #061640;
+  --c-gray-100: #f2f2f2;
+  --c-white: #ffffff;
+  --c-ink: #000a24;
+  --c-ink-muted: #3d4660;
+  --c-line-dark: rgb(255 255 255 / 0.18);
+  --c-line-light: rgb(0 10 36 / 0.12);
+
+  /* Tipografía */
+  --font-sans: 'Archivo Variable', 'Archivo', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+  --fw-extrabold: 800;
+
+  /* Escala fluida (375px → 1920px) */
+  --fs-xs: 0.8125rem;
+  --fs-sm: 0.9375rem;
+  --fs-base: clamp(1rem, 0.96rem + 0.18vw, 1.125rem);
+  --fs-lg: clamp(1.125rem, 1.05rem + 0.35vw, 1.375rem);
+  --fs-h4: clamp(1.25rem, 1.12rem + 0.55vw, 1.625rem);
+  --fs-h3: clamp(1.5rem, 1.28rem + 0.95vw, 2.25rem);
+  --fs-h2: clamp(2rem, 1.55rem + 1.9vw, 3.5rem);
+  --fs-h1: clamp(2.5rem, 1.8rem + 3vw, 5.25rem);
+  --fs-stat: clamp(3.5rem, 2.4rem + 4.8vw, 8rem);
+
+  --lh-tight: 1.02;
+  --lh-snug: 1.15;
+  --lh-body: 1.6;
+  --ls-eyebrow: 0.12em;
+
+  /* Espaciado */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-section: clamp(4rem, 2.8rem + 5vw, 8.5rem);
+
+  /* Layout */
+  --container: 1280px;
+  --container-wide: 1520px;
+  --gutter: clamp(1.25rem, 0.8rem + 2vw, 3rem);
+  --header-h: 76px;
+
+  /* Recursos gráficos */
+  --tri-ratio: 0.6942; /* ancho/alto de los triángulos del isotipo: define todas las diagonales */
+  --notch: clamp(2.25rem, 1.6rem + 2.4vw, 4rem); /* esquina recortada de cards */
+
+  /* Movimiento */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 180ms;
+  --dur: 320ms;
+  --dur-slow: 700ms;
+}

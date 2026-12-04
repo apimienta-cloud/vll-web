@@ -1,0 +1,104 @@
+---
+/**
+ * Franja de triángulos: dos filas (azul arriba, verde abajo), cada fila es el
+ * isotipo VLL repetido. Proporciones tomadas del PDF (lámina 15).
+ * groups = cantidad de isotipos por fila (3 triángulos c/u).
+ */
+interface Props {
+  groups?: number;
+  top?: 'blue' | 'mint' | 'white' | 'navy';
+  bottom?: 'blue' | 'mint' | 'white' | 'navy';
+  /** Ancho CSS (la altura se calcula sola) */
+  width?: string;
+  animate?: boolean;
+  class?: string;
+}
+const { groups = 5, top = 'blue', bottom = 'mint', width = '100%', animate = true, class: cls = '' } = Astro.props;
+
+// Medidas del PDF (unidades del viewBox)
+const W = 119; // ancho triángulo
+const H = 171.45; // alto triángulo
+const STEP = 119.84; // avance horizontal (incluye separación fina)
+const ROW_GAP = 19.55;
+
+const count = groups * 3;
+const vbW = STEP * (count - 1) + W;
+const vbH = H * 2 + ROW_GAP;
+const r = (n: number) => Math.round(n * 100) / 100;
+
+function tri(i: number, y: number) {
+  const x = i * STEP;
+  // 1.º del grupo: ángulo recto arriba-izquierda; 2.º y 3.º: ángulo recto abajo-izquierda
+  return i % 3 === 0
+    ? `M${r(x)} ${r(y + H)}L${r(x)} ${r(y)}L${r(x + W)} ${r(y)}Z`
+    : `M${r(x)} ${r(y)}L${r(x)} ${r(y + H)}L${r(x + W)} ${r(y + H)}Z`;
+}
+const idx = Array.from({ length: count }, (_, i) => i);
+---
+
+<svg
+  class:list={['franja', cls]}
+  viewBox={`0 0 ${r(vbW)} ${r(vbH)}`}
+  style={`--w:${width}`}
+  aria-hidden="true"
+  focusable="false"
+  preserveAspectRatio="xMinYMid meet"
+  data-reveal={animate ? '' : undefined}
+>
+  <g class={`franja__row c-${top}`}>
+    {idx.map((i) => <path d={tri(i, 0)} style={`--i:${i}`} />)}
+  </g>
+  <g class={`franja__row franja__row--b c-${bottom}`}>
+    {idx.map((i) => <path d={tri(i, H + ROW_GAP)} style={`--i:${i}`} />)}
+  </g>
+</svg>
+
+<style>
+  .franja {
+    display: block;
+    width: var(--w);
+    height: auto;
+    overflow: visible;
+  }
+  .c-blue {
+    fill: var(--c-blue);
+  }
+  .c-mint {
+    fill: var(--c-mint);
+  }
+  .c-white {
+    fill: var(--c-white);
+  }
+  .c-navy {
+    fill: var(--c-navy-900);
+  }
+
+  /* Animación: los triángulos "caen" en cascada; la fila verde va un poco después */
+  :global(.js) .franja[data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+  :global(.js) .franja[data-reveal] path {
+    transform-box: fill-box;
+    transform-origin: 0 100%;
+    opacity: 0;
+    transform: scaleY(0.2);
+    transition:
+      opacity 500ms var(--ease-out),
+      transform 600ms var(--ease-out);
+    transition-delay: calc(var(--i) * 35ms);
+  }
+  :global(.js) .franja[data-reveal] .franja__row--b path {
+    transition-delay: calc(120ms + var(--i) * 35ms);
+  }
+  :global(.js) .franja[data-reveal].is-visible path {
+    opacity: 1;
+    transform: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :global(.js) .franja[data-reveal] path {
+      opacity: 1;
+      transform: none;
+    }
+  }
+</style>

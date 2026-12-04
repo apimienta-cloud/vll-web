@@ -1,0 +1,65 @@
+---
+/** Patrón "eyebrow + franja/acento + H2 + intro" para encabezar secciones. */
+import Franja from '../brand/Franja.astro';
+
+interface Props {
+  eyebrow?: string;
+  title: string;
+  tag?: 'h1' | 'h2' | 'h3';
+  intro?: string;
+  /** Ornamento sobre el título */
+  ornament?: 'franja' | 'dash' | 'none';
+  align?: 'left' | 'center';
+  id?: string;
+  class?: string;
+}
+const { eyebrow, title, tag: Tag = 'h2', intro, ornament = 'none', align = 'left', id, class: cls = '' } = Astro.props;
+---
+
+<header class:list={['sh', `sh--${align}`, cls]}>
+  {ornament === 'franja' && <Franja groups={3} width="clamp(9rem, 6rem + 10vw, 15rem)" class="sh__franja" />}
+  {eyebrow && <span class="eyebrow" data-reveal>{eyebrow}</span>}
+  <Tag class="sh__title" id={id} data-reveal style="--reveal-delay:60ms">{title}</Tag>
+  {ornament === 'dash' && <span class="sh__dash" aria-hidden="true" data-reveal></span>}
+  {intro && <p class="sh__intro lead" data-reveal style="--reveal-delay:120ms">{intro}</p>}
+  <slot />
+</header>
+
+<style>
+  .sh {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-4);
+    max-width: 52rem;
+  }
+  .sh--center {
+    align-items: center;
+    text-align: center;
+    margin-inline: auto;
+  }
+  .sh__franja {
+    margin-bottom: var(--space-4);
+  }
+  .sh__title {
+    color: var(--c-blue);
+  }
+  :global(.section--dark) .sh__title,
+  :global(.section--navy) .sh__title {
+    color: var(--c-white);
+  }
+  .sh__dash {
+    display: block;
+    width: 4rem;
+    height: 5px;
+    background: var(--c-mint);
+  }
+  .sh__intro {
+    max-width: 44rem;
+    color: var(--c-ink-muted);
+  }
+  :global(.section--dark) .sh__intro,
+  :global(.section--navy) .sh__intro {
+    color: rgb(255 255 255 / 0.8);
+  }
+</style>

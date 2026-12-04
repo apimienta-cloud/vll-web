@@ -1,0 +1,164 @@
+---
+/**
+ * Tarjeta de color plano con la esquina superior derecha recortada en diagonal
+ * (misma inclinación que los triángulos del isotipo). Láminas 2 y 3 del PDF.
+ *
+ * Uso:
+ *  <NotchCard variant="blue" title="Incentivos fiscales" items={[{ lead: 'COMAP:', text: '…' }]} />
+ *  o contenido libre en el slot.
+ */
+interface Item {
+  lead?: string;
+  text: string;
+}
+interface Props {
+  variant?: 'blue' | 'navy' | 'mint' | 'navy-800' | 'white';
+  title?: string;
+  titleTag?: 'h2' | 'h3' | 'h4';
+  titleSize?: 'md' | 'lg';
+  items?: Item[];
+  href?: string;
+  class?: string;
+  reveal?: boolean;
+  delay?: number;
+  style?: string;
+}
+const {
+  variant = 'blue',
+  title,
+  titleTag: Tag = 'h3',
+  titleSize = 'md',
+  items = [],
+  href,
+  class: cls = '',
+  reveal = true,
+  delay = 0,
+  style: extraStyle = '',
+} = Astro.props;
+const style = [delay ? `--reveal-delay:${delay}ms` : '', extraStyle].filter(Boolean).join(';') || undefined;
+const El = href ? 'a' : 'article';
+---
+
+<El
+  class:list={['notch-card', `notch-card--${variant}`, { 'notch-card--link': href }, cls]}
+  href={href}
+  data-reveal={reveal ? '' : undefined}
+  style={style}
+>
+  <slot name="icon" />
+  {title && <Tag class:list={['notch-card__title', `notch-card__title--${titleSize}`]}>{title}</Tag>}
+  <slot />
+  {
+    items.length > 0 && (
+      <ul class="notch-card__list">
+        {items.map((it) => (
+          <li>
+            {it.lead && <strong>{it.lead} </strong>}
+            {it.text}
+          </li>
+        ))}
+      </ul>
+    )
+  }
+  <slot name="footer" />
+</El>
+
+<style>
+  .notch-card {
+    --n: var(--notch);
+    --ny: calc(var(--n) / 0.6942);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+    padding: clamp(1.75rem, 1.2rem + 1.6vw, 3rem);
+    padding-right: max(clamp(1.75rem, 1.2rem + 1.6vw, 3rem), calc(var(--n) * 0.6));
+    clip-path: polygon(0 0, calc(100% - var(--n)) 0, 100% var(--ny), 100% 100%, 0 100%);
+    color: var(--c-white);
+    text-decoration: none;
+    transition:
+      transform var(--dur) var(--ease-out),
+      background-color var(--dur) var(--ease-out);
+  }
+  .notch-card--blue {
+    background: var(--c-blue);
+    --line: rgb(255 255 255 / 0.55);
+  }
+  .notch-card--navy {
+    background: var(--c-navy-900);
+    --line: rgb(255 255 255 / 0.45);
+  }
+  .notch-card--navy-800 {
+    background: var(--c-navy-800);
+    --line: rgb(255 255 255 / 0.45);
+  }
+  .notch-card--mint {
+    background: var(--c-mint);
+    color: var(--c-navy-900);
+    --line: rgb(0 10 36 / 0.55);
+  }
+  .notch-card--white {
+    background: var(--c-white);
+    color: var(--c-navy-900);
+    --line: var(--c-line-light);
+  }
+
+  .notch-card__title {
+    font-weight: var(--fw-bold);
+    letter-spacing: -0.01em;
+  }
+  .notch-card__title--md {
+    font-size: var(--fs-h4);
+    line-height: 1.2;
+  }
+  .notch-card__title--lg {
+    font-size: var(--fs-h3);
+    line-height: 1.08;
+  }
+
+  .notch-card :global(p) {
+    font-size: var(--fs-sm);
+    line-height: 1.55;
+  }
+
+  .notch-card__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    font-size: var(--fs-sm);
+    line-height: 1.45;
+  }
+  .notch-card__list li {
+    padding-block: 0.8em;
+    border-bottom: 1px solid var(--line);
+  }
+  .notch-card__list li:first-child {
+    padding-top: 0;
+  }
+  .notch-card__list li:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+  }
+  .notch-card__list strong {
+    font-weight: var(--fw-bold);
+  }
+
+  /* Hover: leve elevación y la esquina se abre un poco más */
+  .notch-card--link:hover,
+  .notch-card--link:focus-visible {
+    transform: translateY(-6px);
+  }
+  @media (hover: hover) {
+    .notch-card {
+      transition:
+        transform var(--dur) var(--ease-out),
+        clip-path var(--dur) var(--ease-out);
+    }
+    .notch-card:hover {
+      --n: calc(var(--notch) * 1.35);
+    }
+  }
+  .notch-card--link:focus-visible {
+    outline-offset: 4px;
+  }
+</style>

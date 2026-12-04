@@ -1,0 +1,303 @@
+---
+/**
+ * Invertir en Uruguay (láminas 1–6 del PDF). Opcional: fuera del menú y con
+ * noindex hasta que VLL confirme si se publica (ver INVEST_PUBLISHED en config.ts).
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../ui/PageHero.astro';
+import NotchCard from '../ui/NotchCard.astro';
+import PhotoCut from '../ui/PhotoCut.astro';
+import Franja from '../brand/Franja.astro';
+import UruguayMap from '../invest/UruguayMap.astro';
+import FinalCta from '../home/FinalCta.astro';
+import { Picture } from 'astro:assets';
+import heroImg from '../../assets/photos/rambla-aerea-atardecer.jpg';
+import cityImg from '../../assets/photos/ciudad-vieja-aerea-atardecer.jpg';
+import salvoImg from '../../assets/photos/palacio-salvo-palmeras.jpg';
+import { INVEST_PUBLISHED } from '../../config';
+import { t, type Lang } from '../../i18n';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const d = t(lang);
+const v = d.invest;
+const fiscalRows = Math.ceil(v.benefits.fiscal.items.length / 2);
+---
+
+<BaseLayout
+  title={d.meta.invest.title}
+  description={d.meta.invest.description}
+  lang={lang}
+  page="invest"
+  noindex={!INVEST_PUBLISHED}
+>
+  <PageHero
+    eyebrow={v.hero.eyebrow}
+    title={v.hero.title}
+    highlight={v.hero.highlight}
+    image={heroImg}
+    imageAlt={v.hero.imageAlt}
+    imagePosition="center 60%"
+  />
+
+  <!-- Beneficios principales (lámina 2) -->
+  <section class="section section--light benefits" aria-labelledby="benefits-title">
+    <div class="container benefits__grid">
+      <header class="benefits__head">
+        <Franja groups={3} width="clamp(9rem, 6rem + 10vw, 15rem)" />
+        <h2 id="benefits-title" class="benefits__title" data-reveal>{v.benefits.title}</h2>
+      </header>
+      <div class="benefits__cards">
+        <NotchCard
+          variant="blue"
+          title={v.benefits.fiscal.title}
+          items={v.benefits.fiscal.items}
+          class="benefits__fiscal"
+          style={`--rows:${fiscalRows}`}
+        />
+        <NotchCard variant="navy" title={v.benefits.stability.title} items={v.benefits.stability.items} delay={80} />
+        <NotchCard variant="mint" title={v.benefits.operation.title} items={v.benefits.operation.items} delay={160} />
+      </div>
+    </div>
+  </section>
+
+  <!-- Regímenes (lámina 3) -->
+  <section class="regimes" aria-label={v.regimes.items.map((r) => r.title).join(', ')}>
+    <PhotoCut src={cityImg} alt={v.regimes.imageAlt} corner="br" ratio="32 / 9" sizes="100vw" position="center 40%" class="regimes__photo" />
+    <div class="container regimes__grid">
+      {
+        v.regimes.items.map((r, i) => (
+          <NotchCard
+            variant={i === 1 ? 'navy' : 'blue'}
+            title={r.title}
+            titleTag="h2"
+            titleSize="lg"
+            items={r.items}
+            delay={i * 80}
+          />
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- Zona franca + puertos y aeropuertos libres (lámina 4) -->
+  <section class="section section--light zones" aria-labelledby="zones-fz">
+    <div class="container--wide zones__grid">
+      <div class="zones__col">
+        <Franja groups={3} width="clamp(9rem, 6rem + 8vw, 13rem)" />
+        <h2 id="zones-fz" class="zones__title" data-reveal>{v.zones.freeZone.title}</h2>
+        <ul class="zones__list" data-reveal style="--reveal-delay:80ms">
+          {v.zones.freeZone.items.map((it) => <li><strong>{it.lead}</strong> {it.text}</li>)}
+        </ul>
+      </div>
+      <UruguayMap label={v.zones.map.label} legend={v.zones.map} class="zones__map" />
+      <div class="zones__col">
+        <Franja groups={3} width="clamp(9rem, 6rem + 8vw, 13rem)" />
+        <h2 class="zones__title" data-reveal>{v.zones.ports.title}</h2>
+        <ul class="zones__list" data-reveal style="--reveal-delay:80ms">
+          {v.zones.ports.items.map((it) => <li>{it.lead && <strong>{it.lead}</strong>} {it.text}</li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Residencias (lámina 6) -->
+  <section class="residences section--navy" aria-labelledby="residences-title">
+    <div class="residences__media">
+      <Picture
+        src={salvoImg}
+        alt={v.residences.imageAlt}
+        formats={['avif', 'webp']}
+        widths={[640, 960, 1280]}
+        sizes="(min-width: 1024px) 45vw, 100vw"
+        quality={70}
+        loading="lazy"
+      />
+    </div>
+    <div class="residences__body">
+      <Franja groups={3} width="clamp(9rem, 6rem + 10vw, 15rem)" />
+      <h2 id="residences-title" class="residences__title" data-reveal>{v.residences.title}</h2>
+      <ul class="residences__list" data-reveal style="--reveal-delay:80ms">
+        {v.residences.items.map((it) => <li>{it}</li>)}
+      </ul>
+      <p class="residences__text" data-reveal style="--reveal-delay:140ms">{v.residences.text}</p>
+    </div>
+  </section>
+
+  <FinalCta lang={lang} />
+</BaseLayout>
+
+<style>
+  /* Beneficios */
+  .benefits__grid {
+    display: grid;
+    gap: clamp(2rem, 1rem + 3vw, 4rem);
+  }
+  .benefits__head {
+    display: grid;
+    gap: var(--space-5);
+    align-content: center;
+  }
+  .benefits__title {
+    font-size: clamp(2.25rem, 1.5rem + 3vw, 4.25rem);
+    line-height: 1.02;
+    color: var(--c-blue);
+  }
+  .benefits__cards {
+    display: grid;
+    gap: var(--space-5);
+  }
+  @media (min-width: 760px) {
+    .benefits__cards {
+      grid-template-columns: 1fr 1fr;
+    }
+    .benefits__cards :global(.benefits__fiscal) {
+      grid-column: 1 / -1;
+    }
+    .benefits__cards :global(.benefits__fiscal .notch-card__list) {
+      display: grid;
+      grid-template-rows: repeat(var(--rows), auto);
+      grid-auto-flow: column;
+      column-gap: clamp(1.5rem, 1rem + 2vw, 3rem);
+    }
+    .benefits__cards :global(.benefits__fiscal .notch-card__list li:nth-child(n)) {
+      padding-block: 0.8em;
+      border-bottom: 1px solid var(--line);
+    }
+    .benefits__cards :global(.benefits__fiscal .notch-card__list li:nth-child(5n + 1)) {
+      padding-top: 0;
+    }
+    .benefits__cards :global(.benefits__fiscal .notch-card__list li:nth-child(5n)) {
+      padding-bottom: 0;
+      border-bottom: 0;
+    }
+  }
+  @media (min-width: 1100px) {
+    .benefits__grid {
+      grid-template-columns: minmax(0, 0.75fr) minmax(0, 2fr);
+    }
+  }
+
+  /* Regímenes */
+  .regimes {
+    background: var(--c-gray-100);
+    padding-bottom: var(--space-section);
+  }
+  .regimes :global(.regimes__photo .photo-cut__clip) {
+    aspect-ratio: 32 / 9;
+  }
+  @media (max-width: 699px) {
+    .regimes :global(.regimes__photo .photo-cut__clip) {
+      aspect-ratio: 16 / 9;
+    }
+  }
+  .regimes__grid {
+    display: grid;
+    gap: var(--space-5);
+    margin-top: calc(-1 * clamp(1.5rem, 0.5rem + 3vw, 4rem));
+    position: relative;
+  }
+  @media (min-width: 900px) {
+    .regimes__grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  /* Zonas */
+  .zones__grid {
+    display: grid;
+    gap: clamp(2.5rem, 1.5rem + 3vw, 4rem);
+    align-items: start;
+  }
+  @media (min-width: 1100px) {
+    .zones__grid {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) minmax(0, 1fr);
+      align-items: center;
+    }
+  }
+  .zones__col {
+    display: grid;
+    gap: var(--space-5);
+  }
+  .zones__title {
+    font-size: var(--fs-h2);
+    line-height: 1.05;
+    color: var(--c-blue);
+  }
+  .zones__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    color: var(--c-blue-text);
+    font-size: var(--fs-base);
+    line-height: 1.5;
+  }
+  .zones__list li {
+    padding-block: 0.9em;
+    border-bottom: 1px solid rgb(15 105 230 / 0.35);
+  }
+  .zones__list li:first-child {
+    padding-top: 0;
+  }
+  .zones__list li:last-child {
+    border-bottom: 0;
+  }
+  .zones__list strong {
+    font-weight: var(--fw-bold);
+  }
+
+  /* Residencias */
+  .residences {
+    display: grid;
+    background: var(--c-navy-900);
+    color: var(--c-white);
+  }
+  .residences__media {
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+  }
+  .residences__media :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .residences__body {
+    display: grid;
+    gap: var(--space-5);
+    align-content: center;
+    padding: var(--space-section) var(--gutter);
+    max-width: 44rem;
+  }
+  .residences__title {
+    font-size: clamp(2.5rem, 1.6rem + 3.5vw, 4.75rem);
+    line-height: 1;
+  }
+  .residences__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    font-weight: var(--fw-semibold);
+  }
+  .residences__list li {
+    padding-block: 0.85em;
+    border-bottom: 2px solid var(--c-blue);
+  }
+  .residences__text {
+    color: rgb(255 255 255 / 0.85);
+    line-height: 1.6;
+  }
+  @media (min-width: 1024px) {
+    .residences {
+      grid-template-columns: 45% 1fr;
+    }
+    .residences__media {
+      aspect-ratio: auto;
+      min-height: 100%;
+    }
+    .residences__body {
+      padding-inline: clamp(2.5rem, 1rem + 5vw, 7rem);
+    }
+  }
+</style>

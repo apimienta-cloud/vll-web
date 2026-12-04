@@ -1,0 +1,401 @@
+{
+  "_notas": [
+    "Tradução para o português do Brasil de es.json. Mesma estrutura: editar só os valores, nunca as chaves.",
+    "Não se traduzem nomes próprios nem siglas (VLL, BCU, IRAE, COMAP, SA, SAS, SRL, Plaza Independencia, Palacio Salvo).",
+    "Os textos marcados para validar em es.json também devem ser validados aqui depois de aprovados em espanhol."
+  ],
+  "meta": {
+    "siteName": "VLL – Vignoli Laffitte & Lublinerman",
+    "skip": "Pular para o conteúdo",
+    "home": {
+      "title": "VLL – Vignoli Laffitte & Lublinerman | Assessoria societária, contábil e notarial no Uruguai",
+      "description": "Escritório uruguaio desde 1953. Constituição de empresas, terceirização contábil e tributária, zonas francas, abertura de contas e serviços notariais em Montevidéu."
+    },
+    "about": {
+      "title": "Sobre a VLL | Referência em constituição de sociedades no Uruguai desde 1953",
+      "description": "Conheça a história da Vignoli Laffitte & Lublinerman: desde 1953 oferecemos assessoria societária, contábil e notarial a empresas locais e estrangeiras no Uruguai."
+    },
+    "invest": {
+      "title": "Investir no Uruguai | Benefícios fiscais, zonas francas e residência | VLL",
+      "description": "Uruguai, o hub estratégico para investidores: incentivos fiscais, tributação territorial, trading, zonas francas, portos e aeroportos livres e residência fiscal."
+    },
+    "contact": {
+      "title": "Contato | VLL – Vignoli Laffitte & Lublinerman",
+      "description": "Fale com a VLL pelo WhatsApp, pelo telefone (+598) 2900 7576 ou pelo e-mail hola@vll.com.uy. Estamos na Plaza Independencia 808, 11º andar, Montevidéu, Uruguai."
+    }
+  },
+  "nav": {
+    "home": "Início",
+    "services": "Serviços",
+    "about": "Sobre a VLL",
+    "faq": "Perguntas frequentes",
+    "contact": "Contato",
+    "invest": "Investir no Uruguai",
+    "menu": "Menu",
+    "openMenu": "Abrir menu",
+    "closeMenu": "Fechar menu",
+    "language": "Idioma",
+    "mainNav": "Navegação principal",
+    "homeLink": "VLL – Ir para o início"
+  },
+  "languages": {
+    "es": "Español",
+    "en": "English",
+    "pt": "Português"
+  },
+  "whatsapp": {
+    "message": "Olá, gostaria de fazer uma consulta sobre…",
+    "cta": "Fale conosco pelo WhatsApp",
+    "float": "Fale conosco pelo WhatsApp",
+    "newTab": "(abre em uma nova aba)"
+  },
+  "contact": {
+    "phoneLabel": "Telefone",
+    "emailLabel": "E-mail",
+    "addressLabel": "Endereço",
+    "addressFull": "Plaza Independencia 808, 11º andar. Montevidéu, Uruguai."
+  },
+  "footer": {
+    "tagline": "Assessoria societária, contábil, tributária e notarial no Uruguai desde 1953.",
+    "follow": "Siga-nos",
+    "linkedin": "VLL no LinkedIn",
+    "x": "VLL no X",
+    "rights": "Todos os direitos reservados."
+  },
+  "home": {
+    "hero": {
+      "eyebrow": "Assessoria societária, contábil e notarial · Desde 1953",
+      "title": "Mais de 75.863 empresas constituídas no Uruguai",
+      "titleHighlight": "75.863",
+      "ctaPrimary": "Fale conosco pelo WhatsApp",
+      "ctaSecondary": "Conhecer serviços",
+      "imageAlt": "Palacio Salvo entre palmeiras na Plaza Independencia, Montevidéu"
+    },
+    "services": {
+      "eyebrow": "Serviços",
+      "more": "Consultar",
+      "items": [
+        {
+          "title": "Sociedades comerciais",
+          "text": "Gerenciamos integralmente o registro de filiais e escritórios de representação, incluindo documentação, trâmites, publicações e taxas."
+        },
+        {
+          "title": "Instalação em zonas francas",
+          "text": "Assessoramos em modelos de negócio e projetos de investimento em zonas francas, e cuidamos dos trâmites notariais, societários e perante o BCU."
+        },
+        {
+          "title": "Abertura de conta bancária",
+          "text": "Acompanhamos nossos clientes em todo o processo de abertura de conta em nome da sua empresa ou pessoa física, no Uruguai ou em outras jurisdições."
+        }
+      ]
+    },
+    "outsourcing": {
+      "eyebrow": "Terceirização contábil e tributária",
+      "title": "Assessoramos em tudo o que é necessário para o processamento das informações contábeis e tributárias",
+      "text": "Nossos serviços incluem o processamento e registro da documentação comercial, a conciliação de contas, a elaboração de demonstrações financeiras, balanços anuais, relatórios de gestão e certificados contábeis, bem como a apuração de impostos e a entrega de declarações fiscais. Também oferecemos consultoria tributária, assistência técnica e defesa em fiscalizações dos órgãos competentes.",
+      "cta": "Fale com a nossa equipe",
+      "highlights": [
+        "Escrituração contábil",
+        "Demonstrações financeiras e balanços",
+        "Apuração de impostos",
+        "Declarações fiscais",
+        "Consultoria tributária",
+        "Defesa em fiscalizações"
+      ],
+      "imageAlt": "Reunião de assessoria entre um profissional e uma cliente"
+    },
+    "notarial": {
+      "eyebrow": "Notarial e societário",
+      "title": "Assessoria notarial",
+      "text": "Contamos com uma equipe de tabeliães especializados e ampla experiência em assessoria notarial integral a pessoas físicas e empresas.",
+      "listTitle": "Nossos serviços incluem:",
+      "items": [
+        "Constituição de sociedades comerciais, alterações estatutárias e aumentos de capital.",
+        "Auditorias notariais, revisão de documentação societária e cumprimento de obrigações legais perante órgãos públicos.",
+        "Elaboração de certificações e procurações.",
+        "Cessões de créditos, constituição de penhores e hipotecas.",
+        "Compra e venda de imóveis e veículos, e inventários."
+      ],
+      "imageAlt": "Monumento a Artigas e edifícios da Plaza Independencia, Montevidéu"
+    },
+    "stats": {
+      "eyebrow": "Somos experiência",
+      "items": [
+        { "value": 75863, "prefix": "+", "suffix": "", "from": 0, "label": "empresas", "caption": "constituídas no Uruguai" },
+        { "value": 11, "prefix": "+", "suffix": " mil", "from": 0, "label": "alterações estatutárias", "caption": "realizadas com sucesso" },
+        { "value": 1953, "prefix": "", "suffix": "", "from": 1900, "label": "desde", "caption": "acompanhando nossos clientes" }
+      ]
+    },
+    "faq": {
+      "eyebrow": "FAQs",
+      "title": "Perguntas frequentes",
+      "ctaText": "Tem outra dúvida?",
+      "items": [
+        {
+          "q": "Em que consiste a assessoria?",
+          "a": "Na VLL oferecemos assessoria integral nas áreas jurídica, societária, contábil, tributária e notarial. Desde 1953, acompanhamos pessoas físicas, empresas e investidores nacionais e estrangeiros, oferecendo soluções adaptadas às suas necessidades e objetivos."
+        },
+        {
+          "q": "Como entro em contato?",
+          "a": "Você pode nos escrever pelo WhatsApp, pelo e-mail hola@vll.com.uy ou ligar para (+598) 2900 7576. Nossa equipe vai orientar você de acordo com as suas necessidades."
+        },
+        {
+          "q": "Posso abrir uma conta bancária no Uruguai sendo estrangeiro?",
+          "a": "Pessoas físicas e jurídicas estrangeiras, residentes ou não residentes, podem solicitar a abertura de contas bancárias no Uruguai. Na VLL ajudamos na escolha da instituição financeira, na preparação da documentação e na condução do processo, sujeito aos requisitos de cada instituição."
+        },
+        {
+          "q": "Quais vantagens o Uruguai oferece para investir e desenvolver empresas?",
+          "a": "O Uruguai se destaca pela estabilidade política, econômica e social, segurança jurídica, localização estratégica e acesso aos mercados regionais. Além disso, oferece incentivos ao investimento e regimes tributários especiais para determinadas atividades."
+        },
+        {
+          "q": "Que tipos de sociedades posso constituir?",
+          "a": "Assessoramos na constituição de Sociedades Anónimas (SA), Sociedades por Acciones Simplificadas (SAS), Sociedades de Responsabilidad Limitada (SRL), holdings, filiais de empresas estrangeiras e outras estruturas jurídicas."
+        },
+        {
+          "q": "Posso terceirizar a gestão contábil, tributária e societária da minha empresa?",
+          "a": "Sim. Por isso oferecemos serviços de terceirização que incluem a gestão contábil, a apuração de impostos, a entrega de declarações fiscais, a administração da folha de pagamento, a elaboração de atas e a assistência no cumprimento das obrigações societárias."
+        },
+        {
+          "q": "Quais serviços notariais a VLL oferece?",
+          "a": "Contamos com tabeliães especializados em auditorias notariais, certificações, procurações, cessões de créditos, penhores, hipotecas, compra e venda de bens e inventários, assessorando tanto pessoas físicas quanto empresas."
+        },
+        {
+          "q": "Em que consiste o planejamento patrimonial?",
+          "a": "Na organização, proteção, administração e transferência do patrimônio pessoal, familiar e empresarial, por meio da identificação das estruturas jurídicas mais adequadas para cada situação."
+        },
+        {
+          "q": "Vocês oferecem assessoria para obter residência no Uruguai?",
+          "a": "Sim, assessoramos na obtenção de residência legal, temporária, permanente e fiscal. Também oferecemos serviços de realocação para estrangeiros, assistência em trâmites migratórios e mobilidade internacional de executivos."
+        }
+      ]
+    },
+    "companies": {
+      "eyebrow": "Informações básicas",
+      "title": "Tipos de sociedades no Uruguai",
+      "intro": "Um guia breve para escolher a estrutura adequada. Assessoramos você para definir a melhor opção para o seu projeto.",
+      "disclaimer": "Informação orientativa e geral. Não substitui a assessoria profissional para cada caso.",
+      "whatLabel": "O que é",
+      "forLabel": "Para quem",
+      "items": [
+        {
+          "abbr": "SA",
+          "title": "Sociedad Anónima",
+          "what": "Equivalente à sociedade anônima: o capital é dividido em ações e a responsabilidade dos acionistas se limita ao seu aporte.",
+          "for": "Projetos de maior porte, com vários investidores ou que preveem a entrada de novos sócios."
+        },
+        {
+          "abbr": "SAS",
+          "title": "Sociedad por Acciones Simplificada",
+          "what": "Estrutura flexível e de constituição ágil, que pode ter um ou mais acionistas, cuja responsabilidade se limita ao aporte.",
+          "for": "Empreendimentos e pequenas e médias empresas que buscam simplicidade e rapidez."
+        },
+        {
+          "abbr": "SRL",
+          "title": "Sociedad de Responsabilidad Limitada",
+          "what": "Equivalente à sociedade limitada: o capital é dividido em quotas e a responsabilidade dos sócios se limita ao seu aporte.",
+          "for": "Empresas familiares ou com poucos sócios que desejam uma estrutura estável."
+        },
+        {
+          "abbr": "Filial",
+          "title": "Filial de empresa estrangeira",
+          "what": "Extensão no Uruguai de uma sociedade constituída no exterior, que opera com um representante local.",
+          "for": "Empresas estrangeiras que querem operar no Uruguai mantendo a estrutura da sua matriz."
+        }
+      ]
+    },
+    "cta": {
+      "title": "A sua história é o nosso compromisso,",
+      "highlight": "desde 1953",
+      "text": "Conte-nos sobre o seu projeto e orientamos você no próximo passo.",
+      "button": "Fale conosco pelo WhatsApp",
+      "secondary": "Outras formas de contato"
+    }
+  },
+  "about": {
+    "hero": {
+      "eyebrow": "Sobre a VLL",
+      "title": "Desde 1953 somos referência na constituição de sociedades comerciais no Uruguai",
+      "imageAlt": "Vista aérea da baía de Montevidéu com o Palacio Salvo e o porto"
+    },
+    "history": {
+      "eyebrow": "Nossa história",
+      "paragraphs": [
+        "Desde o início, na Vignoli Laffitte & Lublinerman oferecemos assessoria profissional baseada na experiência, na integridade e na confiança, priorizando um atendimento personalizado e uma resposta rápida, acompanhando nossos clientes em cada etapa do processo.",
+        "Com o passar dos anos, diversificamos nossos serviços e formamos uma equipe de jovens profissionais dedicados a oferecer assessoria e soluções para empresas locais e estrangeiras.",
+        "Hoje deixamos de ser uma empresa familiar para nos tornarmos uma instituição profissional, reconhecida no Uruguai pela qualidade dos seus serviços. Ainda assim, continuamos fiéis aos nossos princípios originais: prestar nossos serviços com os mais altos padrões éticos, com foco nas necessidades dos nossos clientes."
+      ],
+      "imageAlt": "Plaza Independencia vista do alto, com o porto de Montevidéu ao fundo"
+    },
+    "purpose": {
+      "big": "Na VLL,",
+      "strong": "nosso propósito é gerar valor",
+      "text": "com base no conhecimento e na experiência da nossa gente, em benefício dos nossos clientes, da nossa equipe e da sociedade."
+    },
+    "timeline": {
+      "eyebrow": "Trajetória",
+      "title": "De 1953 até hoje",
+      "items": [
+        { "mark": "1953", "title": "Nasce a VLL", "text": "Um escritório familiar baseado na experiência, na integridade e na confiança." },
+        { "mark": "Com os anos", "title": "Diversificamos serviços", "text": "Formamos uma equipe de jovens profissionais para empresas locais e estrangeiras." },
+        { "mark": "Hoje", "title": "Uma instituição profissional", "text": "Reconhecida no Uruguai pela qualidade dos seus serviços e fiel aos seus princípios." },
+        { "mark": "+75.863", "title": "Empresas constituídas", "text": "E mais de 11 mil alterações estatutárias realizadas com sucesso." }
+      ]
+    }
+  },
+  "invest": {
+    "hero": {
+      "eyebrow": "Investir no Uruguai",
+      "title": "Uruguai, o hub estratégico",
+      "highlight": "para investidores",
+      "imageAlt": "Baía de Montevidéu com o Palacio Salvo e o porto"
+    },
+    "benefits": {
+      "title": "Principais benefícios do Uruguai",
+      "fiscal": {
+        "title": "Incentivos fiscais",
+        "items": [
+          { "lead": "Tributação territorial:", "text": "Isenção de impostos sobre a renda gerada fora do Uruguai." },
+          { "lead": "COMAP:", "text": "Até 100% de devolução do IRAE para projetos alinhados a indicadores sociais." },
+          { "lead": "Vivienda Promovida:", "text": "Isenções fiscais em projetos imobiliários." },
+          { "lead": "Reintegros de exportação:", "text": "3-6% do valor FOB." },
+          { "lead": "Zonas francas:", "text": "Isenção total de impostos." },
+          { "lead": "Lei de Software:", "text": "Benefícios fiscais específicos para empresas de desenvolvimento de software." },
+          { "lead": "Admissão temporária:", "text": "Isenções para mercadorias em trânsito." },
+          { "lead": "Trading:", "text": "Tributação reduzida a 0,75% sobre a diferença entre venda e compra." },
+          { "lead": "Portos e aeroportos livres:", "text": "Isenções totais no trânsito internacional." },
+          { "lead": "Tax Holiday:", "text": "Isenções para novos residentes fiscais (10 anos a 0% ou 7% vitalício)." }
+        ]
+      },
+      "stability": {
+        "title": "Estabilidade e democracia",
+        "items": [
+          { "text": "Ambiente seguro e previsível, com o menor risco-país da região." },
+          { "text": "Multilíngue e multimoeda." },
+          { "text": "Sistema tributário simples, único em todo o país e igual para locais e estrangeiros." }
+        ]
+      },
+      "operation": {
+        "title": "Facilidade de operação",
+        "items": [
+          { "text": "Abertura de contas bancárias com mobilidade internacional de capital." },
+          { "text": "Acesso a financiamento preferencial." },
+          { "text": "Localização estratégica na região para operar com a América Latina." }
+        ]
+      }
+    },
+    "regimes": {
+      "imageAlt": "Vista aérea da Ciudad Vieja e do Centro de Montevidéu ao entardecer",
+      "items": [
+        {
+          "title": "Tributação territorial",
+          "items": [
+            { "text": "A renda gerada fora do território uruguaio é isenta de impostos." },
+            { "text": "Critérios específicos para rendas compartilhadas ou serviços online." },
+            { "text": "Há exceções para rendimentos de capital mobiliário de pessoas físicas." }
+          ]
+        },
+        {
+          "title": "Trading",
+          "items": [
+            { "text": "Imposto reduzido a 0,75% sobre a diferença entre compra e venda." },
+            { "text": "As mercadorias não entram fisicamente no Uruguai." },
+            { "text": "Não é possível deduzir outras despesas." }
+          ]
+        },
+        {
+          "title": "Vivienda Promovida",
+          "items": [{ "text": "Isenções fiscais totais em projetos imobiliários promovidos." }]
+        }
+      ]
+    },
+    "zones": {
+      "freeZone": {
+        "title": "Zona franca",
+        "items": [
+          { "lead": "Benefícios fiscais:", "text": "Isenção total de impostos (exceto seguridade social)." },
+          { "lead": "Otimização de estoques e custos:", "text": "Redução de custos administrativos e melhorias logísticas." },
+          { "lead": "Operações flexíveis:", "text": "Customização de produtos sem perder a origem." },
+          { "lead": "Pessoal:", "text": "Pelo menos 75% dos funcionários devem ser uruguaios." }
+        ]
+      },
+      "ports": {
+        "title": "Portos e aeroportos livres",
+        "items": [
+          { "lead": "Isenção de 100%", "text": "do imposto de renda para operações em trânsito, com limite de 5% de importação." },
+          { "lead": "Customização", "text": "de mercadorias permitida em depósitos fiscais." },
+          { "text": "Para sociedades uruguaias, esta deve ser a sua única atividade, e não são permitidos serviços." }
+        ]
+      },
+      "map": {
+        "label": "Mapa do Uruguai com a localização de zonas francas, portos comerciais e aeroportos internacionais",
+        "freeZones": "Zonas francas",
+        "ports": "Portos comerciais",
+        "airports": "Aeroportos internacionais"
+      }
+    },
+    "residences": {
+      "title": "Residências",
+      "items": [
+        "Residência fiscal",
+        "Residência legal ou migratória",
+        "Residência fiscal – Certificado de Residência Fiscal e Tax Holiday"
+      ],
+      "text": "Assessoramos pessoas físicas que desejam obter residência fiscal no Uruguai, incluindo a obtenção de certificados de residência fiscal para apresentar em outros países e a aplicação do Tax Holiday para novos residentes.",
+      "imageAlt": "Palacio Salvo e palmeiras na Plaza Independencia, Montevidéu"
+    }
+  },
+  "contactPage": {
+    "hero": {
+      "eyebrow": "Contato",
+      "title": "A sua história é o nosso compromisso,",
+      "highlight": "desde 1953",
+      "lead": "Fale conosco pelo WhatsApp, ligue para nós ou visite-nos na Plaza Independencia.",
+      "call": "Ligar para",
+      "imageAlt": "Plaza Independencia de Montevidéu vista de cima"
+    },
+    "channels": {
+      "title": "Canais de contato",
+      "phone": "Telefone",
+      "whatsapp": "WhatsApp",
+      "email": "E-mail",
+      "address": "Endereço"
+    },
+    "location": {
+      "eyebrow": "Onde estamos",
+      "title": "No coração de Montevidéu",
+      "text": "Nosso escritório fica na Plaza Independencia 808, 11º andar, entre a Ciudad Vieja e o Centro.",
+      "directions": "Como chegar",
+      "mapTitle": "Mapa da Plaza Independencia 808, Montevidéu",
+      "mapLoad": "Ver mapa",
+      "imageAlt": "Plaza Independencia com o Palacio Salvo e palmeiras, Montevidéu"
+    },
+    "form": {
+      "eyebrow": "Formulário",
+      "title": "Envie a sua consulta",
+      "intro": "Preencha o formulário e responderemos o quanto antes.",
+      "name": "Nome completo",
+      "company": "Empresa",
+      "email": "E-mail",
+      "phone": "Telefone",
+      "topic": "Assunto",
+      "topicPlaceholder": "Escolha uma opção",
+      "topics": [
+        "Constituição de sociedades",
+        "Terceirização contábil e tributária",
+        "Zonas francas",
+        "Abertura de conta bancária",
+        "Serviços notariais",
+        "Residência no Uruguai",
+        "Outro"
+      ],
+      "message": "Mensagem",
+      "consent": "Autorizo a VLL a usar estes dados apenas para responder à minha consulta.",
+      "required": "Obrigatório",
+      "optional": "Opcional",
+      "submit": "Enviar consulta",
+      "sending": "Enviando…",
+      "success": "Obrigado! Recebemos a sua consulta e entraremos em contato em breve.",
+      "error": "Não foi possível enviar o formulário. Tente novamente ou fale conosco pelo WhatsApp."
+    }
+  }
+}

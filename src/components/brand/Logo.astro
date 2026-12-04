@@ -1,0 +1,64 @@
+---
+/**
+ * Logo VLL (vectores originales del PDF). Usa currentColor.
+ * variant: white (sobre oscuro) · navy (sobre claro) · blue
+ * wordmark=false → solo isotipo.
+ */
+import { LOGO_VIEWBOX, LOGO_ISO_PATHS, LOGO_WORD_PATHS, ISO_VIEWBOX, ISO_PATHS } from './paths';
+
+interface Props {
+  variant?: 'white' | 'navy' | 'blue' | 'current';
+  wordmark?: boolean;
+  class?: string;
+  /** Texto accesible. Pasar '' si el logo es decorativo. */
+  label?: string;
+}
+const { variant = 'navy', wordmark = true, class: cls = '', label = 'Vignoli Laffitte & Lublinerman' } = Astro.props;
+const decorative = label === '';
+---
+
+{
+  wordmark ? (
+    <svg
+      class:list={['logo', `logo--${variant}`, cls]}
+      viewBox={LOGO_VIEWBOX}
+      xmlns="http://www.w3.org/2000/svg"
+      role={decorative ? undefined : 'img'}
+      aria-label={decorative ? undefined : label}
+      aria-hidden={decorative ? 'true' : undefined}
+      focusable="false"
+    >
+      {LOGO_ISO_PATHS.map((d) => <path d={d} />)}
+      {LOGO_WORD_PATHS.map((d) => <path d={d} />)}
+    </svg>
+  ) : (
+    <svg
+      class:list={['logo', 'logo--iso', `logo--${variant}`, cls]}
+      viewBox={ISO_VIEWBOX}
+      xmlns="http://www.w3.org/2000/svg"
+      role={decorative ? undefined : 'img'}
+      aria-label={decorative ? undefined : label}
+      aria-hidden={decorative ? 'true' : undefined}
+      focusable="false"
+    >
+      {ISO_PATHS.map((d) => <path d={d} />)}
+    </svg>
+  )
+}
+
+<style>
+  .logo {
+    display: block;
+    height: auto;
+    fill: currentColor;
+  }
+  .logo--white {
+    color: #f2f2f2;
+  }
+  .logo--navy {
+    color: var(--c-navy-900);
+  }
+  .logo--blue {
+    color: var(--c-blue);
+  }
+</style>

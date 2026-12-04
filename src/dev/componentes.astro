@@ -1,0 +1,534 @@
+---
+/**
+ * Página interna de muestra del sistema de diseño (etapa 1).
+ * Solo existe con `npm run dev` (se inyecta desde astro.config.mjs): no se publica.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Logo from '../components/brand/Logo.astro';
+import Franja from '../components/brand/Franja.astro';
+import Asterisk from '../components/brand/Asterisk.astro';
+import GeoIcon from '../components/brand/GeoIcon.astro';
+import Button from '../components/ui/Button.astro';
+import NotchCard from '../components/ui/NotchCard.astro';
+import PhotoCut from '../components/ui/PhotoCut.astro';
+import Stat from '../components/ui/Stat.astro';
+import SectionHeading from '../components/ui/SectionHeading.astro';
+import ContactForm from '../components/contact/ContactForm.astro';
+import WhatsAppFloat from '../components/layout/WhatsAppFloat.astro';
+import fachadas from '../assets/photos/fachadas-vidrio.jpg';
+import reunion from '../assets/photos/reunion-negocios.jpg';
+import ciudadVieja from '../assets/photos/ciudad-vieja-aerea-atardecer.jpg';
+
+const palette = [
+  { name: 'Azul primario', hex: '#0F69E6', v: '--c-blue', ink: '#fff' },
+  { name: 'Azul claro', hex: '#2C7FF2', v: '--c-blue-light', ink: '#000A24' },
+  { name: 'Verde menta', hex: '#00E1B4', v: '--c-mint', ink: '#000A24' },
+  { name: 'Menta texto (AA)', hex: '#009B7D', v: '--c-mint-text', ink: '#fff' },
+  { name: 'Navy muy oscuro', hex: '#000A24', v: '--c-navy-900', ink: '#fff' },
+  { name: 'Navy', hex: '#061640', v: '--c-navy-800', ink: '#fff' },
+  { name: 'Gris claro', hex: '#F2F2F2', v: '--c-gray-100', ink: '#000A24' },
+];
+---
+
+<BaseLayout title="Sistema de diseño · VLL" description="Componentes base del sitio VLL." noindex>
+  <!-- Portada -->
+  <section class="section section--dark">
+    <div class="container cover">
+      <Logo variant="white" class="cover__logo" />
+      <div class="cover__claim">
+        <Asterisk color="mint" size="clamp(3.5rem, 2.5rem + 3vw, 6rem)" />
+        <p>Tu historia<br />es nuestro<br />compromiso<br /><span>desde 1953</span></p>
+      </div>
+    </div>
+    <div class="container">
+      <p class="note">Etapa 1 · Tokens de diseño y componentes base · página interna (noindex)</p>
+    </div>
+  </section>
+
+  <!-- Paleta -->
+  <section class="section section--white">
+    <div class="container">
+      <SectionHeading eyebrow="Tokens" title="Paleta" ornament="dash" />
+      <ul class="swatches">
+        {
+          palette.map((c) => (
+            <li style={`background:var(${c.v});color:${c.ink}`}>
+              <strong>{c.name}</strong>
+              <code>{c.hex}</code>
+              <code>{c.v}</code>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- Tipografía -->
+  <section class="section section--light">
+    <div class="container type">
+      <SectionHeading eyebrow="Tokens" title="Tipografía · Archivo" ornament="dash" />
+      <div class="type__grid">
+        <span class="eyebrow">Somos experiencia</span>
+        <p class="type__meta">Eyebrow · SemiBold 600 · mayúscula · tracking 0.12em</p>
+        <h1 class="type__blue">Más de 75.863 empresas constituidas en Uruguay</h1>
+        <p class="type__meta">H1 · ExtraBold 800 · 40→84 px · interlineado 1.02</p>
+        <h2 class="type__blue">Beneficios principales de Uruguay</h2>
+        <p class="type__meta">H2 · Bold 700 · 32→56 px</p>
+        <h3>Asesoramiento notarial</h3>
+        <p class="type__meta">H3 · Bold 700 · 24→36 px</p>
+        <p class="lead">
+          Contamos con un equipo de escribanos especializados y amplia experiencia en asesoramiento notarial integral a
+          particulares y empresas.
+        </p>
+        <p class="type__meta">Lead · Regular 400 · 18→22 px</p>
+        <p class="type__body">
+          Nuestros servicios comprenden el procesamiento y registro de documentación comercial, la conciliación de
+          cuentas, la elaboración de estados financieros, balances anuales, informes de gestión y certificados
+          contables. Tildes y caracteres: á é í ó ú ñ ü ç ã õ — ¿¡ “ ” € $ U$S.
+        </p>
+        <p class="type__meta">Cuerpo · Regular 400 · 16→18 px · interlineado 1.6</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Logo -->
+  <section class="section section--white">
+    <div class="container">
+      <SectionHeading eyebrow="Recursos gráficos" title="Logo e isotipo" ornament="dash" intro="Vectores originales extraídos del PDF de la guía (no es un placeholder)." />
+      <div class="logos">
+        <div class="logos__tile" style="background:var(--c-navy-900)"><Logo variant="white" /></div>
+        <div class="logos__tile" style="background:var(--c-gray-100)"><Logo variant="navy" /></div>
+        <div class="logos__tile" style="background:var(--c-white);outline:1px solid var(--c-line-light)"><Logo variant="blue" /></div>
+        <div class="logos__tile logos__tile--iso" style="background:var(--c-white);outline:1px solid var(--c-line-light)"><Logo variant="blue" wordmark={false} /></div>
+        <div class="logos__tile logos__tile--iso" style="background:var(--c-navy-900)"><Logo variant="current" wordmark={false} class="mint" /></div>
+        <div class="logos__tile logos__tile--iso" style="background:var(--c-gray-100)"><Logo variant="navy" wordmark={false} /></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Franja -->
+  <section class="section section--light">
+    <div class="container">
+      <SectionHeading eyebrow="Recursos gráficos" title="Franja de triángulos" ornament="dash" intro="SVG generado con las medidas exactas de la lámina 15. Cada fila es el isotipo repetido. Se anima en cascada al entrar en pantalla." />
+      <div class="franjas">
+        <Franja groups={5} width="min(100%, 40rem)" />
+        <div class="franjas__dark"><Franja groups={4} width="min(100%, 28rem)" /></div>
+        <Franja groups={3} width="12rem" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Asterisco + íconos -->
+  <section class="section section--white">
+    <div class="container two">
+      <div>
+        <SectionHeading eyebrow="Recursos gráficos" title="Asterisco" ornament="dash" />
+        <div class="row">
+          <Asterisk color="mint" size="5rem" />
+          <Asterisk color="blue" size="5rem" />
+          <span class="dark-chip"><Asterisk color="white" size="3rem" /></span>
+        </div>
+      </div>
+      <div>
+        <SectionHeading eyebrow="Recursos gráficos" title="Íconos geométricos" ornament="dash" />
+        <div class="row">
+          <GeoIcon name="grilla" size="5.5rem" />
+          <GeoIcon name="diamante" size="5.5rem" />
+          <GeoIcon name="rombo" size="5.5rem" />
+          <GeoIcon name="persona" size="5.5rem" />
+        </div>
+        <p class="type__meta">Propuesta: grilla → sociedades · diamante → zonas francas · rombo → cuenta bancaria · persona → notarial / equipo</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Botones -->
+  <section class="section section--light">
+    <div class="container">
+      <SectionHeading eyebrow="Componentes" title="Botones" ornament="dash" intro="Esquinas rectas y mayúscula, como en las piezas. Hover a menta con texto navy para mantener contraste AA." />
+      <div class="row row--wrap">
+        <Button href="#" variant="primary" icon="arrow">Conocer servicios</Button>
+        <Button href="#" variant="whatsapp" size="lg">Hablemos por WhatsApp</Button>
+        <Button href="#" variant="outline-dark">Conocer más</Button>
+        <Button href="#" variant="link" icon="arrow">Ver preguntas frecuentes</Button>
+      </div>
+    </div>
+  </section>
+  <section class="section section--dark section--tight">
+    <div class="container">
+      <div class="row row--wrap">
+        <Button href="#" variant="whatsapp" size="lg">Hablemos por WhatsApp</Button>
+        <Button href="#" variant="outline-light" size="lg">Conocer servicios</Button>
+        <Button href="#" variant="primary">Más información</Button>
+        <Button href="#" variant="link" icon="arrow">Conocer más</Button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cards -->
+  <section class="section section--light">
+    <div class="container">
+      <SectionHeading eyebrow="Componentes" title="Tarjetas con esquina recortada" ornament="franja" intro="El corte usa la misma inclinación que los triángulos del isotipo. En hover la esquina se abre un poco." />
+      <div class="cards3">
+        <NotchCard variant="blue" title="Sociedades comerciales" titleSize="lg" delay={0}>
+          <GeoIcon slot="icon" name="grilla" size="3.5rem" bg="white" />
+          <p>Gestionamos integralmente la inscripción de sucursales y oficinas de representación, incluyendo documentación, trámites, publicaciones y tasas.</p>
+          <Button slot="footer" href="#" variant="link" icon="arrow" class="on-blue">Conocer más</Button>
+        </NotchCard>
+        <NotchCard variant="navy" title="Instalación en zonas francas" titleSize="lg" delay={80}>
+          <GeoIcon slot="icon" name="diamante" size="3.5rem" bg="white" />
+          <p>Asesoramos en modelos de negocios y proyectos de inversión en zonas francas, y gestionamos trámites notariales, societarios y ante el BCU.</p>
+        </NotchCard>
+        <NotchCard variant="mint" title="Apertura de cuenta bancaria" titleSize="lg" delay={160}>
+          <GeoIcon slot="icon" name="rombo" size="3.5rem" />
+          <p>Acompañamos a nuestros clientes en todo el proceso de apertura de cuenta a nombre de su empresa o persona física en Uruguay o en otras jurisdicciones.</p>
+        </NotchCard>
+      </div>
+      <div class="cards2">
+        <NotchCard
+          variant="navy"
+          title="Estabilidad y democracia"
+          items={[
+            { text: 'Entorno seguro y predecible con el menor riesgo país de la región.' },
+            { text: 'Multilenguaje y multimoneda.' },
+            { text: 'Sistema tributario simple, único en todo el país, e igual para locales y extranjeros.' },
+          ]}
+        />
+        <NotchCard
+          variant="blue"
+          title="Incentivos fiscales"
+          items={[
+            { lead: 'Renta Territorial:', text: 'Exento de impuestos por ingresos generados fuera de Uruguay.' },
+            { lead: 'COMAP:', text: 'Hasta 100% de devolución del IRAE por proyectos alineados con indicadores sociales.' },
+            { lead: 'Zonas Francas:', text: 'Exención total de impuestos.' },
+          ]}
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- Fotos con corte -->
+  <section class="section section--white">
+    <div class="container">
+      <SectionHeading eyebrow="Recursos gráficos" title="Fotos con corte diagonal" ornament="dash" intro="AVIF/WebP con srcset (640→2560 px) y lazy loading. Esquina configurable y marco menta opcional." />
+      <div class="photos">
+        <PhotoCut src={ciudadVieja} alt="Vista aérea de la Ciudad Vieja de Montevideo al atardecer" corner="br" ratio="21 / 9" />
+        <div class="photos__two">
+          <PhotoCut src={reunion} alt="Reunión de trabajo en una oficina" corner="tr" frame ratio="4 / 3" />
+          <PhotoCut src={fachadas} alt="Detalle de fachadas de vidrio en Montevideo" corner="bl" ratio="4 / 3" position="center 35%" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <section class="section section--light">
+    <div class="container">
+      <SectionHeading eyebrow="Somos experiencia" title="Números protagonistas" ornament="dash" />
+      <div class="stats">
+        <Stat value={75863} prefix="+" label="empresas" caption="constituidas en Uruguay" />
+        <Stat value={11} prefix="+" suffix="mil" label="reformas de estatuto" caption="realizadas con éxito" delay={100} />
+        <Stat value={1953} from={1900} prefix="" label="desde" caption="acompañando empresas" delay={200} />
+      </div>
+    </div>
+  </section>
+  <section class="section section--navy">
+    <div class="container">
+      <SectionHeading eyebrow="Variante oscura" title="Sobre fondo navy" ornament="franja" intro="Mismo patrón eyebrow + franja + título + intro sobre #061640." />
+      <div class="stats">
+        <Stat value={75863} prefix="+" label="empresas" caption="constituidas en Uruguay" tone="dark" />
+        <Stat value={11} prefix="+" suffix="mil" label="reformas de estatuto" caption="realizadas con éxito" tone="dark" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Formulario (apagado en el sitio: SHOW_CONTACT_FORM = false) -->
+  <section class="section section--light section--tight">
+    <div class="container">
+      <p class="type__meta">Vista previa del formulario de Contacto. En el sitio está desactivado (SHOW_CONTACT_FORM = false en src/config.ts).</p>
+    </div>
+  </section>
+  <ContactForm lang="es" />
+
+  <!-- WhatsApp flotante: comparar variantes -->
+  <section class="section section--light section--tight">
+    <div class="container">
+      <SectionHeading eyebrow="Componentes" title="WhatsApp flotante: dos variantes" ornament="dash" intro="Menta de marca (izquierda) y verde oficial de WhatsApp (derecha). Se elige en WHATSAPP.floatStyle (src/config.ts)." />
+      <div class="wa-compare">
+        <div class="wa-compare__item"><WhatsAppFloat lang="es" page="home" styleOverride="brand" /></div>
+        <div class="wa-compare__item"><WhatsAppFloat lang="es" page="home" styleOverride="whatsapp" /></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Propósito (lámina 7) como prueba de composición -->
+  <section class="purpose">
+    <PhotoCut src={fachadas} alt="" corner="br" ratio="32 / 9" sizes="100vw" position="center 30%" class="purpose__photo" />
+    <div class="container purpose__body">
+      <Asterisk color="mint" size="clamp(4rem, 3rem + 4vw, 8rem)" class="purpose__ast" />
+      <p class="purpose__big" data-reveal>En VLL,</p>
+      <div class="purpose__text" data-reveal style="--reveal-delay:120ms">
+        <span class="sh-dash" aria-hidden="true"></span>
+        <p><strong>Tenemos como propósito aportar valor</strong> basados en el conocimiento y la experiencia de nuestra gente, en beneficio de nuestros clientes, nuestro equipo y la sociedad.</p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .note {
+    margin-top: var(--space-7);
+    font-size: var(--fs-xs);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgb(255 255 255 / 0.55);
+  }
+  .section--tight {
+    padding-block: var(--space-7);
+  }
+  .cover {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-7);
+    padding-block: var(--space-7);
+  }
+  .cover__logo {
+    width: min(100%, 26rem);
+  }
+  .cover__claim {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-5);
+  }
+  .cover__claim p {
+    font-size: var(--fs-h3);
+    font-weight: var(--fw-bold);
+    line-height: 1.05;
+  }
+  .cover__claim span {
+    color: var(--c-mint);
+  }
+
+  .swatches {
+    list-style: none;
+    margin: var(--space-7) 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
+    gap: var(--space-3);
+  }
+  .swatches li {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 2px;
+    min-height: 11rem;
+    padding: var(--space-4);
+    outline: 1px solid var(--c-line-light);
+    font-size: var(--fs-sm);
+  }
+  .swatches code {
+    font-size: var(--fs-xs);
+    opacity: 0.85;
+  }
+
+  .type__grid {
+    display: grid;
+    gap: var(--space-2);
+    margin-top: var(--space-7);
+  }
+  .type__blue {
+    color: var(--c-blue);
+  }
+  .type__body {
+    max-width: 44rem;
+  }
+  .type__meta {
+    margin-bottom: var(--space-6);
+    font-size: var(--fs-xs);
+    color: var(--c-ink-muted);
+    font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  }
+
+  .logos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    gap: var(--space-4);
+    margin-top: var(--space-7);
+  }
+  .logos__tile {
+    display: grid;
+    place-items: center;
+    min-height: 12rem;
+    padding: var(--space-6);
+  }
+  .logos__tile :global(.logo) {
+    width: 100%;
+    max-width: 18rem;
+  }
+  .logos__tile--iso :global(.logo) {
+    max-width: 7rem;
+  }
+  .logos :global(.mint) {
+    color: var(--c-mint);
+  }
+
+  .franjas {
+    display: grid;
+    gap: var(--space-7);
+    margin-top: var(--space-7);
+  }
+  .franjas__dark {
+    padding: var(--space-6);
+    background: var(--c-navy-900);
+  }
+
+  .two {
+    display: grid;
+    gap: var(--space-8);
+  }
+  @media (min-width: 900px) {
+    .two {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .two > div {
+    min-width: 0;
+  }
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-5);
+    margin-block: var(--space-6);
+  }
+  .row--wrap {
+    flex-wrap: wrap;
+  }
+  .dark-chip {
+    display: grid;
+    place-items: center;
+    width: 5rem;
+    height: 5rem;
+    background: var(--c-blue);
+  }
+
+  .cards3 {
+    display: grid;
+    gap: var(--space-5);
+    margin-top: var(--space-7);
+  }
+  @media (min-width: 900px) {
+    .cards3 {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  .cards2 {
+    display: grid;
+    gap: var(--space-5);
+    margin-top: var(--space-5);
+  }
+  @media (min-width: 900px) {
+    .cards2 {
+      grid-template-columns: 1fr 1.4fr;
+    }
+  }
+  .cards3 :global(.on-blue) {
+    color: var(--c-white);
+    margin-top: auto;
+  }
+
+  .photos {
+    display: grid;
+    gap: var(--space-7);
+    margin-top: var(--space-7);
+  }
+  .photos__two {
+    display: grid;
+    gap: var(--space-7);
+  }
+  @media (min-width: 900px) {
+    .photos__two {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .stats {
+    display: grid;
+    gap: var(--space-7);
+    margin-top: var(--space-7);
+  }
+  @media (min-width: 900px) {
+    .stats {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .wa-compare {
+    display: flex;
+    gap: var(--space-6);
+    margin-top: var(--space-6);
+  }
+  .wa-compare__item {
+    position: relative;
+    width: 7rem;
+    height: 6rem;
+    background: var(--c-white);
+    outline: 1px solid var(--c-line-light);
+  }
+  .wa-compare__item :global(.wa-float) {
+    position: absolute;
+    right: 1.4rem;
+    bottom: 1rem;
+  }
+  .purpose {
+    background: var(--c-gray-100);
+    padding-bottom: var(--space-section);
+  }
+  .purpose__photo {
+    margin: 0;
+  }
+  .purpose__body {
+    position: relative;
+    display: grid;
+    gap: var(--space-6);
+    padding-top: var(--space-7);
+  }
+  .purpose__ast {
+    position: absolute;
+    right: 6%;
+    top: calc(-1 * clamp(2rem, 1.5rem + 2vw, 4rem));
+  }
+  .purpose__big {
+    font-size: clamp(4rem, 2.5rem + 7vw, 10rem);
+    font-weight: var(--fw-extrabold);
+    line-height: 0.9;
+    letter-spacing: -0.03em;
+    color: var(--c-blue);
+  }
+  .purpose__text {
+    max-width: 34rem;
+    font-size: var(--fs-lg);
+    line-height: 1.35;
+    color: var(--c-blue);
+  }
+  .purpose__text strong {
+    font-weight: var(--fw-bold);
+  }
+  .sh-dash {
+    display: block;
+    width: 4rem;
+    height: 5px;
+    margin-bottom: var(--space-4);
+    background: var(--c-mint);
+  }
+  @media (min-width: 900px) {
+    .purpose__body {
+      grid-template-columns: auto 1fr;
+      align-items: end;
+      column-gap: var(--space-8);
+    }
+  }
+</style>

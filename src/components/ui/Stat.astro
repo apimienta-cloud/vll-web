@@ -1,0 +1,119 @@
+---
+/**
+ * Número protagonista con contador animado (lámina 9: "+11mil").
+ * El valor final se renderiza en HTML (SEO / sin JS); el JS solo anima.
+ */
+interface Props {
+  value: number;
+  /** Valor inicial de la animación (ej. 1900 para "1953") */
+  from?: number;
+  prefix?: string;
+  suffix?: string;
+  /** Línea en verde (lámina 9: "reformas de estatuto") */
+  label: string;
+  /** Línea en navy/blanco (lámina 9: "realizadas con éxito") */
+  caption?: string;
+  locale?: string;
+  tone?: 'light' | 'dark';
+  delay?: number;
+}
+const { value, from = 0, prefix = '', suffix = '', label, caption, locale = 'es-UY', tone = 'light', delay = 0 } = Astro.props;
+const formatted = new Intl.NumberFormat(locale, { useGrouping: value >= 10000 }).format(value);
+---
+
+<div class:list={['stat', `stat--${tone}`]} data-reveal style={delay ? `--reveal-delay:${delay}ms` : undefined}>
+  <p class="stat__num">
+    <span>{prefix}</span><span
+      data-count={value}
+      data-from={from}
+      data-locale={locale}
+      data-group={value >= 10000 ? '1' : '0'}>{formatted}</span
+    ><span class="stat__suffix">{suffix}</span>
+  </p>
+  <p class="stat__label">{label}</p>
+  {caption && <p class="stat__caption">{caption}</p>}
+</div>
+
+<script>
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const nodes = document.querySelectorAll<HTMLElement>('[data-count]');
+  if (!reduce && 'IntersectionObserver' in window) {
+    const run = (el: HTMLElement) => {
+      const end = Number(el.dataset.count);
+      const start = Number(el.dataset.from || 0);
+      const fmt = new Intl.NumberFormat(el.dataset.locale, { useGrouping: el.dataset.group === '1' });
+      const dur = 1600;
+      const t0 = performance.now();
+      const tick = (t: number) => {
+        const p = Math.min(1, (t - t0) / dur);
+        const eased = 1 - Math.pow(1 - p, 3);
+        el.textContent = fmt.format(Math.round(start + (end - start) * eased));
+        if (p < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+      // Respaldo: si el navegador frena requestAnimationFrame (pestaña en segundo plano,
+      // ahorro de energía), igual se muestra el número final.
+      setTimeout(() => (el.textContent = fmt.format(end)), dur + 300);
+    };
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (e.isIntersecting) {
+            run(e.target as HTMLElement);
+            io.unobserve(e.target);
+          }
+        }
+      },
+      { threshold: 0.6 },
+    );
+    nodes.forEach((n) => {
+      // fija el ancho para que no "salte" el layout al animar
+      n.style.display = 'inline-block';
+      n.style.minWidth = `${n.textContent?.length ?? 1}ch`;
+      n.textContent = new Intl.NumberFormat(n.dataset.locale, { useGrouping: n.dataset.group === '1' }).format(
+        Number(n.dataset.from || 0),
+      );
+      io.observe(n);
+    });
+  }
+</script>
+
+<style>
+  .stat {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+  .stat__num {
+    font-size: var(--fs-stat);
+    font-weight: var(--fw-extrabold);
+    line-height: 0.9;
+    letter-spacing: -0.035em;
+    color: var(--c-blue);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .stat--dark .stat__num {
+    color: var(--c-blue-light);
+  }
+  .stat__suffix {
+    letter-spacing: -0.02em;
+  }
+  .stat__label {
+    font-size: var(--fs-h4);
+    font-weight: var(--fw-bold);
+    line-height: 1.1;
+    color: var(--c-mint-text); /* menta oscurecido: AA (texto grande) sobre claro */
+  }
+  .stat--dark .stat__label {
+    color: var(--c-mint);
+  }
+  .stat__caption {
+    font-size: var(--fs-base);
+    font-weight: var(--fw-semibold);
+    color: var(--c-navy-900);
+  }
+  .stat--dark .stat__caption {
+    color: var(--c-white);
+  }
+</style>

@@ -1,0 +1,141 @@
+---
+import { Picture } from 'astro:assets';
+import Franja from '../brand/Franja.astro';
+import Button from '../ui/Button.astro';
+import heroImg from '../../assets/photos/palacio-salvo-palmeras.jpg';
+import { t, whatsappUrl, type Lang } from '../../i18n';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const h = t(lang).home.hero;
+const d = t(lang);
+const [before, after] = h.title.split(h.titleHighlight);
+---
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero__media">
+    <Picture
+      src={heroImg}
+      alt={h.imageAlt}
+      formats={['avif', 'webp']}
+      widths={[640, 960, 1280, 1920, 2560]}
+      sizes="100vw"
+      loading="eager"
+      fetchpriority="high"
+      decoding="sync"
+      quality={70}
+    />
+  </div>
+  <div class="hero__overlay" aria-hidden="true"></div>
+
+  <div class="container--wide hero__content">
+    <Franja groups={3} width="clamp(8.5rem, 6rem + 8vw, 14rem)" class="hero__franja" />
+    <p class="eyebrow hero__eyebrow">{h.eyebrow}</p>
+    <h1 id="hero-title" class="hero__title">
+      {before}<span class="hero__num">{h.titleHighlight}</span>{after}
+    </h1>
+    <div class="hero__ctas">
+      <Button href={whatsappUrl(lang)} variant="whatsapp" size="lg" external>
+        {h.ctaPrimary}<span class="sr-only"> {d.whatsapp.newTab}</span>
+      </Button>
+      <Button href="#servicios" variant="outline-light" size="lg" icon="arrow">{h.ctaSecondary}</Button>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    min-height: max(36rem, 100svh);
+    max-height: 68rem;
+    overflow: hidden;
+    background: var(--c-navy-900);
+    color: var(--c-white);
+    isolation: isolate;
+  }
+  .hero__media {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+  }
+  .hero__media :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 58% 30%;
+    animation: hero-zoom 14s var(--ease-out) both;
+  }
+  .hero__overlay {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      linear-gradient(to top, rgb(0 10 36 / 0.92) 0%, rgb(0 10 36 / 0.55) 38%, rgb(0 10 36 / 0.1) 70%),
+      linear-gradient(to right, rgb(0 10 36 / 0.7) 0%, rgb(0 10 36 / 0.15) 60%, rgb(0 10 36 / 0) 100%);
+  }
+  .hero__content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-5);
+    padding-top: calc(var(--header-h) + var(--space-7));
+    padding-bottom: clamp(3rem, 2rem + 5vw, 7rem);
+  }
+  .hero :global(.hero__franja) {
+    margin-bottom: var(--space-2);
+  }
+  .hero__eyebrow {
+    color: var(--c-mint);
+  }
+  .hero__title {
+    max-width: 15ch;
+    font-size: clamp(2.6rem, 1.6rem + 4.4vw, 6rem);
+    line-height: 0.98;
+    letter-spacing: -0.025em;
+    text-shadow: 0 2px 30px rgb(0 10 36 / 0.35);
+  }
+  .hero__num {
+    color: var(--c-mint);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .hero__ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-top: var(--space-4);
+  }
+  @media (max-width: 479px) {
+    .hero__ctas {
+      flex-direction: column;
+      align-self: stretch;
+    }
+  }
+  @keyframes hero-zoom {
+    from {
+      transform: scale(1.08);
+    }
+  }
+  /* Entrada del texto */
+  .hero__eyebrow,
+  .hero__title,
+  .hero__ctas {
+    animation: hero-up 900ms var(--ease-out) both;
+  }
+  .hero__title {
+    animation-delay: 120ms;
+  }
+  .hero__ctas {
+    animation-delay: 260ms;
+  }
+  @keyframes hero-up {
+    from {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+  }
+</style>

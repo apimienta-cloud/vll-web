@@ -1,0 +1,406 @@
+{
+  "_notas": [
+    "Textos del docx Textos-Web-VLL-12-2026. Editar solo los valores, nunca las claves.",
+    "home.hero.eyebrow, home.services.eyebrow/more, home.outsourcing.eyebrow/highlights, home.notarial.eyebrow, home.stats.*, home.companies.* y home.cta.text son textos de apoyo agregados (no estaban en el docx): VALIDAR CON VLL.",
+    "home.services.items[0].text: el docx habla de sucursales y oficinas de representación bajo 'Sociedades comerciales'; parece cruzado. Se usa tal cual: VALIDAR.",
+    "home.notarial.items: se agregaron 'Constitución de sociedades…' y 'Reformas de estatutos y aumentos de capital' según el brief: VALIDAR.",
+    "faq[1]: el docx tenía '…' pendiente según el formulario. Se usa el supuesto del brief.",
+    "faq[4]: se quitó 'sociedades offshore' (el sitio es solo Uruguay).",
+    "about.timeline, contactPage.hero.lead, contactPage.location.title/text y contactPage.form.* son textos de apoyo agregados: VALIDAR CON VLL. Los textos de timeline salen de los 3 párrafos de historia.",
+    "invest.*: textos de las láminas 1–6 del PDF (se corrigió 'Tax Holyday'). La página está fuera del menú y con noindex hasta que VLL confirme si se publica."
+  ],
+  "meta": {
+    "siteName": "VLL – Vignoli Laffitte & Lublinerman",
+    "skip": "Saltar al contenido",
+    "home": {
+      "title": "VLL – Vignoli Laffitte & Lublinerman | Asesoramiento societario, contable y notarial en Uruguay",
+      "description": "Estudio uruguayo desde 1953. Constitución de empresas, outsourcing contable y tributario, zonas francas, apertura de cuentas y servicios notariales en Montevideo."
+    },
+    "about": {
+      "title": "Sobre VLL | Referentes en constitución de sociedades en Uruguay desde 1953",
+      "description": "Conocé la historia de Vignoli Laffitte & Lublinerman: desde 1953 brindamos asesoramiento societario, contable y notarial a empresas locales y extranjeras en Uruguay."
+    },
+    "invest": {
+      "title": "Invertir en Uruguay | Beneficios fiscales, zonas francas y residencias | VLL",
+      "description": "Uruguay, el hub estratégico para inversores: incentivos fiscales, renta territorial, trading, zonas francas, puertos y aeropuertos libres y residencia fiscal."
+    },
+    "contact": {
+      "title": "Contacto | VLL – Vignoli Laffitte & Lublinerman",
+      "description": "Contactá a VLL por WhatsApp, teléfono (+598) 2900 7576 o mail hola@vll.com.uy. Estamos en Plaza Independencia 808, Piso 11, Montevideo."
+    }
+  },
+  "nav": {
+    "home": "Inicio",
+    "services": "Servicios",
+    "about": "Sobre VLL",
+    "faq": "Preguntas frecuentes",
+    "contact": "Contacto",
+    "invest": "Invertir en Uruguay",
+    "menu": "Menú",
+    "openMenu": "Abrir menú",
+    "closeMenu": "Cerrar menú",
+    "language": "Idioma",
+    "mainNav": "Navegación principal",
+    "homeLink": "VLL – Ir al inicio"
+  },
+  "languages": {
+    "es": "Español",
+    "en": "English",
+    "pt": "Português"
+  },
+  "whatsapp": {
+    "message": "Hola, quiero hacer una consulta sobre…",
+    "cta": "Hablemos por WhatsApp",
+    "float": "Escribinos por WhatsApp",
+    "newTab": "(se abre en una pestaña nueva)"
+  },
+  "contact": {
+    "phoneLabel": "Teléfono",
+    "emailLabel": "Mail",
+    "addressLabel": "Dirección",
+    "addressFull": "Plaza Independencia 808, Piso 11. Montevideo, Uruguay."
+  },
+  "footer": {
+    "tagline": "Asesoramiento societario, contable, tributario y notarial en Uruguay desde 1953.",
+    "follow": "Seguinos",
+    "linkedin": "VLL en LinkedIn",
+    "x": "VLL en X",
+    "rights": "Todos los derechos reservados."
+  },
+  "home": {
+    "hero": {
+      "eyebrow": "Asesoramiento societario, contable y notarial · Desde 1953",
+      "title": "Más de 75.863 empresas constituidas en Uruguay",
+      "titleHighlight": "75.863",
+      "ctaPrimary": "Hablemos por WhatsApp",
+      "ctaSecondary": "Conocer servicios",
+      "imageAlt": "Palacio Salvo entre palmeras en la Plaza Independencia, Montevideo"
+    },
+    "services": {
+      "eyebrow": "Servicios",
+      "more": "Consultar",
+      "items": [
+        {
+          "title": "Sociedades comerciales",
+          "text": "Gestionamos integralmente la inscripción de sucursales y oficinas de representación, incluyendo documentación, trámites, publicaciones y tasas."
+        },
+        {
+          "title": "Instalación en zonas francas",
+          "text": "Asesoramos en modelos de negocios y proyectos de inversión en zonas francas, y gestionamos trámites notariales, societarios y ante el BCU."
+        },
+        {
+          "title": "Apertura de cuenta bancaria",
+          "text": "Acompañamos a nuestros clientes en todo el proceso de apertura de cuenta a nombre de su empresa o persona física en Uruguay o en otras jurisdicciones."
+        }
+      ]
+    },
+    "outsourcing": {
+      "eyebrow": "Outsourcing contable y tributario",
+      "title": "Asesoramos en todo lo necesario para el procesamiento de información contable y tributaria",
+      "text": "Nuestros servicios comprenden el procesamiento y registro de documentación comercial, la conciliación de cuentas, la elaboración de estados financieros, balances anuales, informes de gestión y certificados contables, así como la liquidación de impuestos y la presentación de declaraciones juradas. Asimismo, proporcionamos consultoría tributaria y asistencia técnica y defensa ante actuaciones inspectivas de los organismos competentes.",
+      "cta": "Conocer más",
+      "highlights": [
+        "Registro contable",
+        "Estados financieros y balances",
+        "Liquidación de impuestos",
+        "Declaraciones juradas",
+        "Consultoría tributaria",
+        "Defensa ante inspecciones"
+      ],
+      "imageAlt": "Reunión de asesoramiento entre un profesional y una clienta"
+    },
+    "notarial": {
+      "eyebrow": "Notarial y societario",
+      "title": "Asesoramiento notarial",
+      "text": "Contamos con un equipo de escribanos especializados y amplia experiencia en asesoramiento notarial integral a particulares y empresas.",
+      "listTitle": "Nuestros servicios comprenden:",
+      "items": [
+        "Constitución de sociedades comerciales, reformas de estatutos y aumentos de capital.",
+        "Auditorías notariales, revisión de documentación societaria y cumplimiento de obligaciones legales ante organismos públicos.",
+        "Elaboración de certificaciones y poderes.",
+        "Cesiones de créditos, constitución de prendas e hipotecas.",
+        "Compraventa de inmuebles y vehículos, y trámites sucesorios."
+      ],
+      "imageAlt": "Monumento a Artigas y edificios de la Plaza Independencia, Montevideo"
+    },
+    "stats": {
+      "eyebrow": "Somos experiencia",
+      "items": [
+        { "value": 75863, "prefix": "+", "suffix": "", "from": 0, "label": "empresas", "caption": "constituidas en Uruguay" },
+        { "value": 11, "prefix": "+", "suffix": " mil", "from": 0, "label": "reformas de estatuto", "caption": "realizadas con éxito" },
+        { "value": 1953, "prefix": "", "suffix": "", "from": 1900, "label": "desde", "caption": "acompañando a nuestros clientes" }
+      ]
+    },
+    "faq": {
+      "eyebrow": "FAQs",
+      "title": "Preguntas frecuentes",
+      "ctaText": "¿Tenés otra consulta?",
+      "items": [
+        {
+          "q": "¿En qué consiste el asesoramiento?",
+          "a": "En VLL brindamos asesoramiento integral en materia legal, societaria, contable, tributaria y notarial. Desde 1953, acompañamos a particulares, empresas e inversores nacionales y extranjeros, ofreciendo soluciones adaptadas a sus necesidades y objetivos."
+        },
+        {
+          "q": "¿Cómo me pongo en contacto?",
+          "a": "Podés escribirnos por WhatsApp, a hola@vll.com.uy o llamarnos al (+598) 2900 7576. Nuestro equipo te orientará en tu consulta en función de tus necesidades."
+        },
+        {
+          "q": "¿Puedo abrir una cuenta bancaria en Uruguay siendo extranjero?",
+          "a": "Las personas físicas y jurídicas extranjeras, residentes o no residentes, pueden solicitar la apertura de cuentas bancarias en Uruguay. En VLL ayudamos en la elección de la institución financiera, la preparación de la documentación y la gestión del proceso, sujeto a los requisitos de cada entidad."
+        },
+        {
+          "q": "¿Qué beneficios ofrece Uruguay para invertir y desarrollar empresas?",
+          "a": "Uruguay se caracteriza por su estabilidad política, económica y social, seguridad jurídica, ubicación estratégica y acceso a mercados regionales. Asimismo, ofrece incentivos a la inversión y regímenes tributarios especiales para determinadas actividades."
+        },
+        {
+          "q": "¿Qué tipos de sociedades puedo constituir?",
+          "a": "Asesoramos en la constitución de Sociedades Anónimas (SA), Sociedades por Acciones Simplificadas (SAS), Sociedades de Responsabilidad Limitada (SRL), holdings, sucursales de empresas extranjeras y otras estructuras jurídicas."
+        },
+        {
+          "q": "¿Puedo externalizar la gestión contable, tributaria y societaria de mi empresa?",
+          "a": "Sí, por eso ofrecemos servicios de outsourcing que comprenden la gestión contable, liquidación de impuestos, presentación de declaraciones juradas, administración de nóminas, elaboración de actas y asistencia en el cumplimiento de obligaciones societarias."
+        },
+        {
+          "q": "¿Qué servicios notariales ofrece VLL?",
+          "a": "Contamos con escribanos especializados en auditorías notariales, certificaciones, poderes, cesiones de créditos, prendas, hipotecas, compraventa de bienes y sucesiones, brindando asesoramiento tanto a particulares como a empresas."
+        },
+        {
+          "q": "¿En qué consiste la planificación patrimonial?",
+          "a": "En la organización, protección, administración y transferencia del patrimonio personal, familiar y empresarial, mediante la identificación de las estructuras jurídicas más adecuadas para cada situación."
+        },
+        {
+          "q": "¿Brindan asesoramiento en la obtención de residencia en Uruguay?",
+          "a": "Sí, asesoramos en virtud de lograr la obtención de residencia legal, temporal, permanente y fiscal. Asimismo, ofrecemos servicios de relocalización para extranjeros, asistencia en trámites migratorios y movilidad internacional de ejecutivos."
+        }
+      ]
+    },
+    "companies": {
+      "eyebrow": "Información básica",
+      "title": "Tipos de sociedades en Uruguay",
+      "intro": "Una guía breve para elegir la estructura adecuada. Te asesoramos para definir la mejor opción según tu proyecto.",
+      "disclaimer": "Información orientativa y general. No sustituye el asesoramiento profesional para cada caso.",
+      "whatLabel": "Qué es",
+      "forLabel": "Para quién",
+      "items": [
+        {
+          "abbr": "SA",
+          "title": "Sociedad Anónima",
+          "what": "El capital se divide en acciones y la responsabilidad de los accionistas se limita a su aporte.",
+          "for": "Proyectos de mayor escala, con varios inversores o que prevén incorporar nuevos socios."
+        },
+        {
+          "abbr": "SAS",
+          "title": "Sociedad por Acciones Simplificada",
+          "what": "Estructura flexible, de constitución ágil, que puede tener uno o más accionistas y cuya responsabilidad se limita al aporte.",
+          "for": "Emprendimientos y pequeñas y medianas empresas que buscan simplicidad y rapidez."
+        },
+        {
+          "abbr": "SRL",
+          "title": "Sociedad de Responsabilidad Limitada",
+          "what": "El capital se divide en cuotas sociales y la responsabilidad de los socios se limita a su aporte.",
+          "for": "Empresas familiares o con un número reducido de socios que quieren una estructura estable."
+        },
+        {
+          "abbr": "Sucursal",
+          "title": "Sucursal de empresa extranjera",
+          "what": "Extensión en Uruguay de una sociedad constituida en el exterior, que opera con un representante local.",
+          "for": "Empresas extranjeras que quieren operar en Uruguay manteniendo la estructura de su casa matriz."
+        }
+      ]
+    },
+    "cta": {
+      "title": "Tu historia es nuestro compromiso,",
+      "highlight": "desde 1953",
+      "text": "Contanos tu proyecto y te orientamos en el próximo paso.",
+      "button": "Hablemos por WhatsApp",
+      "secondary": "Otras formas de contacto"
+    }
+  },
+  "about": {
+    "hero": {
+      "eyebrow": "Sobre VLL",
+      "title": "Desde 1953 somos referentes en la constitución de sociedades comerciales en Uruguay",
+      "imageAlt": "Vista aérea de la bahía de Montevideo con el Palacio Salvo y el puerto"
+    },
+    "history": {
+      "eyebrow": "Nuestra historia",
+      "paragraphs": [
+        "Desde el comienzo, en Vignoli Laffitte & Lublinerman brindamos asesoramiento profesional basado en la experiencia, la integridad y la confianza, priorizando una atención personalizada y rápida respuesta, acompañando a nuestros clientes en cada etapa del proceso.",
+        "Con el pasar de los años hemos diversificado servicios y conformado un equipo de jóvenes profesionales orientados a brindar asesoramiento y soluciones para empresas locales y extranjeras.",
+        "Hoy hemos dejado de ser una empresa familiar para convertirnos en una institución profesional, reconocida en Uruguay por la calidad de sus servicios. No obstante, nos mantenemos fieles a nuestros principios originarios: brindar nuestros servicios con los más altos estándares éticos, enfocados en las necesidades de nuestros clientes."
+      ],
+      "imageAlt": "Plaza Independencia vista desde lo alto, con el puerto de Montevideo al fondo"
+    },
+    "purpose": {
+      "big": "En VLL,",
+      "strong": "tenemos como propósito aportar valor",
+      "text": "basados en el conocimiento y la experiencia de nuestra gente, en beneficio de nuestros clientes, nuestro equipo y la sociedad."
+    },
+    "timeline": {
+      "eyebrow": "Trayectoria",
+      "title": "De 1953 a hoy",
+      "items": [
+        { "mark": "1953", "title": "Nace VLL", "text": "Un estudio familiar basado en la experiencia, la integridad y la confianza." },
+        { "mark": "Con los años", "title": "Diversificamos servicios", "text": "Sumamos un equipo de jóvenes profesionales para empresas locales y extranjeras." },
+        { "mark": "Hoy", "title": "Una institución profesional", "text": "Reconocida en Uruguay por la calidad de sus servicios y fiel a sus principios." },
+        { "mark": "+75.863", "title": "Empresas constituidas", "text": "Y más de 11 mil reformas de estatuto realizadas con éxito." }
+      ]
+    }
+  },
+  "invest": {
+    "hero": {
+      "eyebrow": "Invertir en Uruguay",
+      "title": "Uruguay, el hub estratégico",
+      "highlight": "para inversores",
+      "imageAlt": "Bahía de Montevideo con el Palacio Salvo y el puerto"
+    },
+    "benefits": {
+      "title": "Beneficios principales de Uruguay",
+      "fiscal": {
+        "title": "Incentivos fiscales",
+        "items": [
+          { "lead": "Renta Territorial:", "text": "Exento de impuestos por ingresos generados fuera de Uruguay." },
+          { "lead": "COMAP:", "text": "Hasta 100% de devolución del IRAE por proyectos alineados con indicadores sociales." },
+          { "lead": "Vivienda Promovida:", "text": "Exoneraciones fiscales en proyectos inmobiliarios." },
+          { "lead": "Reintegros a Exportaciones:", "text": "3-6% del valor FOB." },
+          { "lead": "Zonas Francas:", "text": "Exención total de impuestos." },
+          { "lead": "Ley de Software:", "text": "Beneficios fiscales específicos para empresas de desarrollo de software." },
+          { "lead": "Admisión Temporaria:", "text": "Exenciones para mercancías en tránsito." },
+          { "lead": "Trading:", "text": "Tributación reducida al 0.75% de la diferencia entre venta y compra." },
+          { "lead": "Puertos y Aeropuertos Libres:", "text": "Exenciones totales en tránsito internacional." },
+          { "lead": "Tax Holiday:", "text": "Exenciones para nuevos residentes fiscales (10 años al 0% o 7% de por vida)." }
+        ]
+      },
+      "stability": {
+        "title": "Estabilidad y democracia",
+        "items": [
+          { "text": "Entorno seguro y predecible con el menor riesgo país de la región." },
+          { "text": "Multilenguaje y multimoneda." },
+          { "text": "Sistema tributario simple, único en todo el país, e igual para locales y extranjeros." }
+        ]
+      },
+      "operation": {
+        "title": "Facilidad de operación",
+        "items": [
+          { "text": "Apertura de cuentas bancarias con movilidad internacional de capital." },
+          { "text": "Acceso a financiamiento preferencial." },
+          { "text": "Ubicación estratégica en la región para operar con América Latina." }
+        ]
+      }
+    },
+    "regimes": {
+      "imageAlt": "Vista aérea de la Ciudad Vieja y el Centro de Montevideo al atardecer",
+      "items": [
+        {
+          "title": "Renta territorial",
+          "items": [
+            { "text": "Ingresos generados fuera del territorio uruguayo están exentos de impuestos." },
+            { "text": "Criterios específicos para ingresos compartidos o servicios online." },
+            { "text": "Excepciones aplican a rendimientos de capital mobiliario de rentas personales." }
+          ]
+        },
+        {
+          "title": "Trading",
+          "items": [
+            { "text": "Impuesto reducido al 0.75% sobre la diferencia entre compra y venta." },
+            { "text": "Mercancías no ingresan físicamente a Uruguay." },
+            { "text": "No se pueden deducir otros gastos." }
+          ]
+        },
+        {
+          "title": "Vivienda promovida",
+          "items": [{ "text": "Exoneraciones fiscales totales en proyectos inmobiliarios." }]
+        }
+      ]
+    },
+    "zones": {
+      "freeZone": {
+        "title": "Zona Franca",
+        "items": [
+          { "lead": "Beneficios fiscales:", "text": "Exención total de impuestos (excepto seguridad social)." },
+          { "lead": "Optimización de inventarios y costos:", "text": "Reducción de costos administrativos y mejoras logísticas." },
+          { "lead": "Operaciones flexibles:", "text": "Customización de productos sin perder el origen." },
+          { "lead": "Personal:", "text": "Los empleados deben ser al menos en un 75% uruguayos." }
+        ]
+      },
+      "ports": {
+        "title": "Puertos y aeropuertos libres",
+        "items": [
+          { "lead": "Exención del 100%", "text": "del impuesto a la renta para operaciones en tránsito con un límite del 5% de importación." },
+          { "lead": "Customización", "text": "de mercancías permitida en depósitos fiscales." },
+          { "text": "Para sociedades uruguayas esta debe ser su única actividad, y no se permiten servicios." }
+        ]
+      },
+      "map": {
+        "label": "Mapa de Uruguay con la ubicación de zonas francas, puertos comerciales y aeropuertos internacionales",
+        "freeZones": "Zonas francas",
+        "ports": "Puertos comerciales",
+        "airports": "Aeropuertos internacionales"
+      }
+    },
+    "residences": {
+      "title": "Residencias",
+      "items": [
+        "Residencias fiscales",
+        "Residencias legales o migratorias",
+        "Residencias fiscales – Certificado de Residencia Fiscal y Tax Holiday"
+      ],
+      "text": "Brindamos asesoramiento a personas físicas que desean obtener residencia fiscal en Uruguay, junto al asesoramiento en la obtención de certificados de residencia fiscal para presentar en terceros países y aplicación de Tax Holidays para nuevos residentes.",
+      "imageAlt": "Palacio Salvo y palmeras en la Plaza Independencia, Montevideo"
+    }
+  },
+  "contactPage": {
+    "hero": {
+      "eyebrow": "Contacto",
+      "title": "Tu historia es nuestro compromiso,",
+      "highlight": "desde 1953",
+      "lead": "Escribinos por WhatsApp, llamanos o visitanos en Plaza Independencia.",
+      "call": "Llamar al",
+      "imageAlt": "Plaza Independencia de Montevideo vista desde arriba"
+    },
+    "channels": {
+      "title": "Canales de contacto",
+      "phone": "Teléfono",
+      "whatsapp": "WhatsApp",
+      "email": "Mail",
+      "address": "Dirección"
+    },
+    "location": {
+      "eyebrow": "Dónde estamos",
+      "title": "En el corazón de Montevideo",
+      "text": "Nuestra oficina está en Plaza Independencia 808, Piso 11, entre la Ciudad Vieja y el Centro.",
+      "directions": "Cómo llegar",
+      "mapTitle": "Mapa de Plaza Independencia 808, Montevideo",
+      "mapLoad": "Ver mapa",
+      "imageAlt": "Plaza Independencia con el Palacio Salvo y palmeras, Montevideo"
+    },
+    "form": {
+      "eyebrow": "Formulario",
+      "title": "Dejanos tu consulta",
+      "intro": "Completá el formulario y te respondemos a la brevedad.",
+      "name": "Nombre y apellido",
+      "company": "Empresa",
+      "email": "Mail",
+      "phone": "Teléfono",
+      "topic": "Tema de consulta",
+      "topicPlaceholder": "Elegí una opción",
+      "topics": [
+        "Constitución de sociedades",
+        "Outsourcing contable y tributario",
+        "Zonas francas",
+        "Apertura de cuenta bancaria",
+        "Servicios notariales",
+        "Residencia en Uruguay",
+        "Otro"
+      ],
+      "message": "Mensaje",
+      "consent": "Acepto que VLL use estos datos solo para responder mi consulta.",
+      "required": "Obligatorio",
+      "optional": "Opcional",
+      "submit": "Enviar consulta",
+      "sending": "Enviando…",
+      "success": "¡Gracias! Recibimos tu consulta y te vamos a contactar a la brevedad.",
+      "error": "No pudimos enviar el formulario. Probá de nuevo o escribinos por WhatsApp."
+    }
+  }
+}
