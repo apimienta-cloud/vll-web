@@ -17,7 +17,7 @@ const mapSrc = `https://maps.google.com/maps?q=${addressQuery}&hl=${HTML_LANG[la
 ---
 
 <BaseLayout title={d.meta.contact.title} description={d.meta.contact.description} lang={lang} page="contact">
-  <!-- Cabecera: texto + datos a la izquierda, mapa a la derecha (línea azul recta como separador) -->
+  <!-- Cabecera azul: texto a la izquierda, mapa a la derecha (a 100 px de donde termina el título) -->
   <section class="contact-hero" aria-labelledby="page-title">
     <div class="contact-hero__text">
       <p class="eyebrow">{c.hero.eyebrow}</p>
@@ -31,24 +31,31 @@ const mapSrc = `https://maps.google.com/maps?q=${addressQuery}&hl=${HTML_LANG[la
           {d.whatsapp.cta}<span class="sr-only"> {d.whatsapp.newTab}</span>
         </Button>
       </div>
-      <address class="contact-hero__data">
-        <div>
-          <span class="contact-hero__label">{d.contact.phoneLabel}</span>
-          <a href={`tel:${CONTACT.phone.tel}`}>{CONTACT.phone.display}</a>
-          <a href={`tel:${CONTACT.mobile.tel}`}>{CONTACT.mobile.display}</a>
-        </div>
-        <div>
-          <span class="contact-hero__label">{d.contact.emailLabel}</span>
-          <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
-        </div>
-        <div>
-          <span class="contact-hero__label">{d.contact.addressLabel}</span>
-          <span>{d.contact.addressFull}</span>
-        </div>
-      </address>
     </div>
     <div class="contact-hero__map">
       <iframe title={c.location.mapTitle} src={mapSrc} referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+    </div>
+  </section>
+
+  <!-- Datos de contacto -->
+  <section class="section section--light contact-data" aria-labelledby="contact-data-title">
+    <div class="container contact-data__grid">
+      <h2 id="contact-data-title" class="contact-data__heading" data-reveal>{c.channels.title}</h2>
+      <address class="contact-data__list">
+        <div data-reveal>
+          <h3>{d.contact.phoneLabel}</h3>
+          <a href={`tel:${CONTACT.phone.tel}`}>{CONTACT.phone.display}</a>
+          <a href={`tel:${CONTACT.mobile.tel}`}>{CONTACT.mobile.display}</a>
+        </div>
+        <div data-reveal style="--reveal-delay:80ms">
+          <h3>{d.contact.emailLabel}</h3>
+          <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
+        </div>
+        <div data-reveal style="--reveal-delay:160ms">
+          <h3>{d.contact.addressLabel}</h3>
+          <p>{d.contact.addressFull}</p>
+        </div>
+      </address>
     </div>
   </section>
 
@@ -62,7 +69,7 @@ const mapSrc = `https://maps.google.com/maps?q=${addressQuery}&hl=${HTML_LANG[la
     container-type: inline-size;
     display: grid;
     padding-top: var(--header-h);
-    background: var(--c-navy-900);
+    background: var(--c-blue);
     color: var(--c-white);
   }
   .contact-hero__text {
@@ -87,53 +94,14 @@ const mapSrc = `https://maps.google.com/maps?q=${addressQuery}&hl=${HTML_LANG[la
   }
   .contact-hero__lead {
     max-width: 36rem;
-    color: rgb(255 255 255 / 0.85);
+    color: var(--c-white);
   }
   .contact-hero__cta {
     margin-top: var(--space-3);
   }
-  /* Datos como en el footer, con texto del tamaño del botón de WhatsApp */
-  .contact-hero__data {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-5) var(--space-7);
-    margin-top: var(--space-4);
-    font-style: normal;
-    font-size: 1rem;
-    line-height: 1.5;
-  }
-  .contact-hero__data div {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-  }
-  .contact-hero__data a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 32px;
-    color: var(--c-white);
-    text-decoration: none;
-    background: linear-gradient(currentColor, currentColor) 0 85% / 0 1px no-repeat;
-    transition: background-size var(--dur) var(--ease-out);
-  }
-  .contact-hero__data a:hover {
-    background-size: 100% 1px;
-  }
-  .contact-hero__data div > span:last-child {
-    max-width: 16rem;
-  }
-  .contact-hero__label {
-    margin-bottom: var(--space-1);
-    font-size: var(--fs-xs);
-    font-weight: var(--fw-semibold);
-    letter-spacing: var(--ls-eyebrow);
-    text-transform: uppercase;
-    color: var(--c-mint);
-  }
   .contact-hero__map {
     position: relative;
     min-height: 24rem;
-    border-top: var(--space-3) solid var(--c-blue);
     background: var(--c-navy-800);
   }
   .contact-hero__map iframe {
@@ -179,9 +147,57 @@ const mapSrc = `https://maps.google.com/maps?q=${addressQuery}&hl=${HTML_LANG[la
     }
     .contact-hero__map {
       min-height: 0;
-      border-top: 0;
-      border-left: var(--space-3) solid var(--c-blue);
     }
+  }
+
+  /* Datos: disposición en grilla de 2 columnas, títulos azules y texto navy */
+  .contact-data__grid {
+    display: grid;
+    gap: var(--space-6) var(--space-8);
+  }
+  @media (min-width: 900px) {
+    .contact-data__grid {
+      grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    }
+  }
+  .contact-data__heading {
+    color: var(--c-blue);
+  }
+  .contact-data__list {
+    display: grid;
+    gap: var(--space-6) var(--space-7);
+    font-style: normal;
+    font-size: 1.125rem;
+    line-height: 1.6;
+    color: var(--c-navy-900);
+  }
+  @media (min-width: 600px) {
+    .contact-data__list {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .contact-data__list div {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .contact-data__list h3 {
+    margin-bottom: var(--space-3);
+    font-size: clamp(1.5rem, 1.4rem + 0.4vw, 1.75rem);
+    font-weight: var(--fw-bold);
+    color: var(--c-blue);
+  }
+  .contact-data__list p {
+    max-width: 18rem;
+  }
+  .contact-data__list a {
+    color: inherit;
+    text-decoration: none;
+    background: linear-gradient(currentColor, currentColor) 0 90% / 0 1px no-repeat;
+    transition: background-size var(--dur) var(--ease-out);
+  }
+  .contact-data__list a:hover {
+    background-size: 100% 1px;
   }
   @keyframes ch-up {
     from {

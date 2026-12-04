@@ -11,7 +11,7 @@ const tl = t(lang).about.timeline;
 ---
 
 <Fragment set:html="<!-- TEXTO A VALIDAR POR VLL: trayectoria -->" />
-<section class="section section--navy timeline" aria-labelledby="timeline-title">
+<section class="section section--light timeline" aria-labelledby="timeline-title">
   <div class="container">
     <SectionHeading eyebrow={tl.eyebrow} title={tl.title} ornament="franja" id="timeline-title" />
     <ol class="timeline__list">
@@ -30,6 +30,13 @@ const tl = t(lang).about.timeline;
 </section>
 
 <style>
+  /* Fondo claro: textos en navy; el verde y el azul claro se mantienen */
+  .timeline :global(.sh .eyebrow) {
+    color: var(--c-mint);
+  }
+  .timeline :global(.sh .sh__title) {
+    color: var(--c-navy-900);
+  }
   .timeline__list {
     position: relative;
     display: grid;
@@ -82,7 +89,7 @@ const tl = t(lang).about.timeline;
     margin-top: var(--space-2);
     max-width: 22rem;
     font-size: var(--fs-sm);
-    color: rgb(255 255 255 / 0.78);
+    color: var(--c-navy-900);
   }
   @media (min-width: 900px) {
     .timeline__list {

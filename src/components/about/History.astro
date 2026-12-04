@@ -26,7 +26,7 @@ const [first, ...rest] = h.paragraphs;
       }
     </div>
     <div class="history__media" data-reveal>
-      <PhotoCut src={img} alt={h.imageAlt} corner="tr" frame ratio="4 / 5" position="center 40%" sizes="(min-width: 1024px) 40vw, 100vw" />
+      <PhotoCut src={img} alt={h.imageAlt} corner="none" frame ratio="4 / 5" position="center 40%" sizes="(min-width: 1024px) 40vw, 100vw" />
     </div>
   </div>
 </section>
@@ -48,9 +48,6 @@ const [first, ...rest] = h.paragraphs;
     align-items: flex-start;
     gap: var(--space-5);
     max-width: 48rem;
-  }
-  .history__body h2 {
-    font-size: var(--fs-sm);
   }
   .history__lead {
     font-size: clamp(1.375rem, 1.1rem + 1.2vw, 2.25rem);
