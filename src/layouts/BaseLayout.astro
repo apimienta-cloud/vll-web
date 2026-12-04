@@ -5,7 +5,8 @@ import Header from '../components/layout/Header.astro';
 import Footer from '../components/layout/Footer.astro';
 import WhatsAppFloat from '../components/layout/WhatsAppFloat.astro';
 import SchemaOrg from '../components/seo/SchemaOrg.astro';
-import { LANGS, HTML_LANG, OG_LOCALE, ROUTES, DEFAULT_LANG, t, type Lang, type PageKey } from '../i18n';
+import { LANGS, HTML_LANG, OG_LOCALE, ROUTES, DEFAULT_LANG, t, withBase, type Lang, type PageKey } from '../i18n';
+import { isProductionSite } from '../config';
 
 interface Props {
   title: string;
@@ -31,7 +32,10 @@ const {
 
 const site = Astro.site!;
 const canonical = new URL(Astro.url.pathname, site).href;
-const alternates = (page ? ROUTES[page] : { es: '/', en: '/en/', pt: '/pt/' }) as Record<Lang, string>;
+const alternates = Object.fromEntries(
+  Object.entries(page ? ROUTES[page] : ROUTES.home).map(([l, p]) => [l, withBase(p)]),
+) as Record<Lang, string>;
+const robotsNoindex = noindex || !isProductionSite(site);
 const d = t(lang);
 ---
 
@@ -43,7 +47,7 @@ const d = t(lang);
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    {robotsNoindex && <meta name="robots" content="noindex, nofollow" />}
     {
       page &&
         !noindex &&
@@ -63,17 +67,17 @@ const d = t(lang);
         .filter((l) => l !== lang)
         .map((l) => <meta property="og:locale:alternate" content={OG_LOCALE[l]} />)
     }
-    <meta property="og:image" content={new URL('/og-image.jpg', site).href} />
+    <meta property="og:image" content={new URL(withBase('/og-image.jpg'), site).href} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content={d.meta.siteName} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content="@vllublinerman" />
 
-    <link rel="icon" href="/favicon.ico" sizes="48x48" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="icon" href={withBase('/favicon.ico')} sizes="48x48" />
+    <link rel="icon" href={withBase('/favicon.svg')} type="image/svg+xml" />
+    <link rel="apple-touch-icon" href={withBase('/apple-touch-icon.png')} />
+    <link rel="manifest" href={withBase('/site.webmanifest')} />
     <meta name="theme-color" content="#000A24" />
     {page && <SchemaOrg lang={lang} page={page} />}
     <script is:inline>document.documentElement.classList.add('js');</script>

@@ -33,8 +33,17 @@ export function t(lang: Lang): Dict {
 
 export { ROUTES, type PageKey };
 
+/**
+ * Antepone la URL base del sitio: vacía en vll.com.uy, "/vll-web" en la vista
+ * previa de GitHub Pages (ver BASE_PATH en astro.config.mjs).
+ */
+const BASE = import.meta.env.BASE_URL.replace(/\/$/, '');
+export function withBase(p: string): string {
+  return BASE + p;
+}
+
 export function path(page: PageKey, lang: Lang, hash = ''): string {
-  return ROUTES[page][lang] + (hash ? `#${hash}` : '');
+  return withBase(ROUTES[page][lang]) + (hash ? `#${hash}` : '');
 }
 
 /** Enlace de WhatsApp con el mensaje predefinido en el idioma de la página */

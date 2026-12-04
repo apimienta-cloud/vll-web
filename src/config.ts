@@ -8,6 +8,12 @@ export const SITE = {
   foundingYear: 1953,
 };
 
+/**
+ * Si el build no es para vll.com.uy (p. ej. la vista previa en GitHub Pages),
+ * todas las páginas salen con noindex para no competir con el sitio real.
+ */
+export const isProductionSite = (site: URL | undefined) => site?.origin === new URL(SITE.url).origin;
+
 /** Formulario de contacto: el cliente evalúa dejar solo WhatsApp. */
 export const SHOW_CONTACT_FORM = false;
 

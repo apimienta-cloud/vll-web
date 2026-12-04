@@ -8,7 +8,7 @@
  * La FAQPage está en src/components/home/Faq.astro.
  */
 import { SITE, CONTACT, SOCIAL, OPENING_HOURS } from '../../config';
-import { t, path, HTML_LANG, type Lang, type PageKey } from '../../i18n';
+import { t, path, withBase, HTML_LANG, type Lang, type PageKey } from '../../i18n';
 
 interface Props {
   lang: Lang;
@@ -18,7 +18,7 @@ const { lang, page } = Astro.props;
 const d = t(lang);
 const site = Astro.site!;
 const abs = (p: string) => new URL(p, site).href;
-const orgId = abs('/#organizacion');
+const orgId = abs(withBase('/#organizacion'));
 
 const organization = {
   '@context': 'https://schema.org',
@@ -29,8 +29,8 @@ const organization = {
   alternateName: ['VLL', 'Vignoli Laffitte Lublinerman', 'VLL Estudio'],
   description: d.meta.home.description,
   url: abs(path('home', lang)),
-  logo: abs('/icon-512.png'),
-  image: abs('/og-image.jpg'),
+  logo: abs(withBase('/icon-512.png')),
+  image: abs(withBase('/og-image.jpg')),
   telephone: CONTACT.phone.tel,
   email: CONTACT.email,
   foundingDate: String(SITE.foundingYear),

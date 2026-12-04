@@ -4,7 +4,14 @@ import sitemap from '@astrojs/sitemap';
 import { INVEST_PUBLISHED } from './src/config.ts';
 import { ROUTES } from './src/i18n/routes.ts';
 
-const SITE = 'https://vll.com.uy';
+/**
+ * Dominio y subcarpeta del sitio. Por defecto, producción (https://vll.com.uy en la raíz).
+ * La vista previa de GitHub Pages los cambia por variables de entorno (ver .github/workflows/deploy.yml).
+ */
+const SITE = process.env.SITE_URL || 'https://vll.com.uy';
+const BASE = (process.env.BASE_PATH || '/').replace(/\/$/, '');
+/** @param {string} url */
+const pagePath = (url) => new URL(url).pathname.slice(BASE.length);
 /** @type {Record<string, string>} */
 const HREFLANG = { es: 'es', en: 'en', pt: 'pt-BR' };
 
@@ -24,6 +31,7 @@ const devOnlyPages = {
 
 export default defineConfig({
   site: SITE,
+  base: BASE || '/',
   trailingSlash: 'always',
   // 'class' permite estilizar componentes hijos pasándoles class="" desde el padre
   scopedStyleStrategy: 'class',
@@ -35,15 +43,15 @@ export default defineConfig({
   integrations: [
     devOnlyPages,
     sitemap({
-      filter: (page) => INVEST_PUBLISHED || !INVEST_PATHS.includes(new URL(page).pathname),
+      filter: (page) => INVEST_PUBLISHED || !INVEST_PATHS.includes(pagePath(page)),
       // Alternates por idioma con los slugs traducidos (/sobre-vll/ ↔ /en/about-vll/ ↔ /pt/sobre-a-vll/)
       serialize(item) {
-        const pathname = new URL(item.url).pathname;
+        const pathname = pagePath(item.url);
         const routes = Object.values(ROUTES).find((r) => Object.values(r).includes(pathname));
         if (routes) {
           item.links = [
-            ...Object.entries(routes).map(([lang, p]) => ({ lang: HREFLANG[lang], url: SITE + p })),
-            { lang: 'x-default', url: SITE + routes.es },
+            ...Object.entries(routes).map(([lang, p]) => ({ lang: HREFLANG[lang], url: SITE + BASE + p })),
+            { lang: 'x-default', url: SITE + BASE + routes.es },
           ];
         }
         return item;

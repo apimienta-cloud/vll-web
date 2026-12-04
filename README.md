@@ -150,6 +150,17 @@ Si se decide no publicarla nunca, conviene agregar la regla `{ from: '/invertir-
 3. En Vercel el formulario tiene que usar `provider: 'endpoint'`, porque Netlify Forms solo funciona en Netlify.
 4. *Settings → Domains*: agregar el dominio y configurar el DNS.
 
+### Vista previa en GitHub Pages
+
+Para mostrarle avances al cliente sin tocar el dominio: **https://apimienta-cloud.github.io/vll-web/**
+
+- Se publica sola con cada push a `main`, mediante `.github/workflows/deploy.yml`. También se puede lanzar a mano desde *Actions → Deploy a GitHub Pages → Run workflow*.
+- El workflow le pasa al build el dominio y la subcarpeta (`SITE_URL` y `BASE_PATH`). Todos los links se arman con `withBase()` y `path()` de `src/i18n`, así que funcionan en `/vll-web/` y en la raíz de vll.com.uy sin cambiar nada.
+- Fuera de vll.com.uy, **todas las páginas salen con `noindex`** y el `robots.txt` bloquea la indexación, para que Google no indexe la vista previa en lugar del sitio real.
+- Pages no aplica `_redirects` ni las cabeceras de caché: eso solo funciona en Netlify o Vercel.
+- Para probar ese build en tu máquina (en PowerShell):
+  `$env:SITE_URL='https://apimienta-cloud.github.io'; $env:BASE_PATH='/vll-web'; npm run build; npx astro preview`
+
 ### Después de publicar
 
 - [ ] En Google Search Console: enviar `https://vll.com.uy/sitemap-index.xml` y revisar la cobertura y las redirecciones.
