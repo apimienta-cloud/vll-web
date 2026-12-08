@@ -14,8 +14,8 @@ export const SITE = {
  */
 export const isProductionSite = (site: URL | undefined) => site?.origin === new URL(SITE.url).origin;
 
-/** Formulario de contacto: el cliente evalúa dejar solo WhatsApp. */
-export const SHOW_CONTACT_FORM = false;
+/** Formulario en la página de Contacto. */
+export const SHOW_CONTACT_FORM = true;
 
 /**
  * Página "Invertir en Uruguay": se genera siempre, pero mientras sea false queda
@@ -25,11 +25,13 @@ export const INVEST_PUBLISHED = false;
 
 /**
  * Envío del formulario (solo aplica si SHOW_CONTACT_FORM = true).
+ * - 'mailto': abre el correo de quien consulta con el mensaje ya escrito para CONTACT.email.
+ *   No necesita servicios externos; el mail sale cuando la persona lo envía desde su correo.
  * - 'netlify': Netlify Forms (sin backend; los envíos llegan al panel de Netlify / por mail).
  * - 'endpoint': POST a una URL propia o de un servicio (Formspree, CRM, etc.) definida en `action`.
  */
 export const CONTACT_FORM = {
-  provider: 'netlify' as 'netlify' | 'endpoint',
+  provider: 'mailto' as 'mailto' | 'netlify' | 'endpoint',
   action: '',
   name: 'contacto',
 };
@@ -64,5 +66,4 @@ export const OPENING_HOURS = [
 
 export const SOCIAL = {
   linkedin: 'https://www.linkedin.com/company/11392502/',
-  x: 'https://x.com/vllublinerman',
 };

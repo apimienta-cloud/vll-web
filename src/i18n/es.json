@@ -64,7 +64,6 @@
     "tagline": "Asesoramiento societario, contable, tributario y notarial en Uruguay desde 1953.",
     "follow": "Seguinos",
     "linkedin": "VLL en LinkedIn",
-    "x": "VLL en X",
     "rights": "Todos los derechos reservados."
   },
   "home": {
@@ -400,7 +399,10 @@
       "submit": "Enviar consulta",
       "sending": "Enviando…",
       "success": "¡Gracias! Recibimos tu consulta y te vamos a contactar a la brevedad.",
-      "error": "No pudimos enviar el formulario. Probá de nuevo o escribinos por WhatsApp."
+      "error": "No pudimos enviar el formulario. Probá de nuevo o escribinos por WhatsApp.",
+      "mailSubject": "Consulta desde la web",
+      "mailNote": "Al enviar se abre tu correo con la consulta ya escrita.",
+      "mailOpened": "Tu consulta está lista en tu correo: solo falta que la envíes. Si no se abrió, escribinos a"
     }
   }
 }

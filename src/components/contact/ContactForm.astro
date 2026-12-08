@@ -1,11 +1,11 @@
 ---
 /**
  * Formulario de contacto. Se muestra solo si SHOW_CONTACT_FORM = true (src/config.ts).
- * Envío configurable en CONTACT_FORM (Netlify Forms o endpoint propio).
+ * Envío configurable en CONTACT_FORM (correo de quien consulta, Netlify Forms o endpoint propio).
  */
 import Button from '../ui/Button.astro';
 import SectionHeading from '../ui/SectionHeading.astro';
-import { CONTACT_FORM } from '../../config';
+import { CONTACT, CONTACT_FORM } from '../../config';
 import { t, type Lang } from '../../i18n';
 
 interface Props {
@@ -14,6 +14,8 @@ interface Props {
 const { lang } = Astro.props;
 const f = t(lang).contactPage.form;
 const isNetlify = CONTACT_FORM.provider === 'netlify';
+const isMailto = CONTACT_FORM.provider === 'mailto';
+const mailtoHref = `mailto:${CONTACT.email}`;
 const formName = `${CONTACT_FORM.name}-${lang}`;
 ---
 
@@ -25,13 +27,17 @@ const formName = `${CONTACT_FORM.name}-${lang}`;
       class="cf"
       name={formName}
       method="POST"
-      action={isNetlify ? undefined : CONTACT_FORM.action}
+      action={isMailto ? mailtoHref : isNetlify ? undefined : CONTACT_FORM.action}
+      enctype={isMailto ? 'text/plain' : undefined}
       data-netlify={isNetlify ? 'true' : undefined}
       netlify-honeypot={isNetlify ? 'empresa_web' : undefined}
       data-contact-form
       data-msg-sending={f.sending}
       data-msg-success={f.success}
       data-msg-error={f.error}
+      data-mailto={isMailto ? CONTACT.email : undefined}
+      data-mail-subject={isMailto ? f.mailSubject : undefined}
+      data-msg-mail={isMailto ? f.mailOpened : undefined}
     >
       {isNetlify && <input type="hidden" name="form-name" value={formName} />}
       <input type="hidden" name="idioma" value={lang} />
@@ -42,33 +48,33 @@ const formName = `${CONTACT_FORM.name}-${lang}`;
       <div class="cf__row">
         <div class="cf__field">
           <label for={`cf-name-${lang}`}>{f.name} <span class="cf__req">*<span class="sr-only"> {f.required}</span></span></label>
-          <input id={`cf-name-${lang}`} name="nombre" type="text" autocomplete="name" required />
+          <input id={`cf-name-${lang}`} name="nombre" data-label={f.name} type="text" autocomplete="name" required />
         </div>
         <div class="cf__field">
           <label for={`cf-company-${lang}`}>{f.company} <span class="cf__opt">({f.optional})</span></label>
-          <input id={`cf-company-${lang}`} name="empresa" type="text" autocomplete="organization" />
+          <input id={`cf-company-${lang}`} name="empresa" data-label={f.company} type="text" autocomplete="organization" />
         </div>
       </div>
       <div class="cf__row">
         <div class="cf__field">
           <label for={`cf-email-${lang}`}>{f.email} <span class="cf__req">*<span class="sr-only"> {f.required}</span></span></label>
-          <input id={`cf-email-${lang}`} name="email" type="email" autocomplete="email" required />
+          <input id={`cf-email-${lang}`} name="email" data-label={f.email} type="email" autocomplete="email" required />
         </div>
         <div class="cf__field">
           <label for={`cf-phone-${lang}`}>{f.phone} <span class="cf__opt">({f.optional})</span></label>
-          <input id={`cf-phone-${lang}`} name="telefono" type="tel" autocomplete="tel" />
+          <input id={`cf-phone-${lang}`} name="telefono" data-label={f.phone} type="tel" autocomplete="tel" />
         </div>
       </div>
       <div class="cf__field">
         <label for={`cf-topic-${lang}`}>{f.topic}</label>
-        <select id={`cf-topic-${lang}`} name="tema">
+        <select id={`cf-topic-${lang}`} name="tema" data-label={f.topic}>
           <option value="">{f.topicPlaceholder}</option>
           {f.topics.map((tp) => <option>{tp}</option>)}
         </select>
       </div>
       <div class="cf__field">
         <label for={`cf-msg-${lang}`}>{f.message} <span class="cf__req">*<span class="sr-only"> {f.required}</span></span></label>
-        <textarea id={`cf-msg-${lang}`} name="mensaje" rows="5" required></textarea>
+        <textarea id={`cf-msg-${lang}`} name="mensaje" rows="5" maxlength={isMailto ? 1000 : undefined} required></textarea>
       </div>
       <label class="cf__consent">
         <input type="checkbox" name="consentimiento" required />
@@ -76,6 +82,7 @@ const formName = `${CONTACT_FORM.name}-${lang}`;
       </label>
       <div class="cf__actions">
         <Button type="submit" variant="primary" size="lg" icon="arrow">{f.submit}</Button>
+        {isMailto && <p class="cf__note">{f.mailNote}</p>}
         <p class="cf__status" role="status" aria-live="polite" data-form-status></p>
       </div>
     </form>
@@ -83,13 +90,41 @@ const formName = `${CONTACT_FORM.name}-${lang}`;
 </section>
 
 <script>
-  // Envío por fetch (sin recargar). Sin JS, el form se envía normalmente.
+  // Modo 'mailto': arma el mail con los datos completados y abre el correo de la persona.
+  const openMail = (form: HTMLFormElement, status: HTMLElement) => {
+    const to = form.dataset.mailto!;
+    const lines: string[] = [];
+    let message = '';
+    form.querySelectorAll<HTMLInputElement>('.cf__field :is(input, select, textarea)').forEach((el) => {
+      const value = el.value.trim();
+      if (!value) return;
+      if (el.name === 'mensaje') message = value;
+      else lines.push(`${el.dataset.label}: ${value}`);
+    });
+    const topic = form.querySelector<HTMLSelectElement>('[name="tema"]')!.value;
+    const subject = [form.dataset.mailSubject, topic].filter(Boolean).join(': ');
+    const body = `${message}\n\n${lines.join('\n')}`.replace(/\r?\n/g, '\r\n');
+    window.location.href = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+    // No se borra lo escrito: el mail todavía no salió
+    const link = document.createElement('a');
+    link.href = `mailto:${to}`;
+    link.textContent = to;
+    status.dataset.state = 'ok';
+    status.replaceChildren(`${form.dataset.msgMail} `, link, '.');
+  };
+
+  // Otros modos: envío por fetch (sin recargar). Sin JS, el form se envía normalmente.
   document.querySelectorAll<HTMLFormElement>('[data-contact-form]').forEach((form) => {
     const status = form.querySelector<HTMLElement>('[data-form-status]')!;
     const btn = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
     form.addEventListener('submit', async (e) => {
       if (!form.checkValidity()) return;
       e.preventDefault();
+      if (form.dataset.mailto) {
+        openMail(form, status);
+        return;
+      }
       btn.disabled = true;
       status.dataset.state = 'sending';
       status.textContent = form.dataset.msgSending!;
@@ -200,12 +235,18 @@ const formName = `${CONTACT_FORM.name}-${lang}`;
     align-items: center;
     gap: var(--space-5);
   }
+  .cf__note {
+    flex: 1 1 14rem;
+    font-size: var(--fs-sm);
+    color: var(--c-ink-muted);
+  }
   .cf__status {
+    flex: 1 1 100%;
     font-size: var(--fs-sm);
     font-weight: var(--fw-semibold);
   }
   .cf__status[data-state='ok'] {
-    color: var(--c-mint);
+    color: var(--c-blue-text);
   }
   .cf__status[data-state='error'] {
     color: #c4252b;

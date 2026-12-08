@@ -86,13 +86,17 @@ const extAttrs = external ? { target: '_blank', rel: 'noopener' } : {};
     transform: translateY(1px);
   }
 
-  /* Azul de marca → hover menta con texto navy (mantiene contraste AA) */
+  /* Azul de marca → hover navy (blanco en el encabezado, que ya es navy) */
   .btn--primary {
     background: var(--c-blue);
     color: var(--c-white);
   }
   .btn--primary:hover {
-    background: var(--c-mint);
+    background: var(--c-navy-900);
+    color: var(--c-white);
+  }
+  :global(.site-header) .btn--primary:hover {
+    background: var(--c-white);
     color: var(--c-navy-900);
   }
 
@@ -146,7 +150,7 @@ const extAttrs = external ? { target: '_blank', rel: 'noopener' } : {};
   }
   :global(.section--dark) .btn--link,
   :global(.section--navy) .btn--link {
-    color: var(--c-mint);
+    color: var(--c-white);
   }
   .btn--link span {
     background: linear-gradient(currentColor, currentColor) 0 100% / 0 2px no-repeat;

@@ -12,7 +12,7 @@ interface Item {
   text: string;
 }
 interface Props {
-  variant?: 'blue' | 'navy' | 'mint' | 'navy-800' | 'white';
+  variant?: 'blue' | 'navy' | 'mint' | 'navy-800' | 'gray' | 'white';
   title?: string;
   titleTag?: 'h2' | 'h3' | 'h4';
   titleSize?: 'md' | 'lg';
@@ -65,21 +65,16 @@ const El = href ? 'a' : 'article';
 
 <style>
   .notch-card {
-    --n: var(--notch);
-    --ny: calc(var(--n) / 0.6942);
+    --ny: calc(var(--notch) / 0.6942);
     position: relative;
     display: flex;
     flex-direction: column;
     gap: var(--space-5);
     padding: clamp(1.75rem, 1.2rem + 1.6vw, 3rem);
-    /* Usa --notch (fijo) y no --n (animado): en hover solo se mueve la esquina, no el texto */
     padding-right: max(clamp(1.75rem, 1.2rem + 1.6vw, 3rem), calc(var(--notch) * 0.6));
-    clip-path: polygon(0 0, calc(100% - var(--n)) 0, 100% var(--ny), 100% 100%, 0 100%);
+    clip-path: polygon(0 0, calc(100% - var(--notch)) 0, 100% var(--ny), 100% 100%, 0 100%);
     color: var(--c-white);
     text-decoration: none;
-    transition:
-      transform var(--dur) var(--ease-out),
-      background-color var(--dur) var(--ease-out);
   }
   .notch-card--blue {
     background: var(--c-blue);
@@ -95,6 +90,11 @@ const El = href ? 'a' : 'article';
   }
   .notch-card--mint {
     background: var(--c-mint);
+    color: var(--c-navy-900);
+    --line: rgb(0 10 36 / 0.55);
+  }
+  .notch-card--gray {
+    background: var(--c-gray-300);
     color: var(--c-navy-900);
     --line: rgb(0 10 36 / 0.55);
   }
@@ -144,19 +144,19 @@ const El = href ? 'a' : 'article';
     font-weight: var(--fw-bold);
   }
 
-  /* Hover: leve elevación y la esquina se abre un poco más */
-  .notch-card--link:hover,
-  .notch-card--link:focus-visible {
-    transform: translateY(-6px);
-  }
-  @media (hover: hover) {
-    .notch-card {
+  /* Hover: zoom suave al entrar y al salir. Usa `scale` (no transform) para convivir con la
+     animación de entrada, y sin su retardo. */
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .notch-card,
+    :global(.js) .notch-card[data-reveal] {
       transition:
-        transform var(--dur) var(--ease-out),
-        clip-path var(--dur) var(--ease-out);
+        opacity var(--dur-slow) var(--ease-out) var(--reveal-delay, 0ms),
+        transform var(--dur-slow) var(--ease-out) var(--reveal-delay, 0ms),
+        scale 400ms ease;
     }
     .notch-card:hover {
-      --n: calc(var(--notch) * 1.35);
+      z-index: 1;
+      scale: 1.03;
     }
   }
   .notch-card--link:focus-visible {

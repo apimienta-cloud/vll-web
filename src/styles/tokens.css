@@ -2,13 +2,16 @@
 :root {
   /* Paleta */
   --c-blue: #0f69e6;
+  /* Azul para texto y detalles sobre fondo navy (#0f69e6 ahí no llega a contraste AA) */
   --c-blue-light: #2c7ff2;
   /* Azul para texto chico sobre gris claro (#0f69e6 da 4,48:1, apenas debajo de AA) */
   --c-blue-text: #0d63db;
+  /* Menta: detalles, botones de WhatsApp y la tercera tarjeta de cada grupo */
   --c-mint: #00e1b4;
   --c-navy-900: #000a24;
   --c-navy-800: #061640;
   --c-gray-100: #f2f2f2;
+  --c-gray-300: #b3b6bd; /* navy-900 al 30 % sobre blanco */
   --c-white: #ffffff;
   --c-ink: #000a24;
   --c-ink-muted: #3d4660;
@@ -25,8 +28,7 @@
 
   /* Escala fluida (375px → 1920px) */
   --fs-xs: 0.8125rem;
-  --fs-eyebrow: clamp(1.25rem, 1.02rem + 0.98vw, 1.875rem); /* 20px móvil → 30px escritorio */
-  --fs-eyebrow-sm: clamp(1rem, 0.94rem + 0.26vw, 1.125rem); /* 16px → 18px (hero de la home) */
+  --fs-eyebrow: clamp(1rem, 0.94rem + 0.26vw, 1.125rem); /* 16px móvil → 18px escritorio */
   --fs-sm: 0.9375rem;
   --fs-base: clamp(1rem, 0.96rem + 0.18vw, 1.125rem);
   --fs-lg: clamp(1.125rem, 1.05rem + 0.35vw, 1.375rem);

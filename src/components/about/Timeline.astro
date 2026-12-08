@@ -30,10 +30,7 @@ const tl = t(lang).about.timeline;
 </section>
 
 <style>
-  /* Fondo claro: textos en navy, hitos y triángulos en azul de marca, eyebrow en menta */
-  .timeline :global(.sh .eyebrow) {
-    color: var(--c-mint);
-  }
+  /* Fondo claro: textos en navy; hitos, línea y triángulos en azul de marca */
   .timeline :global(.sh .sh__title) {
     color: var(--c-navy-900);
   }
@@ -54,7 +51,7 @@ const tl = t(lang).about.timeline;
     top: 8px;
     bottom: 8px;
     width: 2px;
-    background: linear-gradient(to bottom, var(--c-blue), var(--c-mint));
+    background: var(--c-blue);
   }
   .timeline__item {
     position: relative;
@@ -98,7 +95,6 @@ const tl = t(lang).about.timeline;
       bottom: auto;
       width: auto;
       height: 2px;
-      background: linear-gradient(to right, var(--c-blue), var(--c-mint));
     }
     .timeline__dot {
       left: 0;

@@ -9,7 +9,7 @@ interface Props {
 }
 const { lang } = Astro.props;
 const c = t(lang).home.companies;
-const variants = ['blue', 'navy', 'mint', 'navy'] as const;
+const variants = ['blue', 'navy', 'mint', 'gray'] as const;
 ---
 
 <Fragment set:html="<!-- TEXTO A VALIDAR POR VLL: sección 'Tipos de sociedades' (borrador) -->" />
@@ -66,7 +66,7 @@ const variants = ['blue', 'navy', 'mint', 'navy'] as const;
     --line: var(--c-white);
     gap: var(--space-3);
   }
-  .companies__grid :global(.notch-card--mint) {
+  .companies__grid :global(:is(.notch-card--mint, .notch-card--gray)) {
     --line: var(--c-navy-900);
   }
   .companies__grid .companies__abbr {

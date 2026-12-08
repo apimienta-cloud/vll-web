@@ -59,7 +59,6 @@
     "tagline": "Assessoria societária, contábil, tributária e notarial no Uruguai desde 1953.",
     "follow": "Siga-nos",
     "linkedin": "VLL no LinkedIn",
-    "x": "VLL no X",
     "rights": "Todos os direitos reservados."
   },
   "home": {
@@ -395,7 +394,10 @@
       "submit": "Enviar consulta",
       "sending": "Enviando…",
       "success": "Obrigado! Recebemos a sua consulta e entraremos em contato em breve.",
-      "error": "Não foi possível enviar o formulário. Tente novamente ou fale conosco pelo WhatsApp."
+      "error": "Não foi possível enviar o formulário. Tente novamente ou fale conosco pelo WhatsApp.",
+      "mailSubject": "Consulta pelo site",
+      "mailNote": "Ao enviar, o seu e-mail abre com a consulta já escrita.",
+      "mailOpened": "A sua consulta está pronta no seu e-mail: só falta enviá-la. Se ele não abriu, escreva para"
     }
   }
 }

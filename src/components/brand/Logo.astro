@@ -29,7 +29,7 @@ const decorative = label === '';
       focusable="false"
     >
       {LOGO_ISO_PATHS.map((d) => <path d={d} />)}
-      {LOGO_WORD_PATHS.map((d) => <path d={d} />)}
+      <g class="logo__word">{LOGO_WORD_PATHS.map((d) => <path d={d} />)}</g>
     </svg>
   ) : (
     <svg

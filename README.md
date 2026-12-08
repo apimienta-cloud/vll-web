@@ -65,20 +65,20 @@ La sección **"Tipos de sociedades"** de la home es un borrador: en el HTML llev
 | ------------------- | ------------------------------------------------------------------------------------- |
 | `CONTACT`           | Teléfonos, mail y dirección (se usan en todo el sitio y en los datos para Google).    |
 | `WHATSAPP`          | Número, páginas donde se oculta el botón flotante y su color (`brand` o `whatsapp`).  |
-| `SOCIAL`            | LinkedIn y X. Para sumar Facebook o Instagram, agregar la URL acá y en el footer.     |
+| `SOCIAL`            | LinkedIn. Para sumar Facebook o Instagram, agregar la URL acá y en el footer.         |
 | `OPENING_HOURS`     | Horario para Google. **Es un placeholder (lun–vie 9 a 18): confirmar con VLL.**       |
 | `SHOW_CONTACT_FORM` | Muestra u oculta el formulario en Contacto (ver abajo).                               |
 | `INVEST_PUBLISHED`  | Publica la página "Invertir en Uruguay" (ver abajo).                                  |
 
-### Activar el formulario de contacto
+### Formulario de contacto
 
-El formulario está construido pero apagado. Para mostrarlo:
+Se muestra en Contacto (`SHOW_CONTACT_FORM` en `src/config.ts`). Cómo se envía se elige en `CONTACT_FORM`:
 
-1. En `src/config.ts`, poner `SHOW_CONTACT_FORM = true`.
-2. Elegir cómo se envía, en `CONTACT_FORM`:
-   - **`provider: 'netlify'`** (por defecto, solo si el sitio está en Netlify): Netlify detecta el formulario en el build. Los envíos aparecen en *Netlify → Forms* y se pueden reenviar por mail desde *Forms → Form notifications*. Hay un formulario por idioma: `contacto-es`, `contacto-en`, `contacto-pt`. Incluye un campo trampa contra spam.
-   - **`provider: 'endpoint'`** (para Vercel u otro servicio): poner en `action` la URL que recibe el POST, por ejemplo de Formspree, un CRM o la integración que se defina.
-3. Opcional: ajustar la pregunta frecuente "¿Cómo me pongo en contacto?" para mencionar el formulario.
+- **`provider: 'mailto'`** (el actual): al enviar se abre el correo de la persona con la consulta ya escrita para `CONTACT.email`. Funciona en cualquier hosting y sin servicios externos, pero el mail sale recién cuando la persona lo envía desde su correo.
+- **`provider: 'netlify'`** (envío directo, solo si el sitio está en Netlify): Netlify detecta el formulario en el build. Los envíos aparecen en *Netlify → Forms* y se pueden reenviar por mail desde *Forms → Form notifications*. Hay un formulario por idioma: `contacto-es`, `contacto-en`, `contacto-pt`. Incluye un campo trampa contra spam.
+- **`provider: 'endpoint'`** (envío directo, en cualquier hosting): poner en `action` la URL que recibe el POST, por ejemplo de Formspree, un CRM o la integración que se defina.
+
+Opcional: ajustar la pregunta frecuente "¿Cómo me pongo en contacto?" para mencionar el formulario.
 
 Los textos del formulario están en `contactPage.form` de cada JSON.
 
@@ -147,7 +147,7 @@ Si se decide no publicarla nunca, conviene agregar la regla `{ from: '/invertir-
 
 1. *Add New → Project* e importar el repositorio. Vercel detecta Astro solo: build `npm run build`, salida `dist`.
 2. `vercel.json` ya trae las redirecciones, `trailingSlash` y las cabeceras.
-3. En Vercel el formulario tiene que usar `provider: 'endpoint'`, porque Netlify Forms solo funciona en Netlify.
+3. En Vercel el formulario puede usar `provider: 'mailto'` o `'endpoint'`, porque Netlify Forms solo funciona en Netlify.
 4. *Settings → Domains*: agregar el dominio y configurar el DNS.
 
 ### Vista previa en GitHub Pages
@@ -176,7 +176,7 @@ Para mostrarle avances al cliente sin tocar el dominio: **https://apimienta-clou
 - Confirmar el horario de atención (`OPENING_HOURS`).
 - Fotos del equipo para "Sobre VLL" (hoy se usan fotos de Montevideo).
 - URLs de Facebook e Instagram, si se van a mostrar.
-- Formulario: si se activa y con qué servicio.
+- Formulario: con qué servicio se envía directo (hoy abre el correo de quien consulta).
 - Si se publica "Invertir en Uruguay".
 - Hosting, y quién tiene acceso al DNS de vll.com.uy.
 

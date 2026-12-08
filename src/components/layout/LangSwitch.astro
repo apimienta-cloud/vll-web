@@ -62,7 +62,17 @@ const d = t(lang);
   }
   .lang-switch a[aria-current] {
     opacity: 1;
-    color: var(--c-mint);
+  }
+  /* Subrayado azul, igual que el menú (el texto queda blanco para leerse sobre las fotos) */
+  .lang-switch a[aria-current] span:first-child {
+    position: relative;
+  }
+  .lang-switch a[aria-current] span:first-child::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 -3px;
+    height: 2px;
+    background: var(--c-blue-light);
   }
   :global(.on-light) .lang-switch a[aria-current] {
     color: var(--c-blue);

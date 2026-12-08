@@ -47,7 +47,7 @@ const contactHref = path('contact', lang);
 
     <div class="site-header__actions">
       <LangSwitch lang={lang} alternates={alternates} class="site-header__lang" />
-      <Button href={contactHref} variant={page === 'contact' ? 'mint' : 'primary'} class="site-header__cta" aria-current={page === 'contact' ? 'page' : undefined}>
+      <Button href={contactHref} variant="primary" class="site-header__cta" aria-current={page === 'contact' ? 'page' : undefined}>
         {d.nav.contact}
       </Button>
       <button
@@ -153,7 +153,7 @@ const contactHref = path('contact', lang);
     box-shadow: 0 1px 0 rgb(255 255 255 / 0.08);
   }
   .site-header--overlay:not(.is-scrolled):not(.is-open) {
-    background: linear-gradient(to bottom, rgb(0 10 36 / 0.55), rgb(0 10 36 / 0));
+    background: linear-gradient(to bottom, rgb(0 10 36 / 0.8), rgb(0 10 36 / 0));
   }
 
   .site-header__bar {
@@ -167,8 +167,35 @@ const contactHref = path('contact', lang);
     flex: none;
     padding-block: var(--space-2);
   }
+  /* Logo: en reposo solo el isotipo (36,1 % del ancho); al pasar el mouse o enfocarlo
+     con el teclado se despliega el nombre completo. En pantallas táctiles queda el isotipo. */
+  .site-header__brand {
+    --logo-w: clamp(11.5rem, 9rem + 5vw, 13.5rem);
+    width: calc(var(--logo-w) * 0.361);
+    overflow: hidden;
+    transition: width 500ms var(--ease-out);
+  }
   .site-header :global(.site-header__logo) {
-    width: clamp(10.5rem, 8rem + 6vw, 13.5rem);
+    width: var(--logo-w);
+    max-width: none;
+  }
+  .site-header__brand :global(.logo__word) {
+    opacity: 0;
+    transition: opacity 300ms ease;
+  }
+  .site-header__brand:focus-visible {
+    width: var(--logo-w);
+  }
+  .site-header__brand:focus-visible :global(.logo__word) {
+    opacity: 1;
+  }
+  @media (hover: hover) {
+    .site-header__brand:hover {
+      width: var(--logo-w);
+    }
+    .site-header__brand:hover :global(.logo__word) {
+      opacity: 1;
+    }
   }
 
   .site-header__nav {
@@ -198,7 +225,7 @@ const contactHref = path('contact', lang);
     right: 0;
     bottom: 0.4rem;
     height: 2px;
-    background: var(--c-mint);
+    background: var(--c-blue-light);
     transform: scaleX(0);
     transform-origin: left;
     transition: transform var(--dur) var(--ease-out);
@@ -317,7 +344,7 @@ const contactHref = path('contact', lang);
     text-decoration: none;
   }
   .mobile-menu__links a[aria-current='page'] {
-    color: var(--c-mint);
+    color: var(--c-blue-light);
   }
   .mobile-menu :global(.mobile-menu__wa) {
     align-self: stretch;

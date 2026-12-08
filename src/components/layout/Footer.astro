@@ -1,6 +1,5 @@
 ---
 import Logo from '../brand/Logo.astro';
-import Asterisk from '../brand/Asterisk.astro';
 import LangSwitch from './LangSwitch.astro';
 import { t, path, type Lang } from '../../i18n';
 import { CONTACT, SOCIAL } from '../../config';
@@ -11,7 +10,8 @@ interface Props {
 }
 const { lang, alternates } = Astro.props;
 const d = t(lang);
-const year = new Date().getFullYear();
+// Pedido del cliente: mostrar 2027 desde el lanzamiento; después sigue solo con cada build.
+const year = Math.max(2027, new Date().getFullYear());
 ---
 
 <footer class="site-footer">
@@ -49,18 +49,12 @@ const year = new Date().getFullYear();
     </address>
 
     <div class="site-footer__side">
-      <Asterisk color="blue" size="3rem" />
       <div>
         <span class="site-footer__label">{d.footer.follow}</span>
         <ul class="site-footer__social">
           <li>
             <a href={SOCIAL.linkedin} target="_blank" rel="noopener" aria-label={`${d.footer.linkedin} ${d.whatsapp.newTab}`}>
               <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z" /></svg>
-            </a>
-          </li>
-          <li>
-            <a href={SOCIAL.x} target="_blank" rel="noopener" aria-label={`${d.footer.x} ${d.whatsapp.newTab}`}>
-              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18.9 1.15h3.68l-8.04 9.19L24 22.85h-7.4l-5.8-7.58-6.63 7.58H.49l8.6-9.83L0 1.15h7.59l5.24 6.93 6.07-6.93Zm-1.29 19.5h2.04L6.48 3.24H4.3l13.31 17.41Z" /></svg>
             </a>
           </li>
         </ul>
@@ -86,7 +80,7 @@ const year = new Date().getFullYear();
     transition: color var(--dur-fast);
   }
   .site-footer a:hover {
-    color: var(--c-mint);
+    color: var(--c-blue-light);
   }
   .site-footer__grid {
     display: grid;
@@ -146,7 +140,7 @@ const year = new Date().getFullYear();
     font-weight: var(--fw-semibold);
     letter-spacing: var(--ls-eyebrow);
     text-transform: uppercase;
-    color: var(--c-mint);
+    color: var(--c-blue-light);
   }
   .site-footer__side {
     display: flex;
@@ -167,8 +161,8 @@ const year = new Date().getFullYear();
     width: 44px;
     height: 44px;
     border-radius: 50%;
-    background: var(--c-mint);
-    color: var(--c-navy-900);
+    background: var(--c-blue);
+    color: var(--c-white);
     transition:
       background-color var(--dur-fast),
       transform var(--dur-fast);

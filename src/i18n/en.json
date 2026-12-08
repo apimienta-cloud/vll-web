@@ -59,7 +59,6 @@
     "tagline": "Corporate, accounting, tax and notarial advisory services in Uruguay since 1953.",
     "follow": "Follow us",
     "linkedin": "VLL on LinkedIn",
-    "x": "VLL on X",
     "rights": "All rights reserved."
   },
   "home": {
@@ -395,7 +394,10 @@
       "submit": "Send enquiry",
       "sending": "Sending…",
       "success": "Thank you! We have received your enquiry and will be in touch shortly.",
-      "error": "We could not send the form. Please try again or message us on WhatsApp."
+      "error": "We could not send the form. Please try again or message us on WhatsApp.",
+      "mailSubject": "Website enquiry",
+      "mailNote": "Submitting opens your email app with the enquiry already written.",
+      "mailOpened": "Your enquiry is ready in your email app: you just need to send it. If it did not open, write to us at"
     }
   }
 }

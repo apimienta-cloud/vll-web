@@ -11,12 +11,12 @@ const { lang } = Astro.props;
 const o = t(lang).home.outsourcing;
 ---
 
-<section class="section section--white outsourcing" id="outsourcing" aria-labelledby="outsourcing-title">
-  <div class="container--wide outsourcing__grid">
-    <div class="outsourcing__media" data-reveal>
-      <PhotoCut src={img} alt={o.imageAlt} corner="none" ratio="4 / 5" position="40% center" sizes="(min-width: 1024px) 45vw, 100vw" />
+<section class="section section--white split outsourcing" id="outsourcing" aria-labelledby="outsourcing-title">
+  <div class="split__grid">
+    <div class="split__media" data-reveal>
+      <PhotoCut src={img} alt={o.imageAlt} corner="none" position="52% center" sizes="(min-width: 1024px) 80vw, 100vw" />
     </div>
-    <div class="outsourcing__body">
+    <div class="split__body outsourcing__body">
       <span class="eyebrow" data-reveal>{o.eyebrow}</span>
       <h2 id="outsourcing-title" class="outsourcing__title" data-reveal style="--reveal-delay:60ms">{o.title}</h2>
       <span class="outsourcing__dash" aria-hidden="true" data-reveal></span>
@@ -32,24 +32,6 @@ const o = t(lang).home.outsourcing;
 </section>
 
 <style>
-  .outsourcing__grid {
-    display: grid;
-    gap: clamp(2.5rem, 1.5rem + 4vw, 6rem);
-    align-items: center;
-  }
-  @media (min-width: 1024px) {
-    .outsourcing__grid {
-      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-    }
-  }
-  .outsourcing__media {
-    max-width: 40rem;
-  }
-  @media (max-width: 1023px) {
-    .outsourcing__media :global(.photo-cut__clip) {
-      aspect-ratio: 4 / 3;
-    }
-  }
   .outsourcing__body {
     display: flex;
     flex-direction: column;
@@ -66,7 +48,7 @@ const o = t(lang).home.outsourcing;
     display: block;
     width: 4rem;
     height: 5px;
-    background: var(--c-mint);
+    background: var(--c-blue);
   }
   .outsourcing__text {
     max-width: 40rem;

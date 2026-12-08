@@ -11,9 +11,13 @@ const h = t(lang).about.history;
 const [first, ...rest] = h.paragraphs;
 ---
 
-<section class="section section--white history" aria-labelledby="history-title">
-  <div class="container--wide history__grid">
-    <div class="history__body">
+<section class="section section--white split history" aria-labelledby="history-title">
+  <div class="split__grid">
+    {/* A la izquierda: la foto del encabezado está a la derecha */}
+    <div class="split__media" data-reveal>
+      <PhotoCut src={img} alt={h.imageAlt} corner="none" position="center 40%" sizes="(min-width: 1024px) 80vw, 100vw" />
+    </div>
+    <div class="split__body history__body">
       <h2 class="eyebrow" id="history-title" data-reveal>{h.eyebrow}</h2>
       <p class="history__lead" data-reveal style="--reveal-delay:60ms">{first}</p>
       <span class="history__dash" aria-hidden="true"></span>
@@ -25,29 +29,15 @@ const [first, ...rest] = h.paragraphs;
         ))
       }
     </div>
-    <div class="history__media" data-reveal>
-      <PhotoCut src={img} alt={h.imageAlt} corner="none" ratio="4 / 5" position="center 40%" sizes="(min-width: 1024px) 40vw, 100vw" />
-    </div>
   </div>
 </section>
 
 <style>
-  .history__grid {
-    display: grid;
-    gap: clamp(2.5rem, 1.5rem + 4vw, 6rem);
-    align-items: center;
-  }
-  @media (min-width: 1024px) {
-    .history__grid {
-      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
-    }
-  }
   .history__body {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
     gap: var(--space-5);
-    max-width: 48rem;
   }
   .history__lead {
     font-size: clamp(1.375rem, 1.1rem + 1.2vw, 2.25rem);
@@ -60,24 +50,11 @@ const [first, ...rest] = h.paragraphs;
     display: block;
     width: 4rem;
     height: 5px;
-    background: var(--c-mint);
+    background: var(--c-blue);
   }
   .history__p {
     font-size: var(--fs-lg);
     line-height: 1.6;
     color: var(--c-ink-muted);
-  }
-  .history__media {
-    width: 100%;
-    max-width: 32rem;
-    justify-self: end;
-  }
-  @media (max-width: 1023px) {
-    .history__media {
-      justify-self: start;
-    }
-    .history__media :global(.photo-cut__clip) {
-      aspect-ratio: 4 / 3;
-    }
   }
 </style>

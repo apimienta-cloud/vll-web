@@ -135,7 +135,7 @@ main:focus {
 }
 .section--dark .eyebrow,
 .section--navy .eyebrow {
-  color: var(--c-mint);
+  color: var(--c-blue-light);
 }
 .section--light .eyebrow {
   color: var(--c-blue-text);
@@ -164,6 +164,53 @@ main:focus {
 .section--navy {
   background: var(--c-navy-800);
   color: var(--c-white);
+}
+
+/* Sección partida: texto de un lado y foto al ras de los bordes de la sección del otro.
+   --media: ancho de la foto en escritorio. .split--right pone la foto a la derecha. */
+.section.split {
+  container-type: inline-size;
+  padding-block: 0;
+}
+.split__grid {
+  /* Margen exterior igual al de .container--wide */
+  --edge: max(var(--gutter), (100cqw - var(--container-wide)) / 2);
+  display: grid;
+}
+.split__body {
+  padding: var(--space-section) var(--gutter);
+}
+.split .split__media .photo-cut__clip {
+  aspect-ratio: 4 / 3;
+}
+/* La foto solo aparece: si además se desplazara, dejaría ver el fondo en el borde */
+.js .split__media[data-reveal] {
+  transform: none;
+}
+@media (min-width: 1024px) {
+  .split__grid {
+    grid-template-columns: var(--media, 42%) minmax(0, 1fr);
+  }
+  .split--right .split__grid {
+    grid-template-columns: minmax(0, 1fr) var(--media, 42%);
+  }
+  .split__body {
+    align-self: center;
+    padding-inline: clamp(2.5rem, 1.5rem + 4vw, 6rem) var(--edge);
+  }
+  .split--right .split__body {
+    padding-inline: var(--edge) clamp(2.5rem, 1.5rem + 4vw, 6rem);
+  }
+  .split__media {
+    position: relative;
+    min-height: 36rem;
+  }
+  .split .split__media .photo-cut,
+  .split .split__media .photo-cut__clip {
+    position: absolute;
+    inset: 0;
+    aspect-ratio: auto;
+  }
 }
 
 /* Animación de entrada al hacer scroll (se activa con JS en BaseLayout) */
