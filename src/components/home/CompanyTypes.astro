@@ -2,7 +2,6 @@
 /** Información básica de sociedades. TEXTO A VALIDAR POR VLL (borrador). */
 import NotchCard from '../ui/NotchCard.astro';
 import SectionHeading from '../ui/SectionHeading.astro';
-import Franja from '../brand/Franja.astro';
 import { t, type Lang } from '../../i18n';
 
 interface Props {
@@ -16,7 +15,6 @@ const variants = ['blue', 'navy', 'mint', 'navy'] as const;
 <Fragment set:html="<!-- TEXTO A VALIDAR POR VLL: sección 'Tipos de sociedades' (borrador) -->" />
 <section class="section section--light companies" id="tipos-de-sociedades" aria-labelledby="companies-title">
   <div class="container">
-    <Franja fill groups={3} width="clamp(9rem, 6rem + 10vw, 15rem)" class="companies__franja" />
     <SectionHeading eyebrow={c.eyebrow} title={c.title} intro={c.intro} id="companies-title" />
     <div class="companies__grid">
       {
@@ -47,9 +45,6 @@ const variants = ['blue', 'navy', 'mint', 'navy'] as const;
 <style>
   .companies {
     padding-top: calc(var(--space-section) * 0.85);
-  }
-  .companies :global(.companies__franja) {
-    margin-bottom: var(--space-6);
   }
   .companies__grid {
     display: grid;

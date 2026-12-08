@@ -3,8 +3,6 @@
  * Franja de triángulos: dos filas (azul arriba, verde abajo), cada fila es el
  * isotipo VLL repetido. Proporciones tomadas del PDF (lámina 15).
  * groups = cantidad de isotipos por fila (3 triángulos c/u).
- * fill = repite el módulo hasta cubrir el ancho disponible, al mismo tamaño que
- *        tendría con `groups` y `width`, cortando en un isotipo entero.
  */
 interface Props {
   groups?: number;
@@ -13,10 +11,9 @@ interface Props {
   /** Ancho CSS (la altura se calcula sola) */
   width?: string;
   animate?: boolean;
-  fill?: boolean;
   class?: string;
 }
-const { groups = 5, top = 'blue', bottom = 'mint', width = '100%', animate = true, fill = false, class: cls = '' } = Astro.props;
+const { groups = 5, top = 'blue', bottom = 'mint', width = '100%', animate = true, class: cls = '' } = Astro.props;
 
 // Medidas del PDF (unidades del viewBox)
 const W = 119; // ancho triángulo
@@ -24,13 +21,8 @@ const H = 171.45; // alto triángulo
 const STEP = 119.84; // avance horizontal (incluye separación fina)
 const ROW_GAP = 19.55;
 
-const FILL_GROUPS = 40; // suficiente para pantallas de hasta ~4000 px
-const vbWidth = (g: number) => STEP * (g * 3 - 1) + W;
-const count = (fill ? FILL_GROUPS : groups) * 3;
-const vbW = vbWidth(fill ? FILL_GROUPS : groups);
-// En modo fill, `width` es el ancho de `groups` isotipos: de ahí sale la escala
-const svgWidth = fill ? `calc(${width} * ${vbW / vbWidth(groups)})` : width;
-const groupWidth = `calc(${width} * ${(3 * STEP) / vbWidth(groups)})`;
+const count = groups * 3;
+const vbW = STEP * (count - 1) + W;
 const vbH = H * 2 + ROW_GAP;
 const r = (n: number) => Math.round(n * 100) / 100;
 
@@ -44,11 +36,10 @@ function tri(i: number, y: number) {
 const idx = Array.from({ length: count }, (_, i) => i);
 ---
 
-<div class:list={[fill ? 'franja-fill' : 'franja-wrap', fill && cls]} style={fill ? `--gw:${groupWidth}` : undefined}>
 <svg
-  class:list={['franja', fill ? '' : cls]}
+  class:list={['franja', cls]}
   viewBox={`0 0 ${r(vbW)} ${r(vbH)}`}
-  style={`--w:${svgWidth}`}
+  style={`--w:${width}`}
   aria-hidden="true"
   focusable="false"
   preserveAspectRatio="xMinYMid meet"
@@ -61,25 +52,8 @@ const idx = Array.from({ length: count }, (_, i) => i);
     {idx.map((i) => <path d={tri(i, H + ROW_GAP)} style={`--i:${i}`} />)}
   </g>
 </svg>
-</div>
 
 <style>
-  .franja-wrap {
-    display: contents;
-  }
-  .franja-fill {
-    width: 100%;
-    overflow: hidden;
-  }
-  .franja-fill .franja {
-    max-width: none; /* más ancha que el contenedor: se recorta */
-  }
-  /* Corta en un número entero de isotipos (sin triángulos a medias) */
-  @supports (width: round(down, 100%, 1px)) {
-    .franja-fill {
-      width: round(down, 100%, var(--gw));
-    }
-  }
   .franja {
     display: block;
     width: var(--w);

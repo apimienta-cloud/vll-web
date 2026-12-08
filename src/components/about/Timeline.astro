@@ -13,7 +13,7 @@ const tl = t(lang).about.timeline;
 <Fragment set:html="<!-- TEXTO A VALIDAR POR VLL: trayectoria -->" />
 <section class="section section--light timeline" aria-labelledby="timeline-title">
   <div class="container">
-    <SectionHeading eyebrow={tl.eyebrow} title={tl.title} ornament="franja" id="timeline-title" />
+    <SectionHeading eyebrow={tl.eyebrow} title={tl.title} id="timeline-title" />
     <ol class="timeline__list">
       {
         tl.items.map((it, i) => (
@@ -30,7 +30,7 @@ const tl = t(lang).about.timeline;
 </section>
 
 <style>
-  /* Fondo claro: textos en navy; el verde y el azul claro se mantienen */
+  /* Fondo claro: textos en navy, hitos y triángulos en azul de marca, eyebrow en menta */
   .timeline :global(.sh .eyebrow) {
     color: var(--c-mint);
   }
@@ -65,21 +65,15 @@ const tl = t(lang).about.timeline;
     top: 0.35rem;
     width: 16px;
     height: 16px;
-    background: var(--c-mint);
+    background: var(--c-blue);
     clip-path: polygon(0 0, 100% 100%, 0 100%);
-  }
-  .timeline__item:first-child .timeline__dot {
-    background: var(--c-blue-light);
   }
   .timeline__mark {
     font-size: clamp(1.75rem, 1.3rem + 1.8vw, 3rem);
     font-weight: var(--fw-extrabold);
     line-height: 1;
     letter-spacing: -0.02em;
-    color: var(--c-mint);
-  }
-  .timeline__item:first-child .timeline__mark {
-    color: var(--c-blue-light);
+    color: var(--c-blue);
   }
   .timeline__title {
     margin-top: var(--space-3);

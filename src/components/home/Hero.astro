@@ -1,6 +1,5 @@
 ---
 import { Picture } from 'astro:assets';
-import Franja from '../brand/Franja.astro';
 import Button from '../ui/Button.astro';
 import heroImg from '../../assets/photos/palacio-salvo-palmeras.jpg';
 import { t, whatsappUrl, type Lang } from '../../i18n';
@@ -31,7 +30,6 @@ const [before, after] = h.title.split(h.titleHighlight);
   <div class="hero__overlay" aria-hidden="true"></div>
 
   <div class="container--wide hero__content">
-    <Franja groups={3} width="clamp(8.5rem, 6rem + 8vw, 14rem)" class="hero__franja" />
     <p class="eyebrow hero__eyebrow">{h.eyebrow}</p>
     <h1 id="hero-title" class="hero__title">
       {before}<span class="hero__num">{h.titleHighlight}</span>{after}
@@ -84,9 +82,6 @@ const [before, after] = h.title.split(h.titleHighlight);
     gap: var(--space-5);
     padding-top: calc(var(--header-h) + var(--space-7));
     padding-bottom: clamp(3rem, 2rem + 5vw, 7rem);
-  }
-  .hero :global(.hero__franja) {
-    margin-bottom: var(--space-2);
   }
   .hero__eyebrow {
     font-size: var(--fs-eyebrow-sm);

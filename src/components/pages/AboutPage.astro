@@ -15,10 +15,12 @@ interface Props {
 const { lang } = Astro.props;
 const d = t(lang);
 const a = d.about;
+// Línea más larga del título de cada idioma, en em: ubica la foto a 100 px. Ajustar si cambia el título.
+const titleWidth = { es: 9.15, en: 9.35, pt: 8.42 }[lang];
 ---
 
 <BaseLayout title={d.meta.about.title} description={d.meta.about.description} lang={lang} page="about">
-  <PageHero eyebrow={a.hero.eyebrow} title={a.hero.title} image={heroImg} imageAlt={a.hero.imageAlt} imagePosition="60% center" />
+  <PageHero eyebrow={a.hero.eyebrow} title={a.hero.title} image={heroImg} imageAlt={a.hero.imageAlt} imagePosition="60% center" titleWidth={titleWidth} />
   <History lang={lang} />
   <Purpose lang={lang} />
   <Timeline lang={lang} />

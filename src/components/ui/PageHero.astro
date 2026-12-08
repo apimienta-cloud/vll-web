@@ -1,11 +1,10 @@
 ---
 /**
- * Cabecera de páginas internas: fondo navy, texto a la izquierda y foto
- * con corte diagonal a la derecha (composición de la lámina 6).
+ * Cabecera de páginas internas: fondo navy con el texto a la izquierda y foto a la
+ * derecha, con borde recto a 100 px de donde termina el título.
  */
 import type { ImageMetadata } from 'astro';
 import { Picture } from 'astro:assets';
-import Franja from '../brand/Franja.astro';
 
 interface Props {
   eyebrow?: string;
@@ -15,11 +14,13 @@ interface Props {
   image?: ImageMetadata;
   imageAlt?: string;
   imagePosition?: string;
+  /** Ancho de la línea más larga del título, en em (ubica el borde de la foto). Ajustar si cambia el título. */
+  titleWidth?: number;
 }
-const { eyebrow, title, highlight, lead, image, imageAlt = '', imagePosition = 'center' } = Astro.props;
+const { eyebrow, title, highlight, lead, image, imageAlt = '', imagePosition = 'center', titleWidth = 10.6 } = Astro.props;
 ---
 
-<section class:list={['page-hero', { 'page-hero--image': image }]} aria-labelledby="page-title">
+<section class:list={['page-hero', { 'page-hero--image': image }]} style={`--title-w:${titleWidth}`} aria-labelledby="page-title">
   {
     image && (
       <div class="page-hero__media" style={`--pos:${imagePosition}`}>
@@ -28,7 +29,7 @@ const { eyebrow, title, highlight, lead, image, imageAlt = '', imagePosition = '
           alt={imageAlt}
           formats={['avif', 'webp']}
           widths={[640, 960, 1280, 1920]}
-          sizes="(min-width: 1024px) 48vw, 100vw"
+          sizes="(min-width: 1024px) 62vw, 100vw"
           loading="eager"
           fetchpriority="high"
           quality={70}
@@ -39,7 +40,6 @@ const { eyebrow, title, highlight, lead, image, imageAlt = '', imagePosition = '
   <div class="container--wide page-hero__inner">
     <div class="page-hero__text">
       <slot name="before" />
-      <Franja groups={3} width="clamp(8rem, 6rem + 6vw, 12rem)" class="page-hero__franja" />
       {eyebrow && <p class="eyebrow">{eyebrow}</p>}
       <h1 id="page-title" class="page-hero__title">
         {title}
@@ -90,11 +90,10 @@ const { eyebrow, title, highlight, lead, image, imageAlt = '', imagePosition = '
     color: rgb(255 255 255 / 0.85);
   }
 
-  /* Con imagen: en escritorio, la foto ocupa la mitad derecha con corte diagonal */
+  /* Con imagen: en móvil la foto va arriba; en escritorio ocupa todo lo que queda a la derecha */
   .page-hero__media {
     position: relative;
     aspect-ratio: 2 / 1;
-    clip-path: polygon(0 0, 100% 0, 100% 100%, calc(var(--notch) * 1.4) 100%, 0 calc(100% - var(--notch) * 2));
   }
   .page-hero__media :global(img) {
     width: 100%;
@@ -117,19 +116,24 @@ const { eyebrow, title, highlight, lead, image, imageAlt = '', imagePosition = '
       padding-top: calc(var(--header-h) + var(--space-7));
       align-items: center;
     }
+    .page-hero--image {
+      /* --title-w: ancho del título en em, para que el corte de línea no cambie con la pantalla */
+      --title-fs: clamp(2.25rem, 1.2rem + 2.3vw, 3.9rem);
+      --text-w: calc(var(--title-fs) * var(--title-w));
+      --edge: max(var(--gutter), (100cqw - var(--container-wide)) / 2);
+      container-type: inline-size;
+    }
     .page-hero--image .page-hero__text {
-      max-width: min(44%, 40rem);
+      max-width: var(--text-w);
     }
     .page-hero--image .page-hero__title {
-      font-size: clamp(2.25rem, 1.2rem + 2.3vw, 3.9rem);
+      font-size: var(--title-fs);
     }
     .page-hero__media {
       position: absolute;
-      inset: 0 0 0 auto;
-      width: 50%;
+      inset: 0 0 0 calc(var(--edge) + var(--text-w) + 100px);
       aspect-ratio: auto;
       z-index: -1;
-      clip-path: polygon(calc(var(--notch) * 2.6) 0, 100% 0, 100% 100%, 0 100%);
     }
   }
   @keyframes ph-up {

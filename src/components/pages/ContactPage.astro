@@ -12,13 +12,15 @@ interface Props {
 const { lang } = Astro.props;
 const d = t(lang);
 const c = d.contactPage;
+// Línea más larga del título de cada idioma, en em: ubica el mapa a 100 px. Ajustar si cambia el título.
+const titleWidth = { es: 10.3, en: 7.65, pt: 10.1 }[lang];
 const addressQuery = encodeURIComponent('Plaza Independencia 808, 11100 Montevideo, Uruguay');
 const mapSrc = `https://maps.google.com/maps?q=${addressQuery}&hl=${HTML_LANG[lang]}&z=17&output=embed`;
 ---
 
-<BaseLayout title={d.meta.contact.title} description={d.meta.contact.description} lang={lang} page="contact">
-  <!-- Cabecera azul: texto a la izquierda, mapa a la derecha (a 100 px de donde termina el título) -->
-  <section class="contact-hero" aria-labelledby="page-title">
+<BaseLayout title={d.meta.contact.title} description={d.meta.contact.description} lang={lang} page="contact" headerVariant="solid">
+  <!-- Texto y datos a la izquierda, mapa a la derecha (a 100 px de donde termina el título) -->
+  <section class="section--light contact-hero" style={`--title-w:${titleWidth}`} aria-labelledby="page-title">
     <div class="contact-hero__text">
       <p class="eyebrow">{c.hero.eyebrow}</p>
       <h1 id="page-title" class="contact-hero__title">
@@ -27,35 +29,28 @@ const mapSrc = `https://maps.google.com/maps?q=${addressQuery}&hl=${HTML_LANG[la
       </h1>
       <p class="lead contact-hero__lead">{c.hero.lead}</p>
       <div class="contact-hero__cta">
-        <Button href={whatsappUrl(lang)} variant="whatsapp" size="lg" external>
+        <Button href={whatsappUrl(lang)} variant="primary" icon="whatsapp" size="lg" external>
           {d.whatsapp.cta}<span class="sr-only"> {d.whatsapp.newTab}</span>
         </Button>
       </div>
-    </div>
-    <div class="contact-hero__map">
-      <iframe title={c.location.mapTitle} src={mapSrc} referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
-    </div>
-  </section>
-
-  <!-- Datos de contacto -->
-  <section class="section section--light contact-data" aria-labelledby="contact-data-title">
-    <div class="container contact-data__grid">
-      <h2 id="contact-data-title" class="contact-data__heading" data-reveal>{c.channels.title}</h2>
-      <address class="contact-data__list">
-        <div data-reveal>
-          <h3>{d.contact.phoneLabel}</h3>
+      <address class="contact-hero__data">
+        <div>
+          <h2>{d.contact.phoneLabel}</h2>
           <a href={`tel:${CONTACT.phone.tel}`}>{CONTACT.phone.display}</a>
           <a href={`tel:${CONTACT.mobile.tel}`}>{CONTACT.mobile.display}</a>
         </div>
-        <div data-reveal style="--reveal-delay:80ms">
-          <h3>{d.contact.emailLabel}</h3>
+        <div>
+          <h2>{d.contact.emailLabel}</h2>
           <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
         </div>
-        <div data-reveal style="--reveal-delay:160ms">
-          <h3>{d.contact.addressLabel}</h3>
+        <div>
+          <h2>{d.contact.addressLabel}</h2>
           <p>{d.contact.addressFull}</p>
         </div>
       </address>
+    </div>
+    <div class="contact-hero__map">
+      <iframe title={c.location.mapTitle} src={mapSrc} referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
     </div>
   </section>
 
@@ -66,11 +61,10 @@ const mapSrc = `https://maps.google.com/maps?q=${addressQuery}&hl=${HTML_LANG[la
   .contact-hero {
     /* Margen izquierdo igual al de .container--wide */
     --edge: max(var(--gutter), (100cqw - var(--container-wide)) / 2);
+    --title-fs: clamp(2.25rem, 1.2rem + 2.3vw, 3.9rem);
     container-type: inline-size;
     display: grid;
     padding-top: var(--header-h);
-    background: var(--c-blue);
-    color: var(--c-white);
   }
   .contact-hero__text {
     display: flex;
@@ -81,28 +75,66 @@ const mapSrc = `https://maps.google.com/maps?q=${addressQuery}&hl=${HTML_LANG[la
     animation: ch-up 900ms var(--ease-out) both;
   }
   .contact-hero .eyebrow {
-    color: var(--c-mint);
+    color: var(--c-blue);
   }
   .contact-hero__title {
-    font-size: clamp(2.25rem, 1.2rem + 2.3vw, 3.9rem);
+    font-size: var(--title-fs);
     line-height: 1.02;
     text-wrap: wrap;
   }
   .contact-hero__title span {
     display: block;
-    color: var(--c-mint);
+    color: var(--c-blue);
   }
   .contact-hero__lead {
     max-width: 36rem;
-    color: var(--c-white);
+    color: var(--c-navy-900);
   }
   .contact-hero__cta {
     margin-top: var(--space-3);
   }
+  /* Datos: grilla de 2 columnas, títulos azules de 28 px y texto navy de 18 px */
+  .contact-hero__data {
+    display: grid;
+    gap: var(--space-5) var(--space-6);
+    margin-top: var(--space-5);
+    font-style: normal;
+    font-size: 1.125rem;
+    line-height: 1.6;
+  }
+  @media (min-width: 480px) {
+    .contact-hero__data {
+      grid-template-columns: auto 1fr;
+    }
+  }
+  .contact-hero__data div {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .contact-hero__data h2 {
+    margin-bottom: var(--space-2);
+    font-size: clamp(1.5rem, 1.4rem + 0.4vw, 1.75rem);
+    color: var(--c-blue);
+  }
+  .contact-hero__data div:last-child {
+    grid-column: 1 / -1;
+  }
+  .contact-hero__data p {
+    max-width: 18rem;
+  }
+  .contact-hero__data a {
+    text-decoration: none;
+    background: linear-gradient(currentColor, currentColor) 0 90% / 0 1px no-repeat;
+    transition: background-size var(--dur) var(--ease-out);
+  }
+  .contact-hero__data a:hover {
+    background-size: 100% 1px;
+  }
   .contact-hero__map {
     position: relative;
     min-height: 24rem;
-    background: var(--c-navy-800);
+    background: var(--c-line-light);
   }
   .contact-hero__map iframe {
     position: absolute;
@@ -120,8 +152,8 @@ const mapSrc = `https://maps.google.com/maps?q=${addressQuery}&hl=${HTML_LANG[la
     }
   }
 
-  /* Escritorio: la columna de texto mide lo que el título; la línea azul (borde
-     izquierdo del mapa) queda recta, a 100 px de donde termina el título. */
+  /* Escritorio: la columna de texto mide lo que el título (en em, para que el corte de
+     línea no cambie con la pantalla) y el mapa arranca a 100 px. */
   @media (min-width: 1024px) {
     .contact-hero {
       grid-template-columns: auto minmax(0, 1fr);
@@ -130,74 +162,14 @@ const mapSrc = `https://maps.google.com/maps?q=${addressQuery}&hl=${HTML_LANG[la
     }
     .contact-hero__text {
       justify-content: center;
-      width: fit-content;
-      max-width: min(40rem, 46vw);
+      width: calc(var(--title-fs) * var(--title-w));
       padding-left: var(--edge);
       padding-right: 0;
       box-sizing: content-box;
     }
-    /* Solo el título define el ancho de la columna */
-    .contact-hero__text > :not(.contact-hero__title) {
-      contain: inline-size;
-      width: 100%;
-    }
-    .contact-hero__text > .contact-hero__cta {
-      width: auto;
-      contain: none;
-    }
     .contact-hero__map {
       min-height: 0;
     }
-  }
-
-  /* Datos: disposición en grilla de 2 columnas, títulos azules y texto navy */
-  .contact-data__grid {
-    display: grid;
-    gap: var(--space-6) var(--space-8);
-  }
-  @media (min-width: 900px) {
-    .contact-data__grid {
-      grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
-    }
-  }
-  .contact-data__heading {
-    color: var(--c-blue);
-  }
-  .contact-data__list {
-    display: grid;
-    gap: var(--space-6) var(--space-7);
-    font-style: normal;
-    font-size: 1.125rem;
-    line-height: 1.6;
-    color: var(--c-navy-900);
-  }
-  @media (min-width: 600px) {
-    .contact-data__list {
-      grid-template-columns: 1fr 1fr;
-    }
-  }
-  .contact-data__list div {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-  }
-  .contact-data__list h3 {
-    margin-bottom: var(--space-3);
-    font-size: clamp(1.5rem, 1.4rem + 0.4vw, 1.75rem);
-    font-weight: var(--fw-bold);
-    color: var(--c-blue);
-  }
-  .contact-data__list p {
-    max-width: 18rem;
-  }
-  .contact-data__list a {
-    color: inherit;
-    text-decoration: none;
-    background: linear-gradient(currentColor, currentColor) 0 90% / 0 1px no-repeat;
-    transition: background-size var(--dur) var(--ease-out);
-  }
-  .contact-data__list a:hover {
-    background-size: 100% 1px;
   }
   @keyframes ch-up {
     from {

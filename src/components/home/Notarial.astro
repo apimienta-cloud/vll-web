@@ -1,6 +1,5 @@
 ---
 import PhotoCut from '../ui/PhotoCut.astro';
-import GeoIcon from '../brand/GeoIcon.astro';
 import img from '../../assets/photos/plaza-independencia-artigas.jpg';
 import { t, type Lang } from '../../i18n';
 
@@ -14,10 +13,7 @@ const n = t(lang).home.notarial;
 <section class="section section--dark notarial" id="notarial" aria-labelledby="notarial-title">
   <div class="container--wide notarial__grid">
     <div class="notarial__body">
-      <div class="notarial__head">
-        <GeoIcon name="persona" size="4rem" bg="white" />
-        <span class="eyebrow" data-reveal>{n.eyebrow}</span>
-      </div>
+      <span class="eyebrow" data-reveal>{n.eyebrow}</span>
       <h2 id="notarial-title" class="notarial__title" data-reveal style="--reveal-delay:60ms">{n.title}</h2>
       <p class="lead notarial__text" data-reveal style="--reveal-delay:120ms">{n.text}</p>
       <h3 class="notarial__list-title" data-reveal>{n.listTitle}</h3>
@@ -56,11 +52,6 @@ const n = t(lang).home.notarial;
     flex-direction: column;
     align-items: flex-start;
     gap: var(--space-5);
-  }
-  .notarial__head {
-    display: flex;
-    align-items: center;
-    gap: var(--space-4);
   }
   .notarial__title {
     font-size: var(--fs-h2);
