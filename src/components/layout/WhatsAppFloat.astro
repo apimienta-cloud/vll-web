@@ -37,6 +37,20 @@ const style = styleOverride ?? WHATSAPP.floatStyle;
   )
 }
 
+<script>
+  // En el celular, el flotante se esconde mientras hay otro botón de WhatsApp a la vista:
+  // así no tapa los botones de la portada ni queda repetido.
+  const float = document.querySelector<HTMLElement>('[data-wa-float]');
+  if (float && 'IntersectionObserver' in window) {
+    const visible = new Set<Element>();
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => (e.isIntersecting ? visible.add(e.target) : visible.delete(e.target)));
+      float.classList.toggle('is-away', visible.size > 0);
+    });
+    document.querySelectorAll('main .btn--whatsapp').forEach((b) => io.observe(b));
+  }
+</script>
+
 <style>
   .wa-float {
     position: fixed;
@@ -101,6 +115,20 @@ const style = styleOverride ?? WHATSAPP.floatStyle;
   .wa-float:focus-visible {
     outline: 3px solid var(--c-navy-900);
     outline-offset: 3px;
+  }
+  @media (max-width: 767px) {
+    .wa-float {
+      transition:
+        opacity var(--dur) ease,
+        translate var(--dur) var(--ease-out),
+        visibility var(--dur);
+    }
+    .wa-float:global(.is-away) {
+      opacity: 0;
+      translate: 0 1rem;
+      visibility: hidden;
+      animation: none;
+    }
   }
   /* Con el menú móvil abierto, no tapar el contenido */
   :global(html.menu-open) .wa-float {

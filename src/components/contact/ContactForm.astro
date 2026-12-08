@@ -7,12 +7,14 @@ import Button from '../ui/Button.astro';
 import SectionHeading from '../ui/SectionHeading.astro';
 import { CONTACT, CONTACT_FORM } from '../../config';
 import { t, type Lang } from '../../i18n';
+import { dialCodes } from './dial-codes';
 
 interface Props {
   lang: Lang;
 }
 const { lang } = Astro.props;
 const f = t(lang).contactPage.form;
+const dial = dialCodes(lang);
 const isNetlify = CONTACT_FORM.provider === 'netlify';
 const isMailto = CONTACT_FORM.provider === 'mailto';
 const mailtoHref = `mailto:${CONTACT.email}`;
@@ -62,7 +64,28 @@ const formName = `${CONTACT_FORM.name}-${lang}`;
         </div>
         <div class="cf__field">
           <label for={`cf-phone-${lang}`}>{f.phone} <span class="cf__opt">({f.optional})</span></label>
-          <input id={`cf-phone-${lang}`} name="telefono" data-label={f.phone} type="tel" autocomplete="tel" />
+          <div class="cf__phone">
+            {/* El select nativo va transparente encima: cerrado muestra solo "UY +598"; abierto, la lista completa */}
+            <div class="cf__country">
+              <span aria-hidden="true" data-country-label>{dial.initial.iso} {dial.initial.code}</span>
+              <svg viewBox="0 0 12 8" aria-hidden="true" focusable="false"><path d="m1 1.5 5 5 5-5" /></svg>
+              <select name="telefono_pais" aria-label={f.phoneCountry} data-country autocomplete="off">
+                {
+                  [
+                    { label: f.phoneFrequent, list: dial.frequent },
+                    { label: f.phoneOthers, list: dial.others },
+                  ].map((g) => (
+                    <optgroup label={g.label}>
+                      {g.list.map((c) => (
+                        <option data-iso={c.iso} data-code={c.code} selected={c.selected}>{`${c.name} (${c.code})`}</option>
+                      ))}
+                    </optgroup>
+                  ))
+                }
+              </select>
+            </div>
+            <input id={`cf-phone-${lang}`} name="telefono" data-label={f.phone} type="tel" autocomplete="tel-national" />
+          </div>
         </div>
       </div>
       <div class="cf__field">
@@ -90,6 +113,15 @@ const formName = `${CONTACT_FORM.name}-${lang}`;
 </section>
 
 <script>
+  const countryOption = (form: HTMLFormElement) => form.querySelector<HTMLSelectElement>('[data-country]')!.selectedOptions[0];
+
+  // "+598 91 234 567 (Uruguay)". Si ya escribieron el prefijo (+ o 00), se respeta tal cual.
+  const fullPhone = (form: HTMLFormElement, number: string) => {
+    if (/^(\+|00)/.test(number)) return number;
+    const opt = countryOption(form);
+    return `${opt.dataset.code} ${number} (${opt.text.replace(/ \(\+[\d ]+\)$/, '')})`;
+  };
+
   // Modo 'mailto': arma el mail con los datos completados y abre el correo de la persona.
   const openMail = (form: HTMLFormElement, status: HTMLElement) => {
     const to = form.dataset.mailto!;
@@ -97,8 +129,9 @@ const formName = `${CONTACT_FORM.name}-${lang}`;
     let message = '';
     form.querySelectorAll<HTMLInputElement>('.cf__field :is(input, select, textarea)').forEach((el) => {
       const value = el.value.trim();
-      if (!value) return;
+      if (!value || el.name === 'telefono_pais') return;
       if (el.name === 'mensaje') message = value;
+      else if (el.name === 'telefono') lines.push(`${el.dataset.label}: ${fullPhone(form, value)}`);
       else lines.push(`${el.dataset.label}: ${value}`);
     });
     const topic = form.querySelector<HTMLSelectElement>('[name="tema"]')!.value;
@@ -118,6 +151,14 @@ const formName = `${CONTACT_FORM.name}-${lang}`;
   document.querySelectorAll<HTMLFormElement>('[data-contact-form]').forEach((form) => {
     const status = form.querySelector<HTMLElement>('[data-form-status]')!;
     const btn = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+    const showCountry = () => {
+      const { iso, code } = countryOption(form).dataset;
+      form.querySelector('[data-country-label]')!.textContent = `${iso} ${code}`;
+    };
+    showCountry(); // el navegador puede recordar otro país al volver atrás
+    window.addEventListener('pageshow', showCountry);
+    form.querySelector('[data-country]')!.addEventListener('change', showCountry);
+    form.addEventListener('reset', () => setTimeout(showCountry));
     form.addEventListener('submit', async (e) => {
       if (!form.checkValidity()) return;
       e.preventDefault();
@@ -206,6 +247,45 @@ const formName = `${CONTACT_FORM.name}-${lang}`;
   .cf textarea {
     resize: vertical;
   }
+  .cf__phone {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .cf__country {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem;
+    min-width: 6.75rem;
+    padding-inline: 1rem 0.8rem;
+    border: 1px solid rgb(0 10 36 / 0.25);
+    border-right: 0;
+    background: var(--c-gray-100);
+    white-space: nowrap;
+  }
+  .cf__country:hover {
+    background: var(--c-white);
+  }
+  .cf__country:focus-within {
+    z-index: 1;
+    outline: 3px solid var(--c-blue);
+    background: var(--c-white);
+  }
+  .cf__country svg {
+    flex: none;
+    width: 0.7rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.75;
+  }
+  .cf .cf__country select {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+  }
   .cf input:focus-visible,
   .cf select:focus-visible,
   .cf textarea:focus-visible {
@@ -224,6 +304,7 @@ const formName = `${CONTACT_FORM.name}-${lang}`;
     font-weight: var(--fw-regular) !important;
   }
   .cf__consent input {
+    flex: none;
     width: 1.25rem;
     height: 1.25rem;
     margin-top: 0.15rem;

@@ -1,6 +1,6 @@
 ---
 /**
- * Íconos geométricos VLL: formas de triángulos azules dentro de un círculo navy.
+ * Íconos geométricos VLL: formas de triángulos dentro de un círculo (azul sobre navy por defecto).
  * Los 4 primeros son los vectores originales del PDF (lámina 12).
  */
 import { ICONS } from './paths';
@@ -17,15 +17,17 @@ interface Props {
   size?: string;
   /** Fondo del círculo: navy (default) o transparente */
   bg?: 'navy' | 'none' | 'white';
+  /** Color del dibujo */
+  color?: 'blue' | 'navy' | 'mint';
   class?: string;
 }
-const { name, size = '4.5rem', bg = 'navy', class: cls = '' } = Astro.props;
+const { name, size = '4.5rem', bg = 'navy', color = 'blue', class: cls = '' } = Astro.props;
 const icon = ICONS[NAMES[name]];
 const s = icon.size;
 ---
 
 <svg
-  class:list={['geo-icon', `geo-icon--${bg}`, cls]}
+  class:list={['geo-icon', `geo-icon--${bg}`, `geo-icon--c-${color}`, cls]}
   viewBox={`0 0 ${s} ${s}`}
   style={`--size:${size}`}
   aria-hidden="true"
@@ -52,5 +54,11 @@ const s = icon.size;
   .geo-icon__shapes {
     fill: var(--c-blue);
     transition: fill var(--dur) var(--ease-out);
+  }
+  .geo-icon--c-navy .geo-icon__shapes {
+    fill: var(--c-navy-900);
+  }
+  .geo-icon--c-mint .geo-icon__shapes {
+    fill: var(--c-mint);
   }
 </style>

@@ -33,6 +33,8 @@ export default defineConfig({
   site: SITE,
   base: BASE || '/',
   trailingSlash: 'always',
+  // Al pasar el mouse o tocar un link se adelanta la descarga de esa página
+  prefetch: { prefetchAll: true, defaultStrategy: 'hover' },
   // 'class' permite estilizar componentes hijos pasándoles class="" desde el padre
   scopedStyleStrategy: 'class',
   i18n: {

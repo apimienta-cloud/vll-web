@@ -375,12 +375,15 @@
     },
     "form": {
       "eyebrow": "Formulario",
-      "title": "Dejanos tu consulta",
+      "title": "Enviá tu consulta",
       "intro": "Completá el formulario y te respondemos a la brevedad.",
       "name": "Nombre y apellido",
       "company": "Empresa",
       "email": "Mail",
       "phone": "Teléfono",
+      "phoneCountry": "Código de país",
+      "phoneFrequent": "Más frecuentes",
+      "phoneOthers": "Todos los demás",
       "topic": "Tema de consulta",
       "topicPlaceholder": "Elegí una opción",
       "topics": [

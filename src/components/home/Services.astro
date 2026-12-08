@@ -10,10 +10,11 @@ interface Props {
 const { lang } = Astro.props;
 const s = t(lang).home.services;
 
+// El ícono va en un círculo blanco, con el dibujo del color de la tarjeta
 const look = [
-  { variant: 'blue', icon: 'grilla', iconBg: 'white' },
-  { variant: 'navy', icon: 'diamante', iconBg: 'white' },
-  { variant: 'mint', icon: 'rombo', iconBg: 'navy' },
+  { variant: 'blue', icon: 'grilla' },
+  { variant: 'navy', icon: 'diamante' },
+  { variant: 'mint', icon: 'rombo' },
 ] as const;
 ---
 
@@ -26,7 +27,7 @@ const look = [
       {
         s.items.map((item, i) => (
           <NotchCard variant={look[i].variant} title={item.title} titleSize="lg" delay={i * 90}>
-            <GeoIcon slot="icon" name={look[i].icon} size="3.75rem" bg={look[i].iconBg} />
+            <GeoIcon slot="icon" name={look[i].icon} size="3.75rem" bg="white" color={look[i].variant} />
             <p>{item.text}</p>
             <Button slot="footer" href={path('contact', lang)} variant="link" icon="arrow" class="services__more">
               {s.more}

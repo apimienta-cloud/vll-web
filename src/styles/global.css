@@ -213,6 +213,17 @@ main:focus {
   }
 }
 
+/* Paso suave entre páginas (los navegadores que no lo soportan navegan como siempre) */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 220ms;
+  }
+}
+
 /* Animación de entrada al hacer scroll (se activa con JS en BaseLayout) */
 .js [data-reveal] {
   opacity: 0;

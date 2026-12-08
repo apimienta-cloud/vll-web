@@ -2,7 +2,7 @@
 import { Picture } from 'astro:assets';
 import Button from '../ui/Button.astro';
 import heroImg from '../../assets/photos/palacio-salvo-palmeras.jpg';
-import { t, whatsappUrl, type Lang } from '../../i18n';
+import { path, t, whatsappUrl, type Lang } from '../../i18n';
 
 interface Props {
   lang: Lang;
@@ -11,6 +11,8 @@ const { lang } = Astro.props;
 const h = t(lang).home.hero;
 const d = t(lang);
 const [before, after] = h.title.split(h.titleHighlight);
+// El número sube desde acá hasta el del título cada vez que se carga la página
+const COUNT_FROM = 70000;
 ---
 
 <section class="hero" aria-labelledby="hero-title">
@@ -19,12 +21,12 @@ const [before, after] = h.title.split(h.titleHighlight);
       src={heroImg}
       alt={h.imageAlt}
       formats={['avif', 'webp']}
-      widths={[640, 960, 1280, 1920, 2560]}
-      sizes="100vw"
+      widths={[640, 960, 1280, 1600, 1920, 2560]}
+      sizes="(max-width: 767px) 135vw, 100vw"
       loading="eager"
       fetchpriority="high"
       decoding="sync"
-      quality={70}
+      quality={60}
     />
   </div>
   <div class="hero__overlay" aria-hidden="true"></div>
@@ -32,13 +34,42 @@ const [before, after] = h.title.split(h.titleHighlight);
   <div class="container--wide hero__content">
     <p class="eyebrow hero__eyebrow">{h.eyebrow}</p>
     <h1 id="hero-title" class="hero__title">
-      {before}<span class="hero__num">{h.titleHighlight}</span>{after}
+      {before}<span class="hero__num" data-hero-count={COUNT_FROM}>{h.titleHighlight}</span>{after}
     </h1>
+    {/* En línea y pegado al título: así el número final no llega a verse antes de empezar a contar.
+        El HTML trae siempre el valor final (Google, sin JS o con animaciones reducidas). */}
+    <script is:inline>
+      (() => {
+        const el = document.querySelector('[data-hero-count]');
+        if (!el || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        const final = el.textContent;
+        const separator = final.replace(/\d/g, '')[0] || '';
+        const from = Number(el.dataset.heroCount);
+        const to = Number(final.replace(/\D/g, ''));
+        const show = (n) => (el.textContent = String(n).replace(/\B(?=(\d{3})+$)/g, separator));
+        const DELAY = 500; // espera a que aparezca el título
+        const DURATION = 2500;
+        const run = () => {
+          let start;
+          show(from);
+          const tick = (now) => {
+            start ??= now;
+            const p = Math.min(1, Math.max(0, (now - start - DELAY) / DURATION));
+            show(Math.round(from + (to - from) * (1 - (1 - p) ** 3)));
+            if (p < 1) requestAnimationFrame(tick);
+          };
+          requestAnimationFrame(tick);
+        };
+        run();
+        // Al volver con "atrás" el navegador puede restaurar la página sin recargarla
+        addEventListener('pageshow', (e) => e.persisted && run());
+      })();
+    </script>
     <div class="hero__ctas">
       <Button href={whatsappUrl(lang)} variant="whatsapp" size="lg" external>
         {h.ctaPrimary}<span class="sr-only"> {d.whatsapp.newTab}</span>
       </Button>
-      <Button href="#servicios" variant="outline-light" size="lg" icon="arrow">{h.ctaSecondary}</Button>
+      <Button href={path('contact', lang, 'formulario')} variant="outline-light" size="lg" icon="arrow">{h.ctaSecondary}</Button>
     </div>
   </div>
 </section>
@@ -72,8 +103,8 @@ const [before, after] = h.title.split(h.titleHighlight);
     inset: 0;
     z-index: -1;
     background:
-      linear-gradient(to top, rgb(0 10 36 / 0.92) 0%, rgb(0 10 36 / 0.6) 38%, rgb(0 10 36 / 0.1) 85%),
-      linear-gradient(to right, rgb(0 10 36 / 0.8) 0%, rgb(0 10 36 / 0.6) 45%, rgb(0 10 36 / 0) 85%);
+      linear-gradient(to top, rgb(0 10 36 / 0.8) 0%, rgb(0 10 36 / 0.35) 38%, rgb(0 10 36 / 0) 70%),
+      linear-gradient(to right, rgb(0 10 36 / 0.6) 0%, rgb(0 10 36 / 0.25) 40%, rgb(0 10 36 / 0) 70%);
   }
   .hero__content {
     display: flex;
@@ -85,6 +116,9 @@ const [before, after] = h.title.split(h.titleHighlight);
   }
   .hero__eyebrow {
     color: var(--c-white);
+    text-shadow:
+      0 0 0.4em rgb(0 10 36 / 0.8),
+      0 0 1.2em rgb(0 10 36 / 0.7);
   }
   .hero__title {
     max-width: 15ch;
@@ -94,7 +128,6 @@ const [before, after] = h.title.split(h.titleHighlight);
     text-shadow: 0 2px 30px rgb(0 10 36 / 0.35);
   }
   .hero__num {
-    color: var(--c-blue-light);
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
   }

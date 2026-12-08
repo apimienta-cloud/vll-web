@@ -118,6 +118,8 @@ const contactHref = path('contact', lang);
       menu.hidden = !open;
       header.classList.toggle('is-open', open);
       document.documentElement.classList.toggle('menu-open', open);
+      // Con el menú abierto, el teclado y los lectores de pantalla no salen a la página de atrás
+      document.querySelectorAll<HTMLElement>('#main, .site-footer').forEach((el) => (el.inert = open));
       if (open) menu.querySelector<HTMLAnchorElement>('a')?.focus();
       else if (returnFocus) toggle.focus();
     };
@@ -139,6 +141,7 @@ const contactHref = path('contact', lang);
     position: fixed;
     inset: 0 0 auto;
     z-index: 50;
+    view-transition-name: site-header; /* queda quieto al cambiar de página */
     color: var(--c-white);
     transition:
       background-color var(--dur) ease,
@@ -147,13 +150,11 @@ const contactHref = path('contact', lang);
   .site-header--solid,
   .site-header.is-scrolled,
   .site-header.is-open {
-    background: rgb(0 10 36 / 0.94);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
+    background: rgb(0 10 36);
     box-shadow: 0 1px 0 rgb(255 255 255 / 0.08);
   }
   .site-header--overlay:not(.is-scrolled):not(.is-open) {
-    background: linear-gradient(to bottom, rgb(0 10 36 / 0.8), rgb(0 10 36 / 0));
+    background: linear-gradient(to bottom, rgb(0 10 36 / 0.65), rgb(0 10 36 / 0));
   }
 
   .site-header__bar {

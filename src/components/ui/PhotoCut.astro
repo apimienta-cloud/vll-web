@@ -34,7 +34,7 @@ const {
   ratio = '16 / 10',
   position = 'center',
   sizes = '(min-width: 1280px) 50vw, 100vw',
-  widths = [640, 960, 1280, 1920, 2560],
+  widths = [640, 960, 1280, 1600, 1920],
   loading = 'lazy',
   fetchpriority = 'auto',
   grayscale = false,
@@ -57,7 +57,7 @@ const w = widths.filter((x) => x <= src.width);
       loading={loading}
       fetchpriority={fetchpriority}
       decoding={loading === 'eager' ? 'sync' : 'async'}
-      quality={72}
+      quality={58}
     />
   </div>
 </figure>

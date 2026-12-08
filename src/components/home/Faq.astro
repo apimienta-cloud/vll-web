@@ -59,30 +59,42 @@ const schema = {
 </section>
 
 <script>
-  // Animación de apertura/cierre suave (progresiva: sin JS funciona igual)
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (!reduce) {
-    document.querySelectorAll<HTMLDetailsElement>('[data-faq] details').forEach((el) => {
-      const summary = el.querySelector('summary')!;
+  // Apertura y cierre suaves (progresivo: sin JS funciona igual). La respuesta que estaba
+  // abierta se cierra a la vez, sin saltos, y un clic a mitad de camino retoma desde ahí.
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const items = [...document.querySelectorAll<HTMLDetailsElement>('[data-faq] details')];
+    const running = new WeakMap<HTMLDetailsElement, Animation>();
+
+    const toggle = (el: HTMLDetailsElement, open: boolean) => {
       const content = el.querySelector<HTMLElement>('.faq__a')!;
-      summary.addEventListener('click', (e) => {
+      const from = el.open ? content.offsetHeight : 0;
+      const fromOpacity = el.open ? getComputedStyle(content).opacity : '0';
+      running.get(el)?.cancel();
+      el.open = true;
+      el.classList.toggle('is-closing', !open);
+      const to = open ? content.offsetHeight : 0;
+      const anim = content.animate(
+        [
+          { height: `${from}px`, opacity: fromOpacity },
+          { height: `${to}px`, opacity: open ? 1 : 0 },
+        ],
+        { duration: 340, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' },
+      );
+      running.set(el, anim);
+      anim.onfinish = () => {
+        running.delete(el);
+        el.classList.remove('is-closing');
+        el.open = open;
+      };
+    };
+
+    items.forEach((el) => {
+      el.removeAttribute('name'); // el cierre del resto lo maneja este script, con animación
+      el.querySelector('summary')!.addEventListener('click', (e) => {
         e.preventDefault();
-        if (el.open) {
-          const h = content.offsetHeight;
-          content.animate([{ height: `${h}px`, opacity: 1 }, { height: '0px', opacity: 0 }], {
-            duration: 260,
-            easing: 'ease-out',
-          }).onfinish = () => el.removeAttribute('open');
-        } else {
-          // cierra el resto (comportamiento de acordeón)
-          document.querySelectorAll<HTMLDetailsElement>('[data-faq] details[open]').forEach((o) => o.removeAttribute('open'));
-          el.setAttribute('open', '');
-          const h = content.offsetHeight;
-          content.animate([{ height: '0px', opacity: 0 }, { height: `${h}px`, opacity: 1 }], {
-            duration: 320,
-            easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
-          });
-        }
+        const open = !el.open || el.classList.contains('is-closing');
+        if (open) items.filter((o) => o !== el && o.open && !o.classList.contains('is-closing')).forEach((o) => toggle(o, false));
+        toggle(el, open);
       });
     });
   }
@@ -158,7 +170,7 @@ const schema = {
     transition: color var(--dur-fast);
   }
   .faq__item summary:hover .faq__q,
-  .faq__item[open] .faq__q {
+  .faq__item[open]:not(:global(.is-closing)) .faq__q {
     color: var(--c-blue);
   }
   .faq__item summary:focus-visible {
@@ -191,14 +203,14 @@ const schema = {
   .faq__icon::after {
     transform: translate(-50%, -50%) rotate(90deg);
   }
-  .faq__item[open] .faq__icon {
+  .faq__item[open]:not(:global(.is-closing)) .faq__icon {
     background: var(--c-blue);
   }
-  .faq__item[open] .faq__icon::before,
-  .faq__item[open] .faq__icon::after {
+  .faq__item[open]:not(:global(.is-closing)) .faq__icon::before,
+  .faq__item[open]:not(:global(.is-closing)) .faq__icon::after {
     background: var(--c-white);
   }
-  .faq__item[open] .faq__icon::after {
+  .faq__item[open]:not(:global(.is-closing)) .faq__icon::after {
     transform: translate(-50%, -50%) rotate(0deg);
   }
   .faq__a {

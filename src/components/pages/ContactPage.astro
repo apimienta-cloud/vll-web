@@ -50,7 +50,7 @@ const mapSrc = `https://maps.google.com/maps?q=${addressQuery}&hl=${HTML_LANG[la
       </address>
     </div>
     <div class="contact-hero__map">
-      <iframe title={c.location.mapTitle} src={mapSrc} referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+      <iframe loading="lazy" title={c.location.mapTitle} src={mapSrc} referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
     </div>
   </section>
 
@@ -124,6 +124,7 @@ const mapSrc = `https://maps.google.com/maps?q=${addressQuery}&hl=${HTML_LANG[la
     max-width: 18rem;
   }
   .contact-hero__data a {
+    padding-block: 0.25rem; /* área cómoda para el dedo */
     text-decoration: none;
     background: linear-gradient(currentColor, currentColor) 0 90% / 0 1px no-repeat;
     transition: background-size var(--dur) var(--ease-out);

@@ -1,0 +1,61 @@
+---
+/** Página no encontrada. Es una sola para todo el sitio, por eso va en los tres idiomas. */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Logo from '../components/brand/Logo.astro';
+import Button from '../components/ui/Button.astro';
+import { path, HTML_LANG, type Lang } from '../i18n';
+
+const texts: { lang: Lang; title: string; cta: string }[] = [
+  { lang: 'es', title: 'No encontramos esa página', cta: 'Ir al inicio' },
+  { lang: 'en', title: 'We could not find that page', cta: 'Go to the home page' },
+  { lang: 'pt', title: 'Não encontramos essa página', cta: 'Ir para o início' },
+];
+---
+
+<BaseLayout title="404 | VLL – Vignoli Laffitte & Lublinerman" description={texts[0].title} noindex>
+  <section class="section--dark nf">
+    <div class="container nf__inner">
+      <Logo variant="white" class="nf__logo" />
+      <h1 class="nf__title">{texts[0].title}</h1>
+      <Button href={path('home', 'es')} variant="primary" size="lg" icon="arrow">{texts[0].cta}</Button>
+      <ul class="nf__others">
+        {
+          texts.slice(1).map((x) => (
+            <li lang={HTML_LANG[x.lang]}>
+              {x.title}. <a href={path('home', x.lang)}>{x.cta}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .nf {
+    display: grid;
+    align-items: center;
+    min-height: 100svh;
+    padding-block: var(--space-7);
+  }
+  .nf__inner {
+    display: grid;
+    justify-items: start;
+    gap: var(--space-6);
+  }
+  .nf :global(.nf__logo) {
+    width: 15rem;
+  }
+  .nf__others {
+    display: grid;
+    gap: var(--space-3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    color: rgb(255 255 255 / 0.85);
+  }
+  .nf__others a {
+    color: var(--c-white);
+    font-weight: var(--fw-semibold);
+  }
+</style>

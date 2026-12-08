@@ -376,6 +376,9 @@
       "company": "Empresa",
       "email": "E-mail",
       "phone": "Telefone",
+      "phoneCountry": "Código do país",
+      "phoneFrequent": "Mais frequentes",
+      "phoneOthers": "Todos os demais",
       "topic": "Assunto",
       "topicPlaceholder": "Escolha uma opção",
       "topics": [
